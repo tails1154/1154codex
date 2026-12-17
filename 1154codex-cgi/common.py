@@ -16,7 +16,7 @@ AUTH_DB = Path('/opt/tailsgaming/tinydb/auth.json')
 SALT_DB = Path('/opt/tailsgaming/tinydb/salt.json')
 USAGE_DB = Path('/opt/tailsgaming/tinydb/1154codex_usage.json')
 USAGE_LOCK = Path(str(USAGE_DB) + '.lock')
-DAILY_LIMIT = int(os.environ.get('TAILS1154_CODEX_DAILY_LIMIT', '100'))
+DAILY_LIMIT = int(os.environ.get('TAILS1154_CODEX_DAILY_LIMIT', '1000'))
 USERNAME_RE = re.compile(r'^[A-Za-z0-9]{3,20}$')
 
 
@@ -101,7 +101,7 @@ def page(title, content, status=None, headers=None):
 <style>body{{font:16px system-ui;background:#08110e;color:#ecfff6;display:grid;place-items:center;min-height:100vh}}main{{width:min(520px,92vw);padding:30px;border:1px solid #294438;border-radius:18px;background:#111d18}}a,button{{background:#67e8aa;color:#07110d;border:0;border-radius:8px;padding:10px 14px;text-decoration:none;font-weight:700}}a.secondary{{background:transparent;color:#67e8aa;padding-left:0}}input,textarea{{box-sizing:border-box;width:100%;padding:11px;margin:6px 0 14px;background:#09130f;color:white;border:1px solid #345346;border-radius:8px}}</style><main>{content}</main>''')
 
 
-def usage(user, consume=False):
+def usage(user, consume=0):
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     key = f'{user}|{today}'
     USAGE_DB.parent.mkdir(parents=True, exist_ok=True)
@@ -113,8 +113,12 @@ def usage(user, consume=False):
             except (OSError, ValueError):
                 data = {}
             used = int(data.get(key, 0))
-            if consume and used < DAILY_LIMIT:
-                used += 1
+            try:
+                charge = max(0, int(consume))
+            except (TypeError, ValueError):
+                charge = 1 if consume else 0
+            if charge and used < DAILY_LIMIT:
+                used = min(DAILY_LIMIT, used + charge)
                 tmp = Path(str(USAGE_DB) + '.tmp')
                 tmp.write_text(json.dumps({**data, key: used}), encoding='utf-8')
                 os.replace(tmp, USAGE_DB)

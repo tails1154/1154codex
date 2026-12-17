@@ -220,8 +220,8 @@ impl SpendControlLimitSnapshotDisplay {
         };
         let used = amount(&value.used)?;
         let (label, suffix) = match value.unit {
-            SpendControlUnit::Credit => ("Monthly credit limit", " credits"),
-            SpendControlUnit::Usd => ("Monthly spend", ""),
+            SpendControlUnit::Credit => ("Daily credit limit", " credits"),
+            SpendControlUnit::Usd => ("Daily usage", ""),
         };
         let less_than_one_percent_left = value.remaining_percent == 0 && reached == Some(false);
         let (percent_remaining, details) = if value.limit == "unlimited" {

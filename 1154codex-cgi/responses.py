@@ -101,12 +101,16 @@ def main():
     output_item = {'id': 'msg_' + uuid.uuid4().hex, 'type': 'message', 'role': 'assistant',
                    'status': 'completed', 'content': [{'type': 'output_text', 'text': content, 'annotations': []}]}
     llama_usage = result.get('usage') or {}
+    completion_details = llama_usage.get('completion_tokens_details') or {}
+    reasoning_tokens = int(
+        llama_usage.get('reasoning_tokens', completion_details.get('reasoning_tokens', 0)) or 0
+    )
     response_usage = {
         'input_tokens': int(llama_usage.get('prompt_tokens', 0) or 0),
         'output_tokens': int(llama_usage.get('completion_tokens', 0) or 0),
         'total_tokens': int(llama_usage.get('total_tokens', 0) or 0),
         'input_tokens_details': {'cached_tokens': 0},
-        'output_tokens_details': {'reasoning_tokens': 0},
+        'output_tokens_details': {'reasoning_tokens': reasoning_tokens},
     }
     response = {
         'id': response_id, 'object': 'response', 'created_at': now,
