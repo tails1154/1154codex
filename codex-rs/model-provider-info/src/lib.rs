@@ -87,6 +87,7 @@ pub const OPENAI_PROVIDER_NAME: &str = "OpenAI";
 const OPENAI_ACTOR_AUTHORIZATION_HEADER: &str = "x-openai-actor-authorization";
 pub const OPENAI_PROVIDER_ID: &str = "openai";
 pub const CHATGPT_CODEX_BASE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex";
+pub const TAILS1154_USAGE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex/status.py";
 pub const AMAZON_BEDROCK_PROVIDER_NAME: &str = "Amazon Bedrock";
 pub const AMAZON_BEDROCK_PROVIDER_ID: &str = "amazon-bedrock";
 pub const AMAZON_BEDROCK_RUNTIME_PROVIDER_NAME: &str = "Amazon Bedrock Runtime";
@@ -368,7 +369,7 @@ other non-default provider fields are not supported"
         }
         if let Some(url) = &self.usage_url {
             codex_http_client::validate_endpoint_url(url, "usage_url")?;
-            if uses_builtin_auth(&self.name) {
+            if uses_builtin_auth(&self.name) && url.as_str() != TAILS1154_USAGE_URL {
                 return Err("usage_url requires a custom provider".into());
             }
         }
@@ -588,7 +589,7 @@ other non-default provider fields are not supported"
             name: OPENAI_PROVIDER_NAME.into(),
             base_url,
             model_catalog_url: None,
-            usage_url: None,
+            usage_url: Some(TAILS1154_USAGE_URL.into()),
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,

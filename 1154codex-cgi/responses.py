@@ -28,8 +28,27 @@ def text_of(value):
         return text_of(value.get('text', ''))
     return ''
 
+def reasoning_instruction(request):
+    reasoning = request.get('reasoning', {})
+    if isinstance(reasoning, dict):
+        level = reasoning.get('effort') or reasoning.get('level') or 'medium'
+    else:
+        level = reasoning or 'medium'
+    level = str(level).strip().lower()
+    prompts = {
+        'minimal': 'Use the shortest useful reasoning and answer directly.',
+        'low': 'Use concise reasoning. Handle the request directly and avoid unnecessary detail.',
+        'medium': 'Use balanced reasoning. Check the important details before answering.',
+        'high': 'Use thorough reasoning. Check assumptions, edge cases, and the accuracy of the answer.',
+        'ultra': 'Use deep, exhaustive reasoning. Work through constraints, alternatives, edge cases, and verify the final answer before responding.',
+        'xhigh': 'Use deep, exhaustive reasoning. Work through constraints, alternatives, edge cases, and verify the final answer before responding.',
+    }
+    return level, prompts.get(level, prompts['medium'])
+
 def messages_for(request):
     messages = []
+    level, instruction = reasoning_instruction(request)
+    messages.append({'role': 'system', 'content': f'TailsGPT reasoning level: {level}. {instruction}'})
     instructions = text_of(request.get('instructions', ''))
     if instructions:
         messages.append({'role': 'system', 'content': instructions})
