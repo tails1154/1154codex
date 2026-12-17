@@ -17,7 +17,6 @@ SALT_DB = Path('/opt/tailsgaming/tinydb/salt.json')
 USAGE_DB = Path('/opt/tailsgaming/tinydb/1154codex_usage.json')
 USAGE_LOCK = Path(str(USAGE_DB) + '.lock')
 DAILY_LIMIT = int(os.environ.get('TAILS1154_CODEX_DAILY_LIMIT', '100'))
-EXEMPT_USERS = {'tails1154'}
 USERNAME_RE = re.compile(r'^[A-Za-z0-9]{3,20}$')
 
 
@@ -103,8 +102,6 @@ def page(title, content, status=None, headers=None):
 
 
 def usage(user, consume=False):
-    if user in EXEMPT_USERS:
-        return {'used': 0, 'limit': None, 'used_percent': 0, 'remaining_percent': 100, 'remaining': None}
     today = datetime.now(timezone.utc).strftime('%Y-%m-%d')
     key = f'{user}|{today}'
     USAGE_DB.parent.mkdir(parents=True, exist_ok=True)
