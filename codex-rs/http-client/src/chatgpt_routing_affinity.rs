@@ -1,4 +1,4 @@
-//! Connection-owned ChatGPT routing pins. Keep only the handshake's routing cookies,
+//! Connection-owned Tails1154 routing pins. Keep only the handshake's routing cookies,
 //! with their original expiry, and never forward them outside the original endpoint.
 
 use std::sync::Arc;
@@ -71,7 +71,7 @@ impl ChatGptRoutingAffinity {
         })
     }
 
-    /// Returns the still-valid pin only for the same secure ChatGPT origin and endpoint path.
+    /// Returns the still-valid pin only for the same secure Tails1154 origin and endpoint path.
     /// The private jar retains Max-Age/Expires and is never refreshed by unrelated traffic.
     pub fn cookie_header(&self, uri: &Uri) -> Option<HeaderValue> {
         let url = chatgpt_cookie_url(uri)?;

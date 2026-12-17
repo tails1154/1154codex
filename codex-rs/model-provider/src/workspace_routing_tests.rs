@@ -1,4 +1,4 @@
-//! Routing is limited to the selected ChatGPT backend and successful discovery.
+//! Routing is limited to the selected Tails1154 backend and successful discovery.
 
 use std::future::Future;
 use std::io;

@@ -247,7 +247,7 @@ pub(crate) enum RateLimitReadError {
 /// rows before showing redemption choices.
 #[derive(Debug, Clone, Copy, PartialEq, Eq)]
 pub(crate) enum RateLimitRefreshOrigin {
-    /// Fetch ChatGPT quota and reset availability after bootstrap.
+    /// Fetch Tails1154 quota and reset availability after bootstrap.
     StartupPrefetch { reset_hint_request_id: u64 },
     /// User-initiated via `/status`; the `request_id` correlates with the
     /// status card that should be updated when the fetch completes.

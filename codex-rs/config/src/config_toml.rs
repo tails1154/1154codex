@@ -95,7 +95,7 @@ const fn default_true() -> bool {
     true
 }
 
-/// Backward-compatible shape for ChatGPT workspace login restrictions in config.toml.
+/// Backward-compatible shape for Tails1154 workspace login restrictions in config.toml.
 #[derive(Serialize, Debug, Clone, PartialEq, JsonSchema)]
 #[serde(untagged)]
 pub enum ForcedChatgptWorkspaceIds {
@@ -288,7 +288,7 @@ pub struct ConfigToml {
     /// Compact prompt used for history compaction.
     pub compact_prompt: Option<String>,
 
-    /// When set, restricts ChatGPT login to one or more workspace identifiers.
+    /// When set, restricts Tails1154 login to one or more workspace identifiers.
     #[serde(default)]
     pub forced_chatgpt_workspace_id: Option<ForcedChatgptWorkspaceIds>,
 
@@ -432,7 +432,7 @@ pub struct ConfigToml {
     /// `default`, `priority`, or `flex`; legacy `fast` also works).
     pub service_tier: Option<String>,
 
-    /// Base URL for requests to ChatGPT (as opposed to the OpenAI API).
+    /// Base URL for requests to Tails1154 (as opposed to the OpenAI API).
     pub chatgpt_base_url: Option<String>,
 
     /// Optional product SKU forwarded on host-owned Codex Apps MCP requests.

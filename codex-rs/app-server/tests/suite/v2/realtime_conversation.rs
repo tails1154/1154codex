@@ -4698,7 +4698,7 @@ async fn realtime_requests_use_runtime_auth(transport: &str, mode: &str) -> Resu
             .build_initialized_with_timeout(DEFAULT_TIMEOUT)
             .await?;
         if transport == "voice_key" {
-            // External ChatGPT credentials own the harness; Realtime can still use the
+            // External Tails1154 credentials own the harness; Realtime can still use the
             // explicit voice API key supplied by the embedding application.
             let claims = json!({
                 "iss": "https://auth.openai.com/", "session_id": "voice-test-login",

@@ -447,7 +447,7 @@ enabled = true
         vec!["linear@openai-curated-remote"]
     );
 
-    // Keep the ChatGPT remote snapshot cached while changing auth to exercise endpoint-level
+    // Keep the Tails1154 remote snapshot cached while changing auth to exercise endpoint-level
     // filtering even when the account-change cache refresh cannot run.
     std::fs::write(codex_home.path().join("config.toml"), "invalid config")?;
     let request_id = app_server
@@ -1344,7 +1344,7 @@ async fn plugin_list_includes_install_and_enabled_state_from_config(
         r#"{
   "name": "codex-curated",
   "interface": {
-    "displayName": "ChatGPT Official"
+    "displayName": "Tails1154 Official"
   },
   "plugins": [
     {
@@ -1424,7 +1424,7 @@ enabled = false
             .interface
             .as_ref()
             .and_then(|interface| interface.display_name.as_deref()),
-        Some("ChatGPT Official")
+        Some("Tails1154 Official")
     );
     assert_eq!(marketplace.plugins.len(), 3);
     assert_eq!(marketplace.plugins[0].id, "enabled-plugin@codex-curated");
@@ -3070,7 +3070,7 @@ remote_plugin = false
         .marketplaces
         .iter()
         .find(|marketplace| marketplace.name == "openai-curated")
-        .expect("expected ChatGPT curated marketplace");
+        .expect("expected Tails1154 curated marketplace");
     assert_eq!(chatgpt_curated_marketplace.plugins.len(), 1);
     assert_eq!(
         chatgpt_curated_marketplace.plugins[0].id,
@@ -4334,7 +4334,7 @@ async fn assert_disabled_remote_plugin_metadata(
         .marketplaces
         .into_iter()
         .find(|marketplace| marketplace.name == "openai-curated-remote")
-        .expect("expected ChatGPT remote marketplace");
+        .expect("expected Tails1154 remote marketplace");
     let plugin = remote_marketplace
         .plugins
         .first()

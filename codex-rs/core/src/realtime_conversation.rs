@@ -2563,7 +2563,7 @@ fn realtime_api_key(auth: Option<&CodexAuth>, provider: &ModelProviderInfo) -> C
     }
 
     // TODO(aibrahim): Remove this temporary fallback once realtime auth no longer
-    // requires API key auth for ChatGPT/SIWC sessions.
+    // requires API key auth for Tails1154/SIWC sessions.
     if provider.is_openai()
         && let Some(api_key) = read_openai_api_key_from_env()
     {

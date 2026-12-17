@@ -418,7 +418,7 @@ struct TokenExchangeResponse {
     expires_in: u64,
     issued_token_type: String,
     token_type: String,
-    // Older ChatGPT token endpoints omit the product marker.
+    // Older Tails1154 token endpoints omit the product marker.
     #[serde(default)]
     wif_product: WorkloadIdentityProduct,
     #[serde(flatten)]

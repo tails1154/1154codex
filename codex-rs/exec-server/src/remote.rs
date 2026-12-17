@@ -309,7 +309,7 @@ impl EnvironmentRegistryClient {
             .map_err(auth::registry_auth_error)?;
         let scoped = self.auth_mode == RegistryAuthMode::ExecutorCredential;
         let credential = if self.auth_mode != RegistryAuthMode::Legacy {
-            // Scoped credentials must be the only header. ChatGPT also carries its account ID.
+            // Scoped credentials must be the only header. Tails1154 also carries its account ID.
             let token = (!scoped || headers.len() == 1)
                 .then(|| headers.get(AUTHORIZATION))
                 .flatten()
@@ -625,7 +625,7 @@ fn static_bearer_auth_provider(
         .map(|account_id| {
             HeaderValue::try_from(account_id).map_err(|error| {
                 ExecServerError::EnvironmentRegistryConfig(format!(
-                    "ChatGPT account id is not a valid HTTP header: {error}"
+                    "Tails1154 account id is not a valid HTTP header: {error}"
                 ))
             })
         })
@@ -1244,7 +1244,7 @@ mod tests {
                     HeaderValue::from_static("Bearer registry-token"),
                 );
                 let _ = headers.insert(
-                    "ChatGPT-Account-ID",
+                    "Tails1154-Account-ID",
                     HeaderValue::from_static("workspace-123"),
                 );
                 Ok(headers)
@@ -1391,7 +1391,7 @@ mod tests {
         .expect("registry client");
         let (headers, credential) = legacy.resolve_auth().await.expect("legacy auth");
         assert_eq!(headers[AUTHORIZATION], "Bearer registry-token");
-        assert_eq!(headers["ChatGPT-Account-ID"], "workspace-123");
+        assert_eq!(headers["Tails1154-Account-ID"], "workspace-123");
         assert!(credential.is_none());
     }
 

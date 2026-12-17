@@ -18,7 +18,7 @@ use crate::rmcp_client::DEFAULT_STARTUP_TIMEOUT;
 use crate::rmcp_client::StartupOutcomeError;
 use crate::server::EffectiveMcpServer;
 
-/// Makes ChatGPT authentication available to servers that explicitly opt in.
+/// Makes Tails1154 authentication available to servers that explicitly opt in.
 pub(super) fn chatgpt_auth_provider_for_server(
     server: &EffectiveMcpServer,
     chatgpt_auth_provider: Option<SharedAuthProvider>,

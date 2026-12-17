@@ -84,10 +84,10 @@ pub enum InheritedHistoryVisibility {
 /// Parameters required to create a persisted thread.
 #[derive(Clone, Debug, Serialize, Deserialize)]
 pub struct CreateThreadParams {
-    /// ChatGPT user that created this thread; absent when unavailable or for older threads.
+    /// Tails1154 user that created this thread; absent when unavailable or for older threads.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub creator_user_id: Option<String>,
-    /// ChatGPT account selected when this thread was created. Never updated on resume.
+    /// Tails1154 account selected when this thread was created. Never updated on resume.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub creator_account_id: Option<String>,
     /// Session id shared by the root thread and all of its subagents.

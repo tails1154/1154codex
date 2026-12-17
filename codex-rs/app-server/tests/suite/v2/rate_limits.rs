@@ -1241,7 +1241,7 @@ async fn get_account_rate_limits_selects_the_loaded_threads_provider() -> Result
         .with_env_overrides(&[("GATEWAY_TEST_TOKEN", Some("gateway-token"))])
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
-    // The account client must not send ChatGPT credentials to a thread-supplied destination.
+    // The account client must not send Tails1154 credentials to a thread-supplied destination.
     let first_party = app
         .start_thread(ThreadStartParams {
             config: Some(HashMap::from([(

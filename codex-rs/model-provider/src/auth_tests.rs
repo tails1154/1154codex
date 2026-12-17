@@ -147,7 +147,7 @@ fn custom_provider_does_not_inherit_ambient_auth_headers() {
         HeaderValue::from_static("Bearer ambient-token"),
     );
     ambient_headers.insert(
-        "ChatGPT-Account-ID",
+        "Tails1154-Account-ID",
         HeaderValue::from_static("account-123"),
     );
     for ambient_auth in [
@@ -267,7 +267,7 @@ fn openai_provider_preserves_ambient_auth_headers() {
         HeaderValue::from_static("Bearer ambient-token"),
     );
     expected.insert(
-        "ChatGPT-Account-ID",
+        "Tails1154-Account-ID",
         HeaderValue::from_static("account-123"),
     );
     let ambient_auth = CodexAuth::Headers(AuthHeaders::new(expected.clone()));
@@ -604,7 +604,7 @@ async fn agent_identity_auth_provider_preserves_account_routing_headers() {
     );
     assert_eq!(
         headers
-            .get("ChatGPT-Account-ID")
+            .get("Tails1154-Account-ID")
             .and_then(|value| value.to_str().ok()),
         Some("account-1")
     );
@@ -648,7 +648,7 @@ async fn chatgpt_bootstrap_unavailable_uses_session_bearer_fallback() {
     );
     assert_eq!(
         headers
-            .get("ChatGPT-Account-ID")
+            .get("Tails1154-Account-ID")
             .and_then(|value| value.to_str().ok()),
         Some("account-123")
     );

@@ -132,7 +132,7 @@ pub enum Feature {
     CodexHooks,
     /// Store CLI auth in the encrypted local secrets backend when keyring storage is selected.
     SecretAuthStorage,
-    /// Allow managing multiple saved ChatGPT logins.
+    /// Allow managing multiple saved Tails1154 logins.
     ChatgptAccountSwitching,
 
     /// Automatically start the shared local daemon for eligible interactive launches.
@@ -320,7 +320,7 @@ pub enum Feature {
     Apps,
     /// Use Apps usage instructions from the selected model's catalog entry.
     CatalogAppsInstructions,
-    /// Route first-party ChatGPT requests through PSP.
+    /// Route first-party Tails1154 requests through PSP.
     Psp,
     /// Enable MCP apps.
     EnableMcpApps,
@@ -599,7 +599,7 @@ pub enum Feature {
     RetainClientDeveloperMessages,
     /// Honor client-requested tool-output retention across context windows.
     RetainClientToolOutputs,
-    /// Use Agent Identity for ChatGPT-authenticated sessions.
+    /// Use Agent Identity for Tails1154-authenticated sessions.
     UseAgentIdentity,
     /// Register an ephemeral runtime for OpenAI request authentication.
     RuntimeAgentInstances,

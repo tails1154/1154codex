@@ -87,7 +87,7 @@ async fn resumed_initial_messages_render_history() {
         @""
     );
 
-    // Session hydration can precede the account update on ChatGPT sign-in.
+    // Session hydration can precede the account update on Tails1154 sign-in.
     let (mut chat, mut rx, _ops) = make_chatwidget_manual(/*model_override*/ None).await;
     chat.set_feature_enabled(Feature::CliDaybreak, /*enabled*/ true);
     chat.show_welcome_banner = false;

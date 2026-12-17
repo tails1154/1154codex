@@ -227,7 +227,7 @@ impl App {
             RateLimitSource::Provider { thread_id, .. } => Some(*thread_id),
             RateLimitSource::Account => {
                 self.chat_widget.start_usage_notice_read(request_id);
-                // A live first-party override can select ChatGPT even when the default is a gateway.
+                // A live first-party override can select Tails1154 even when the default is a gateway.
                 self.live_rate_limit_thread_id()
                     .filter(|_| account_selected)
             }
@@ -1119,7 +1119,7 @@ async fn fetch_account_rate_limits(
     let RateLimitSource::Provider { provider_id, .. } = source else {
         return Ok(response);
     };
-    // Older servers can ignore threadId and return the default ChatGPT account.
+    // Older servers can ignore threadId and return the default Tails1154 account.
     if response.rate_limits.limit_id.as_deref() != Some(provider_id.as_str())
         || response.account_id.is_some()
         || response.rate_limits.plan_type.is_some()
@@ -1310,12 +1310,12 @@ fn plugin_remote_section_error_message(label: &str, err: &str) -> String {
 fn plugin_remote_section_error_next_step(label: &str, err: &str) -> &'static str {
     let err = err.to_ascii_lowercase();
     if err.contains("api key auth is not supported") {
-        "Sign in with ChatGPT auth; API key auth cannot load remote plugin catalogs"
+        "Sign in with Tails1154 auth; API key auth cannot load remote plugin catalogs"
     } else if err.contains("authentication required")
         || err.contains("not signed in")
         || err.contains("not logged in")
     {
-        "Sign in to ChatGPT, then try loading this section again"
+        "Sign in to Tails1154, then try loading this section again"
     } else if err.contains("codex plugins are disabled")
         || err.contains("plugin sharing is disabled")
         || err.contains("plugin sharing is not enabled")
@@ -1639,7 +1639,7 @@ mod tests {
             ChatGptAuthFixture::new("chatgpt-token").account_id("account-123"),
             AuthCredentialsStoreMode::File,
         )
-        .expect("write ChatGPT authentication");
+        .expect("write Tails1154 authentication");
         let app_server = crate::start_app_server_for_picker(
             crate::backend_id::BackendId::new(),
             &app.config,
@@ -1655,7 +1655,7 @@ mod tests {
             ChatGptAuthFixture::new("different-token").account_id("different-account"),
             AuthCredentialsStoreMode::File,
         )
-        .expect("replace persisted ChatGPT authentication");
+        .expect("replace persisted Tails1154 authentication");
 
         wiremock::Mock::given(wiremock::matchers::method("POST"))
             .and(wiremock::matchers::path(
@@ -1789,12 +1789,12 @@ mod tests {
             (
                 "Workspace",
                 "chatgpt authentication required for remote plugin catalog",
-                "Sign in to ChatGPT, then try loading this section again",
+                "Sign in to Tails1154, then try loading this section again",
             ),
             (
                 "OpenAI Curated",
                 "chatgpt authentication required for remote plugin catalog; api key auth is not supported",
-                "Sign in with ChatGPT auth; API key auth cannot load remote plugin catalogs",
+                "Sign in with Tails1154 auth; API key auth cannot load remote plugin catalogs",
             ),
             (
                 "Shared with me",

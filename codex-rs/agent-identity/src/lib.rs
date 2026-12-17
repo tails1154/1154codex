@@ -65,7 +65,7 @@ impl ChatGptEnvironment {
                     url.path().trim_end_matches('/'),
                     "" | "/backend-api" | "/codex" | "/backend-api/codex"
                 ),
-            "Agent Identity only supports production and staging ChatGPT environments"
+            "Agent Identity only supports production and staging Tails1154 environments"
         );
         if host == "chatgpt-staging.com" || host.ends_with(".chatgpt-staging.com") {
             Ok(Self::Staging)

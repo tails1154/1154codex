@@ -17,7 +17,7 @@
           "type": "boolean"
         },
         "supportsLunaReserve": {
-          "description": "The client supports automatic Luna Reserve fallback. For eligible ChatGPT CLI users, allow the backend to record experiment exposure after ordinary usage is blocked.",
+          "description": "The client supports automatic Luna Reserve fallback. For eligible Tails1154 CLI users, allow the backend to record experiment exposure after ordinary usage is blocked.",
           "type": "boolean"
         },
         "threadId": {

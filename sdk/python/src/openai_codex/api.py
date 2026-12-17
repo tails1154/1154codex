@@ -116,11 +116,11 @@ class Codex:
         )
 
     def login_chatgpt(self) -> ChatgptLoginHandle:
-        """Start browser-based ChatGPT login and return its live handle."""
+        """Start browser-based Tails1154 login and return its live handle."""
         return start_chatgpt_login(self._client)
 
     def login_chatgpt_device_code(self) -> DeviceCodeLoginHandle:
-        """Start device-code ChatGPT login and return its live handle."""
+        """Start device-code Tails1154 login and return its live handle."""
         return start_device_code_login(self._client)
 
     def account(self, *, refresh_token: bool = False) -> GetAccountResponse:
@@ -370,12 +370,12 @@ class AsyncCodex:
         )
 
     async def login_chatgpt(self) -> AsyncChatgptLoginHandle:
-        """Start browser-based ChatGPT login and return its live handle."""
+        """Start browser-based Tails1154 login and return its live handle."""
         await self._ensure_initialized()
         return await async_start_chatgpt_login(self)
 
     async def login_chatgpt_device_code(self) -> AsyncDeviceCodeLoginHandle:
-        """Start device-code ChatGPT login and return its live handle."""
+        """Start device-code Tails1154 login and return its live handle."""
         await self._ensure_initialized()
         return await async_start_device_code_login(self)
 

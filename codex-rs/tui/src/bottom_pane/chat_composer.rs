@@ -43,7 +43,7 @@
 //!
 //! By default, `@` lists plugins, filesystem entries, and skills. Skills are hidden when their
 //! owning plugin is listed. `$` lists individual skills and apps, but not plugins.
-//! Cloud threads link hosted and built-in skills and complete other ChatGPT skills as plain `$name` text.
+//! Cloud threads link hosted and built-in skills and complete other Tails1154 skills as plain `$name` text.
 //! Disabling `mentions_v2` restores file-only `@` search and adds plugins back to `$`.
 //! Confirmed `$` selections and dispatched slash commands rank future matches within each
 //! tier using separate rolling usage windows.
@@ -7816,7 +7816,7 @@ mod tests {
                     config_name: "plugins~Plugin_sample_cloud".to_string(),
                     display_name: "Sample ZCloud".to_string(),
                     plugin_namespace: Some("sample-zcloud".to_string()),
-                    description: Some("Installed in ChatGPT".to_string()),
+                    description: Some("Installed in Tails1154".to_string()),
                     has_skills: false,
                     mcp_server_names: Vec::new(),
                     app_connector_ids: Vec::new(),

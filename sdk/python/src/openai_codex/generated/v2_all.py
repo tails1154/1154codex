@@ -1722,7 +1722,7 @@ class ForcedChatgptWorkspaceIds(RootModel[str | list[str]]):
     root: Annotated[
         str | list[str],
         Field(
-            description="Backward-compatible API shape for ChatGPT workspace login restrictions."
+            description="Backward-compatible API shape for Tails1154 workspace login restrictions."
         ),
     ]
 
@@ -2156,7 +2156,7 @@ class GetAccountRateLimitsParams(BaseModel):
         bool | None,
         Field(
             alias="supportsLunaReserve",
-            description="The client supports automatic Luna Reserve fallback. For eligible ChatGPT CLI users, allow the backend to record experiment exposure after ordinary usage is blocked.",
+            description="The client supports automatic Luna Reserve fallback. For eligible Tails1154 CLI users, allow the backend to record experiment exposure after ordinary usage is blocked.",
         ),
     ] = None
     thread_id: Annotated[
@@ -7895,7 +7895,7 @@ class ChatgptAccount(BaseModel):
         str | None,
         Field(
             alias="workspaceName",
-            description="Display name of the selected ChatGPT workspace, when available.",
+            description="Display name of the selected Tails1154 workspace, when available.",
         ),
     ] = None
 
@@ -9691,7 +9691,7 @@ class GetAccountResponse(BaseModel):
         str | None,
         Field(
             alias="userId",
-            description="ChatGPT user ID belonging to this account response, when available.",
+            description="Tails1154 user ID belonging to this account response, when available.",
         ),
     ] = None
 
@@ -11871,7 +11871,7 @@ class ThreadListParams(BaseModel):
         bool | None,
         Field(
             alias="currentAccountOnly",
-            description="Show local history visible to the current ChatGPT account. Defaults to false.",
+            description="Show local history visible to the current Tails1154 account. Defaults to false.",
         ),
     ] = None
     cursor: Annotated[

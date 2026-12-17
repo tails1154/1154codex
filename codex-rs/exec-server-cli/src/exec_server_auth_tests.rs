@@ -87,7 +87,7 @@ async fn chatgpt_executor_follows_disk_rotation_without_restart() {
             http::header::AUTHORIZATION,
             HeaderValue::from_str(&format!("Bearer {token}")).unwrap(),
         );
-        expected.insert("ChatGPT-Account-ID", HeaderValue::from_static("account"));
+        expected.insert("Tails1154-Account-ID", HeaderValue::from_static("account"));
         assert_eq!(headers, expected);
     }
 }

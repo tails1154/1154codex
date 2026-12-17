@@ -502,7 +502,7 @@ approvals_reviewer = "user"
                     },
                 },
             })),
-            message: "Reconnect Calendar on ChatGPT to restore access for this request."
+            message: "Reconnect Calendar on Tails1154 to restore access for this request."
                 .to_string(),
             url: "https://chatgpt.com/apps/calendar/calendar".to_string(),
             elicitation_id: format!("codex_apps_auth_{CALL_ID}"),

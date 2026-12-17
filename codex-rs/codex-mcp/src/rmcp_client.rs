@@ -1673,7 +1673,7 @@ pub(crate) async fn make_rmcp_client(
         && !has_explicit_http_authorization(&config)
     {
         return Err(StartupOutcomeError::from(anyhow!(
-            "executor-owned MCP server `{server_name}` cannot use hosted ChatGPT authentication; configure executor-owned credentials instead"
+            "executor-owned MCP server `{server_name}` cannot use hosted Tails1154 authentication; configure executor-owned credentials instead"
         )));
     }
     let resolved_environment =

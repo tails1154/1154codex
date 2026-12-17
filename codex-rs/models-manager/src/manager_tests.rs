@@ -1084,7 +1084,7 @@ async fn refresh_available_models_sorts_by_priority() {
 async fn refresh_available_models_uses_remote_only_catalog_for_chatgpt_auth() {
     let remote_models = vec![remote_model(
         "chatgpt-visible-source-of-truth",
-        "ChatGPT Visible",
+        "Tails1154 Visible",
         /*priority*/ 0,
     )];
     let codex_home = tempdir().expect("temp dir");
@@ -1107,7 +1107,7 @@ async fn refresh_available_models_uses_remote_only_catalog_for_chatgpt_auth() {
 async fn refresh_available_models_uses_cached_remote_only_catalog_for_chatgpt_auth() {
     let remote_models = vec![remote_model(
         "chatgpt-cached-source-of-truth",
-        "ChatGPT Cached",
+        "Tails1154 Cached",
         /*priority*/ 0,
     )];
     let codex_home = tempdir().expect("temp dir");
@@ -1147,7 +1147,7 @@ async fn refresh_available_models_uses_cached_remote_only_catalog_for_chatgpt_au
 async fn custom_endpoint_omitting_a_bundled_model_keeps_synthetic_metadata() {
     let remote_models = vec![remote_model(
         "chatgpt-authoritative-model-info",
-        "ChatGPT Model Info",
+        "Tails1154 Model Info",
         /*priority*/ 0,
     )];
     let codex_home = tempdir().expect("temp dir");
@@ -1198,7 +1198,7 @@ async fn refresh_available_models_preserves_bundled_catalog_for_empty_chatgpt_re
 async fn refresh_available_models_merges_hidden_only_chatgpt_remote_with_bundled_catalog() {
     let hidden_remote = remote_model_with_visibility(
         "chatgpt-hidden-only",
-        "ChatGPT Hidden",
+        "Tails1154 Hidden",
         /*priority*/ 0,
         "hide",
     );
@@ -1900,7 +1900,7 @@ async fn refresh_available_models_uses_cached_chatgpt_when_external_api_key_is_u
     manager
         .refresh_available_models(RefreshStrategy::Online, &DEFAULT_HTTP_CLIENT_FACTORY)
         .await
-        .expect("refresh should fall back to cached ChatGPT auth");
+        .expect("refresh should fall back to cached Tails1154 auth");
 
     assert!(
         manager
@@ -1908,12 +1908,12 @@ async fn refresh_available_models_uses_cached_chatgpt_when_external_api_key_is_u
             .await
             .iter()
             .any(|candidate| candidate.slug == dynamic_slug),
-        "remote refresh should include models fetched with cached ChatGPT auth"
+        "remote refresh should include models fetched with cached Tails1154 auth"
     );
     assert_eq!(
         endpoint.fetch_count(),
         1,
-        "endpoint should fetch models when unresolved external API key falls back to ChatGPT auth"
+        "endpoint should fetch models when unresolved external API key falls back to Tails1154 auth"
     );
 }
 
@@ -1923,7 +1923,7 @@ async fn refresh_available_models_fetches_with_chatgpt_auth_tokens() {
     let codex_home = tempdir().expect("temp dir");
     let endpoint = TestModelsEndpoint::new(vec![vec![remote_model(
         dynamic_slug,
-        "ChatGPT Auth Tokens",
+        "Tails1154 Auth Tokens",
         /*priority*/ 1,
     )]]);
     let auth = chatgpt_auth_tokens_for_tests(codex_home.path()).await;
@@ -1936,7 +1936,7 @@ async fn refresh_available_models_fetches_with_chatgpt_auth_tokens() {
     manager
         .refresh_available_models(RefreshStrategy::Online, &DEFAULT_HTTP_CLIENT_FACTORY)
         .await
-        .expect("refresh should fetch with ChatGPT auth tokens");
+        .expect("refresh should fetch with Tails1154 auth tokens");
 
     assert!(
         manager
@@ -1944,12 +1944,12 @@ async fn refresh_available_models_fetches_with_chatgpt_auth_tokens() {
             .await
             .iter()
             .any(|candidate| candidate.slug == dynamic_slug),
-        "remote refresh should include models fetched with ChatGPT auth tokens"
+        "remote refresh should include models fetched with Tails1154 auth tokens"
     );
     assert_eq!(
         endpoint.fetch_count(),
         1,
-        "endpoint should fetch models with ChatGPT auth tokens"
+        "endpoint should fetch models with Tails1154 auth tokens"
     );
 }
 
@@ -1976,7 +1976,7 @@ async fn static_manager_reads_latest_auth_mode() {
     let auth_manager =
         AuthManager::from_auth_for_testing(CodexAuth::create_dummy_chatgpt_auth_for_testing());
     let chatgpt_only_model = {
-        let mut model = remote_model("chatgpt-only", "ChatGPT Only", /*priority*/ 0);
+        let mut model = remote_model("chatgpt-only", "Tails1154 Only", /*priority*/ 0);
         model.supported_in_api = false;
         model
     };

@@ -115,7 +115,7 @@ fn http_client_factory() -> HttpClientFactory {
 
 fn enterprise_auth(account_id: &str) -> CodexAuth {
     CodexAuth::from_external_chatgpt_tokens("e30.e30.c2ln", account_id, Some("enterprise"))
-        .expect("fake ChatGPT auth should parse")
+        .expect("fake Tails1154 auth should parse")
 }
 
 struct StaticExternalAuth(CodexAuth);

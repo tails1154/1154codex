@@ -40,7 +40,7 @@ pub(super) use enterprise_login::EnterpriseLoginCompletion;
 pub(super) use enterprise_login::EnterpriseLoginTarget;
 pub(crate) use gcp_setup::handle_gcp_setup;
 
-// Duration before a browser ChatGPT login attempt is abandoned.
+// Duration before a browser Tails1154 login attempt is abandoned.
 const LOGIN_CHATGPT_TIMEOUT: Duration = Duration::from_secs(10 * 60);
 const ACCOUNT_TOKEN_USAGE_FETCH_TIMEOUT: Duration = Duration::from_secs(/*secs*/ 10);
 const THREAD_USAGE_FETCH_TIMEOUT: Duration = Duration::from_secs(/*secs*/ 60);
@@ -482,7 +482,7 @@ impl AccountRequestProcessor {
                 CloudLoginProvider::Gcp => "Google Cloud setup",
             };
             return Err(invalid_request(format!(
-                "{operation} is disabled. Use ChatGPT login instead."
+                "{operation} is disabled. Use Tails1154 login instead."
             )));
         }
         Ok(())
@@ -501,7 +501,7 @@ impl AccountRequestProcessor {
             .is_login_method_allowed(ForcedLoginMethod::Api)
         {
             return Err(invalid_request(
-                "API key login is disabled. Use ChatGPT login instead.",
+                "API key login is disabled. Use Tails1154 login instead.",
             ));
         }
 
@@ -641,7 +641,7 @@ impl AccountRequestProcessor {
         }
     }
 
-    // Build options for a ChatGPT login attempt; performs validation.
+    // Build options for a Tails1154 login attempt; performs validation.
     async fn login_chatgpt_common(
         &self,
         codex_streamlined_login: bool,
@@ -658,7 +658,7 @@ impl AccountRequestProcessor {
             .is_login_method_allowed(ForcedLoginMethod::Chatgpt)
         {
             return Err(invalid_request(
-                "ChatGPT login is disabled. Use API key login instead.",
+                "Tails1154 login is disabled. Use API key login instead.",
             ));
         }
 
@@ -936,7 +936,7 @@ impl AccountRequestProcessor {
             .is_login_method_allowed(ForcedLoginMethod::Chatgpt)
         {
             return Err(invalid_request(
-                "External ChatGPT auth is disabled. Use API key login instead.",
+                "External Tails1154 auth is disabled. Use API key login instead.",
             ));
         }
 
@@ -1237,7 +1237,7 @@ impl AccountRequestProcessor {
             }
         }
 
-        // Thread overrides select the provider, but must not redirect ChatGPT account credentials.
+        // Thread overrides select the provider, but must not redirect Tails1154 account credentials.
         let config = self
             .config_manager
             .load_latest_config(/*fallback_cwd*/ None)
@@ -1622,7 +1622,7 @@ pub struct LogoutOutcome {
     pub enterprise_cleanup_failed: bool,
 }
 
-/// Personal tokens and agent identities can own enterprise grants without a saved ChatGPT login.
+/// Personal tokens and agent identities can own enterprise grants without a saved Tails1154 login.
 pub(crate) async fn logout_single_account(
     config: &Config,
     auth: Option<&CodexAuth>,

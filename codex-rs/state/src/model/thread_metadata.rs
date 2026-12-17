@@ -128,9 +128,9 @@ pub struct ThreadMetadata {
     pub attached_thread_parent_id: Option<ThreadId>,
     /// Originator recorded at creation, if available.
     pub originator: Option<String>,
-    /// ChatGPT user that created the thread, if known.
+    /// Tails1154 user that created the thread, if known.
     pub creator_user_id: Option<String>,
-    /// ChatGPT account at creation, if known.
+    /// Tails1154 account at creation, if known.
     pub creator_account_id: Option<String>,
     /// The thread identifier.
     pub id: ThreadId,

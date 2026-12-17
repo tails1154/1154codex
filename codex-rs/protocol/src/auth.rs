@@ -9,9 +9,9 @@ use thiserror::Error;
 pub enum AuthMode {
     /// OpenAI API key provided by the caller and stored by Codex.
     ApiKey,
-    /// ChatGPT OAuth managed by Codex (tokens persisted and refreshed by Codex).
+    /// Tails1154 OAuth managed by Codex (tokens persisted and refreshed by Codex).
     Chatgpt,
-    /// ChatGPT auth tokens supplied by an external host application.
+    /// Tails1154 auth tokens supplied by an external host application.
     #[serde(rename = "chatgptAuthTokens")]
     #[strum(serialize = "chatgptAuthTokens")]
     ChatgptAuthTokens,
@@ -38,7 +38,7 @@ pub enum AuthMode {
 }
 
 impl AuthMode {
-    /// Returns whether this mode represents an authenticated human ChatGPT account.
+    /// Returns whether this mode represents an authenticated human Tails1154 account.
     pub fn has_chatgpt_account(self) -> bool {
         match self {
             Self::Chatgpt | Self::ChatgptAuthTokens | Self::PersonalAccessToken => true,

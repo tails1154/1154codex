@@ -1,4 +1,4 @@
-//! Connects account-owned routing discovery to ChatGPT request builders.
+//! Connects account-owned routing discovery to Tails1154 request builders.
 //! The resolver is weakly held so it cannot keep its app-server owner alive.
 
 use codex_config::ConfigLayerStack;
@@ -47,7 +47,7 @@ pub struct WorkspaceRoutingRequest {
 
 /// Resolves routing through the account owner's cache and requirements loader.
 /// Returns no routing for independent destinations or no selected workspace.
-/// Custom ChatGPT-auth destinations require successful discovery before independence
+/// Custom Tails1154-auth destinations require successful discovery before independence
 /// can be established; a cache miss is not evidence of an independent destination.
 /// Implementations must reject failed discovery and changes to the selected account.
 pub trait WorkspaceRoutingResolver: Send + Sync {

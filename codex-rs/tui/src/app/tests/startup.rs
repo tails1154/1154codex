@@ -1518,7 +1518,7 @@ async fn startup_thread_started_submits_queued_startup_input() {
         })
         .collect();
     insta::assert_snapshot!(warnings.join("\n"), @r"
-    ⚠ Your ChatGPT model list doesn't include `unlisted-model`. Check the spelling
+    ⚠ Your Tails1154 model list doesn't include `unlisted-model`. Check the spelling
       or use /model to choose another model.
     ");
     assert_eq!(app.chat_widget.current_model(), model);

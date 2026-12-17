@@ -73,7 +73,7 @@ pub(super) fn require_agent_identity_authapi_base_url(
 ) -> std::io::Result<&str> {
     agent_identity_authapi_base_url.ok_or_else(|| {
         std::io::Error::other(
-            "Agent Identity only supports production and staging ChatGPT environments",
+            "Agent Identity only supports production and staging Tails1154 environments",
         )
     })
 }

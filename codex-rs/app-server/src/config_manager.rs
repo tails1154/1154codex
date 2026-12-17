@@ -285,7 +285,7 @@ impl ConfigManager {
         previous: Option<&ConfigServerResolution>,
     ) {
         // Keep config-server settings and their refresh worker when only
-        // ChatGPT/API-key credentials change.
+        // Tails1154/API-key credentials change.
         if self
             .current_managed_config_loader()
             .config_server()

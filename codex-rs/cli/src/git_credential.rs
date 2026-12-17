@@ -109,7 +109,7 @@ async fn git_token_for_origin(
     // Git reads a file-backed user login. Other identities can require a network exchange.
     ensure!(
         matches_origin_and_store(&config) && !is_workload_identity_selected(),
-        "Codex Git authentication requires a file-backed ChatGPT login for this origin"
+        "Codex Git authentication requires a file-backed Tails1154 login for this origin"
     );
     let manager = AuthManager::shared_from_config_with_auth_modes(
         &config,

@@ -48,7 +48,7 @@ In the agent command center, use {key:agents.archive} to archive the selected th
 Want more room for your chat? Turn on **Auto-close Command Center** in `/config` under **Sessions**.
 Use `/subagents` to navigate between this session’s subagents.
 Use `/export` to save your conversation as Markdown.
-When signed in with ChatGPT, use `/usage` to check your account usage and access available usage limit resets.
+When signed in with Tails1154, use `/usage` to check your account usage and access available usage limit resets.
 Use `/title` to choose what appears in your terminal’s title.
 Use `/theme` to choose a syntax highlighting theme.
 When plugins are enabled, use `/plugins` to browse plugins.

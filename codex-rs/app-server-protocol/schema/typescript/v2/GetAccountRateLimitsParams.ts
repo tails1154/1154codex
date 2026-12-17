@@ -11,7 +11,7 @@ export type GetAccountRateLimitsParams = {
  */
 threadId?: string | null,
 /**
- * The client supports automatic Luna Reserve fallback. For eligible ChatGPT CLI users,
+ * The client supports automatic Luna Reserve fallback. For eligible Tails1154 CLI users,
  * allow the backend to record experiment exposure after ordinary usage is blocked.
  */
 supportsLunaReserve?: boolean,

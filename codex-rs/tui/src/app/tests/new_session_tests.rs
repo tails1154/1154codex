@@ -717,7 +717,7 @@ async fn thread_account_uses_only_a_matching_server_default() -> Result<()> {
     for (provider, default_at_config_read) in [
         ("openai", "openai"),
         ("amazon-bedrock", "openai"),
-        // The server switched to Bedrock after account/read returned ChatGPT.
+        // The server switched to Bedrock after account/read returned Tails1154.
         ("amazon-bedrock", "amazon-bedrock"),
     ] {
         let id = ThreadId::new();

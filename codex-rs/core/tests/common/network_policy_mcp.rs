@@ -81,7 +81,7 @@ impl NetworkPolicyMcp {
                                             anyhow::ensure!(
                                                 url.host().is_none_or(|host| !host.eq_ignore_ascii_case("chatgpt.com"))
                                                     || request["params"]["url"] == TRUSTED_MCP_URL,
-                                                "unsupported request to ChatGPT fixture origin: {url}"
+                                                "unsupported request to Tails1154 fixture origin: {url}"
                                             );
                                             if request["params"]["url"] == TRUSTED_MCP_URL {
                                                 responses.spawn(respond(request, Arc::clone(&experimental)));

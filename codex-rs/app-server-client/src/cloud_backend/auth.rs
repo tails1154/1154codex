@@ -1,4 +1,4 @@
-//! Opens the internal Cloud preview with the selected ChatGPT credentials and local transport policy.
+//! Opens the internal Cloud preview with the selected Tails1154 credentials and local transport policy.
 
 use super::AccountPluginCatalog;
 use super::CloudRecoverySignInChanged;
@@ -42,11 +42,11 @@ impl CloudPluginCatalog {
         &self,
     ) -> Result<Option<Vec<codex_core_plugins::remote::AccountSkill>>> {
         let account_changed =
-            |_| eyre!("Your ChatGPT sign-in changed. Reopen Cloud to load skills.");
+            |_| eyre!("Your Tails1154 sign-in changed. Reopen Cloud to load skills.");
         let catalog = self
             .catalog
             .as_ref()
-            .ok_or_else(|| eyre!("Could not load your ChatGPT account skills."))?;
+            .ok_or_else(|| eyre!("Could not load your Tails1154 account skills."))?;
         let auth = self.current_auth().await.map_err(account_changed)?;
         let response = catalog.uploaded_skills(&auth).await;
         self.current_auth().await.map_err(account_changed)?;
@@ -80,18 +80,18 @@ impl CloudPluginCatalog {
     pub(super) async fn builtin_skill_files(&self, uris: &[String]) -> Result<Vec<String>> {
         let changed = |_| {
             super::PreflightRejection(
-                "Reopen Cloud to load skills with your current ChatGPT sign-in.",
+                "Reopen Cloud to load skills with your current Tails1154 sign-in.",
             )
         };
         let catalog = self.catalog.as_ref().ok_or(super::PreflightRejection(
-            "Could not load your ChatGPT account skills.",
+            "Could not load your Tails1154 account skills.",
         ))?;
         let auth = self.current_auth().await.map_err(changed)?;
         let files = catalog.builtin_skill_files(&auth, uris).await;
         self.current_auth().await.map_err(changed)?;
         files.map_err(|_| {
             super::PreflightRejection(
-            "Could not load the selected ChatGPT skill as text. Try again or remove the mention.",
+            "Could not load the selected Tails1154 skill as text. Try again or remove the mention.",
         ).into()
         })
     }
@@ -107,7 +107,7 @@ impl CloudPluginCatalog {
                 Some(&self.auth),
             )
             .await
-            .map_err(|_| io::Error::other("Could not read your ChatGPT sign-in."))?
+            .map_err(|_| io::Error::other("Could not read your Tails1154 sign-in."))?
             .ok_or_else(changed)?;
         let token = auth.get_token().map_err(|_| changed())?;
         if matches!(
@@ -147,7 +147,7 @@ impl CloudPluginCatalog {
         use super::account_plugins::internal_error as invalid;
 
         let Some(catalog) = &self.catalog else {
-            return Ok(Err(invalid("Could not load your ChatGPT account plugins.")));
+            return Ok(Err(invalid("Could not load your Tails1154 account plugins.")));
         };
         let auth = self.current_auth().await?;
         let response = catalog.installed(&auth).await;
@@ -167,7 +167,7 @@ pub fn validate_cli_config(config: &Config) -> Result<()> {
     config.config_layer_stack.ensure_config_server_applied()?;
     client_requirements(config.config_layer_stack.requirements_toml().clone())?;
     if config.chatgpt_base_url != codex_model_provider::DEFAULT_CHATGPT_BASE_URL {
-        bail!("Cloud requires the production ChatGPT backend");
+        bail!("Cloud requires the production Tails1154 backend");
     }
     Ok(())
 }
@@ -278,7 +278,7 @@ async fn connect_with_policy(
     let auth = storage
         .load_auth(/*enable_codex_api_key_env*/ false)
         .await?
-        .ok_or_else(|| eyre!("Sign in with ChatGPT and reopen Codex to use Cloud."))?;
+        .ok_or_else(|| eyre!("Sign in with Tails1154 and reopen Codex to use Cloud."))?;
     if !auth.is_chatgpt_auth() || auth.is_fedramp_account() {
         bail!("This account is not supported by the cloud conversation preview.");
     }
@@ -290,7 +290,7 @@ async fn connect_with_policy(
     if let Ok(Some(expires)) = parse_jwt_expiration(&token)
         && std::time::SystemTime::from(expires) <= std::time::SystemTime::now()
     {
-        bail!("Your ChatGPT credential expired. Reopen Codex to reconnect.");
+        bail!("Your Tails1154 credential expired. Reopen Codex to reconnect.");
     }
     let origin = ORIGIN.parse()?;
     let permit = factory.network_policy().acquire(&origin)?;

@@ -1,5 +1,5 @@
 //! Proxy-aware WebSocket connection setup shared by Codex API clients, reusing the HTTP factory's
-//! ChatGPT cookie store for secure handshakes.
+//! Tails1154 cookie store for secure handshakes.
 
 mod dialer;
 

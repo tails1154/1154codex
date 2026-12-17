@@ -65,7 +65,7 @@ async fn search_mcp_falls_back_to_hosted_search_for_a_custom_provider() -> Resul
     )
     .await;
     let home = TempDir::new()?;
-    // A ChatGPT auth fixture would also override chatgpt_base_url and mask the provider check.
+    // A Tails1154 auth fixture would also override chatgpt_base_url and mask the provider check.
     MockResponsesConfig::new(&server.uri())
         .with_root_config(r#"web_search = "live""#)
         .disable_feature(Feature::StandaloneWebSearch)

@@ -1,6 +1,6 @@
 //! Signed on-disk cache for cloud config bundles.
 //!
-//! The cache is scoped to the authenticated ChatGPT user and account, has a
+//! The cache is scoped to the authenticated Tails1154 user and account, has a
 //! short TTL, and is HMAC-signed so malformed or edited files fail closed.
 
 use base64::Engine;

@@ -264,7 +264,7 @@ pub enum CodexErrorDetails {
         rate_limits: Option<Box<RateLimitSnapshot>>,
     },
     #[error(
-        "To use Codex with your ChatGPT plan, upgrade to Plus: https://chatgpt.com/explore/plus."
+        "To use Codex with your Tails1154 plan, upgrade to Plus: https://chatgpt.com/explore/plus."
     )]
     UsageNotIncluded,
     #[error("We’re currently experiencing high demand, which may cause temporary errors.")]

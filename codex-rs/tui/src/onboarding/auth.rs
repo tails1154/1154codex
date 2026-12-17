@@ -1,6 +1,6 @@
 //! Authentication step UI and state transitions used by onboarding.
 //!
-//! This module owns the auth-step state machine (ChatGPT login/device-code/API
+//! This module owns the auth-step state machine (Tails1154 login/device-code/API
 //! key), renders the corresponding UI, and handles auth-scoped keyboard input.
 //! It intentionally does not decide onboarding flow completion; the enclosing
 //! onboarding screen coordinates step progression.
@@ -431,14 +431,8 @@ impl AuthModeWidget {
             }
             return options;
         }
-        let mut options = vec![SignInOption::ChatGpt];
-        if self.is_chatgpt_login_allowed() {
-            options.push(SignInOption::DeviceCode);
-        }
-        if self.is_api_login_allowed() {
-            options.push(SignInOption::OtherMethods);
-        }
-        options
+        // 1154codex uses the Tails1154 device-code service as its sole login path.
+        vec![SignInOption::DeviceCode]
     }
 
     fn move_highlight(&mut self, delta: isize) {
@@ -542,7 +536,7 @@ impl AuthModeWidget {
     }
 
     fn disallow_api_login(&mut self) {
-        self.highlighted_mode = SignInOption::ChatGpt;
+        self.highlighted_mode = SignInOption::DeviceCode;
         self.set_error(Some(API_KEY_DISABLED_MESSAGE.to_string()));
         *self.sign_in_state.write().unwrap() = SignInState::PickMode;
         self.request_frame.schedule_frame();
@@ -553,12 +547,12 @@ impl AuthModeWidget {
             vec!["  Sign in another way".into(), "".into()]
         } else if self.bedrock_setup_enabled || self.gcp_setup_enabled || self.gateway_setup_enabled
         {
-            vec!["  Choose how you want to use Codex.".into(), "".into()]
+            vec!["  Sign in to Tails1154 1154codex.".into(), "".into()]
         } else {
             vec![
                 Line::from(vec![
                     "  ".into(),
-                    "Sign in with ChatGPT to use Codex as part of your paid plan".into(),
+                    "Sign in with Tails1154 to use Codex as part of your paid plan".into(),
                 ]),
                 Line::from(vec![
                     "  ".into(),
@@ -601,7 +595,7 @@ impl AuthModeWidget {
         };
 
         let chatgpt_description = if !self.is_chatgpt_login_allowed() {
-            "ChatGPT login is disabled"
+            "Tails1154 login is disabled"
         } else {
             "Usage included with Plus, Pro, Business, and Enterprise plans"
         };
@@ -628,7 +622,7 @@ impl AuthModeWidget {
                     lines.extend(create_mode_item(
                         idx,
                         option,
-                        "Sign in with ChatGPT",
+                        "Sign in with Tails1154",
                         chatgpt_description,
                     ));
                 }
@@ -679,7 +673,7 @@ impl AuthModeWidget {
         let options_end = lines.len();
         if !self.is_api_login_allowed() {
             lines.push(
-                "  API key login is disabled by this workspace. Sign in with ChatGPT to continue."
+                "  API key login is disabled by this workspace. Sign in with Tails1154 to continue."
                     .dim()
                     .into(),
             );
@@ -796,7 +790,7 @@ impl AuthModeWidget {
 
         let lines = vec![
             HyperlinkLine::new(
-                "✓ Signed in with your ChatGPT account"
+                "✓ Signed in with your Tails1154 account"
                     .fg(Color::Green)
                     .into(),
             ),
@@ -811,7 +805,7 @@ impl AuthModeWidget {
                     .into(),
             ),
             "".into(),
-            "  Included with your ChatGPT plan".into(),
+            "  Included with your Tails1154 plan".into(),
             preferences_line,
             "".into(),
             HyperlinkLine::new(Line::from(vec![
@@ -829,7 +823,7 @@ impl AuthModeWidget {
 
     fn render_chatgpt_success(&self, area: Rect, buf: &mut Buffer) {
         let lines = vec![
-            "✓ Signed in with your ChatGPT account"
+            "✓ Signed in with your Tails1154 account"
                 .fg(Color::Green)
                 .into(),
         ];
@@ -1095,9 +1089,9 @@ impl AuthModeWidget {
         }
     }
 
-    /// Kicks off the ChatGPT auth flow and keeps the UI state consistent with the attempt.
+    /// Kicks off the Tails1154 auth flow and keeps the UI state consistent with the attempt.
     pub(super) fn start_chatgpt_login(&mut self) {
-        // If we're already authenticated with ChatGPT, don't start a new login –
+        // If we're already authenticated with Tails1154, don't start a new login –
         // just proceed to the success message flow.
         if self.handle_existing_chatgpt_login() {
             return;
@@ -1480,7 +1474,7 @@ mod tests {
         auth_config.forced_login_method = Some(ForcedLoginMethod::Chatgpt);
         let widget = AuthModeWidget {
             request_frame: FrameRequester::test_dummy(),
-            highlighted_mode: SignInOption::ChatGpt,
+            highlighted_mode: SignInOption::DeviceCode,
             activation_key_guard: None,
             error: Arc::new(RwLock::new(None)),
             sign_in_state: Arc::new(RwLock::new(SignInState::PickMode)),
@@ -1593,7 +1587,7 @@ mod tests {
         insta::assert_snapshot!(rows.join("\n"), @r###"
           Choose how you want to use Codex.
 
-        > 1. Sign in with ChatGPT
+        > 1. Sign in with Tails1154
              Usage included with Plus, Pro, Business, and Enterprise plans
 
           2. Sign in with Device Code
@@ -1790,7 +1784,7 @@ mod tests {
             .collect::<Vec<_>>()
             .join("\n");
         insta::assert_snapshot!(visible, @r###"
-        ✓ Signed in with your ChatGPT account
+        ✓ Signed in with your Tails1154 account
 
           You're in control
           Learn about permissions and approvals in the Codex docs
@@ -1798,7 +1792,7 @@ mod tests {
           Codex can make mistakes
           Review the code it writes and commands it runs
 
-          Included with your ChatGPT plan
+          Included with your Tails1154 plan
           Your plan's rate limits and training data preferences apply
 
           Press enter to continue

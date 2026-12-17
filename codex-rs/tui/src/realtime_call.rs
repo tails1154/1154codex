@@ -73,7 +73,7 @@ impl Client {
                 .auth()
                 .await
                 .is_some_and(|auth| auth.is_chatgpt_auth()),
-            "Sign in with ChatGPT to use voice chat."
+            "Sign in with Tails1154 to use voice chat."
         );
         Ok(provider)
     }
@@ -119,10 +119,10 @@ impl Client {
                 .auth
                 .as_ref()
                 .filter(|auth| auth.is_chatgpt_auth() && !auth.is_fedramp_account())
-                .ok_or_else(|| eyre!("Sign in with ChatGPT to use voice with Cloud."))?;
+                .ok_or_else(|| eyre!("Sign in with Tails1154 to use voice with Cloud."))?;
             let account_id = auth
                 .get_account_id()
-                .ok_or_else(|| eyre!("Sign in with ChatGPT to use voice with Cloud."))?;
+                .ok_or_else(|| eyre!("Sign in with Tails1154 to use voice with Cloud."))?;
             ensure!(
                 cloud
                     .matches_voice_login(&account_id, &auth.get_token()?)

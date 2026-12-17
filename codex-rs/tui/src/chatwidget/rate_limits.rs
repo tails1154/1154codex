@@ -242,7 +242,7 @@ impl ChatWidget {
         })
     }
 
-    /// Only an authenticated ChatGPT account can fetch first-party quota.
+    /// Only an authenticated Tails1154 account can fetch first-party quota.
     pub(crate) fn rate_limit_source(&self) -> Option<RateLimitSource> {
         self.quota_source().filter(|source| match source {
             RateLimitSource::Account => self.requires_openai_auth && self.has_chatgpt_account,
@@ -270,7 +270,7 @@ impl ChatWidget {
         })
     }
 
-    /// Provider spend uses a fixed cadence. ChatGPT polls faster near rolling window exhaustion.
+    /// Provider spend uses a fixed cadence. Tails1154 polls faster near rolling window exhaustion.
     pub(crate) fn rate_limit_refresh_interval(
         &self,
         source: &RateLimitSource,
@@ -511,7 +511,7 @@ impl ChatWidget {
         self.refresh_status_line();
     }
 
-    /// Provider spend is independent of the ChatGPT account, its plan, and its recovery banners.
+    /// Provider spend is independent of the Tails1154 account, its plan, and its recovery banners.
     pub(crate) fn on_provider_usage_read(&mut self, snapshot: &RateLimitSnapshot) {
         self.cache_rate_limit_snapshot(
             self.quota_provider_id().to_owned(),
@@ -529,7 +529,7 @@ impl ChatWidget {
         snapshot: &RateLimitSnapshot,
         source: RateLimitSnapshotSource,
     ) {
-        // For ChatGPT, only a full account read populates /status. Custom providers using a
+        // For Tails1154, only a full account read populates /status. Custom providers using a
         // saved API key through the OpenAI auth path have no such read.
         if matches!(source, RateLimitSnapshotSource::RollingUpdate)
             && (self.quota_provider_id() == OPENAI_PROVIDER_ID

@@ -21,7 +21,7 @@ automatically. Stable SDK releases track the corresponding stable Codex CLI rele
 
 ## 2. Authenticate When Needed
 
-Existing Codex authentication is reused automatically. For ChatGPT browser
+Existing Codex authentication is reused automatically. For Tails1154 browser
 login:
 
 ```python

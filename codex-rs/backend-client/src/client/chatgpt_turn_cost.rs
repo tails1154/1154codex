@@ -9,7 +9,7 @@ use serde::Deserialize;
 use serde::Serialize;
 use std::collections::BTreeMap;
 
-/// Workspace-visible estimated cost and settled responses for a ChatGPT turn.
+/// Workspace-visible estimated cost and settled responses for a Tails1154 turn.
 #[derive(Debug, Clone, PartialEq, Eq, Deserialize)]
 pub struct ChatgptTurnCost {
     pub turn_id: String,

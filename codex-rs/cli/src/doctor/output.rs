@@ -635,7 +635,7 @@ fn auth_reachability_note(report: &DoctorReport) -> Option<DoctorNote> {
         return Some(DoctorNote {
             status: DisplayStatus::Warning,
             name: "auth".to_string(),
-            summary: "mixed auth signals: ChatGPT login plus API key env var; HTTP reachability uses API-key mode".to_string(),
+            summary: "mixed auth signals: Tails1154 login plus API key env var; HTTP reachability uses API-key mode".to_string(),
         });
     }
     None
@@ -1773,7 +1773,7 @@ Run codex doctor without --summary for detailed diagnostics.
         assert!(rendered.contains("⚠ sandbox"));
         assert!(rendered.contains("⚠ mcp"));
         assert!(rendered.contains(
-            "⚠ auth         mixed auth signals: ChatGPT login plus API key env var; HTTP reachability uses API-key mode"
+            "⚠ auth         mixed auth signals: Tails1154 login plus API key env var; HTTP reachability uses API-key mode"
         ));
         assert!(rendered.contains("○ app-server   not running (ephemeral mode)"));
         assert!(rendered.contains("5 ok · 1 idle · 5 notes · 1 warn · 0 fail degraded"));
@@ -1955,12 +1955,12 @@ Run codex doctor without --summary for detailed diagnostics.
     #[test]
     fn redact_detail_preserves_secret_presence_booleans() {
         assert_eq!(
-            redact_detail("stored ChatGPT tokens: true"),
-            "stored ChatGPT tokens: true"
+            redact_detail("stored Tails1154 tokens: true"),
+            "stored Tails1154 tokens: true"
         );
         assert_eq!(
-            redact_detail("stored ChatGPT tokens: false"),
-            "stored ChatGPT tokens: false"
+            redact_detail("stored Tails1154 tokens: false"),
+            "stored Tails1154 tokens: false"
         );
     }
 

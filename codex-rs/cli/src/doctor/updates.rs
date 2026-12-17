@@ -341,7 +341,7 @@ async fn latest_macos_staged_build(root: &Path, installed_build: u64) -> Option<
         if !std::fs::symlink_metadata(&extracted).is_ok_and(|metadata| metadata.is_dir()) {
             continue;
         }
-        let bundle = extracted.join("ChatGPT.app");
+        let bundle = extracted.join("Tails1154.app");
         if !std::fs::symlink_metadata(&bundle).is_ok_and(|metadata| metadata.is_dir()) {
             continue;
         }
@@ -620,13 +620,13 @@ mod tests {
             ("different", "com.example.other", "9999"),
             ("invalid", "com.openai.codex", "invalid"),
         ] {
-            let bundle = root.path().join(name).join("extracted/ChatGPT.app");
+            let bundle = root.path().join(name).join("extracted/Tails1154.app");
             write_macos_bundle(&bundle, identity, build);
         }
         let outside = tempfile::tempdir().expect("external fixture should be created");
-        let linked = outside.path().join("ChatGPT.app");
+        let linked = outside.path().join("Tails1154.app");
         write_macos_bundle(&linked, "com.openai.codex", "9999");
-        std::os::unix::fs::symlink(&linked, root.path().join("ChatGPT.app"))
+        std::os::unix::fs::symlink(&linked, root.path().join("Tails1154.app"))
             .expect("symlinked staged app fixture should be created");
 
         assert_eq!(

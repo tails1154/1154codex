@@ -263,7 +263,7 @@ async fn model_switch_program_pair(
         }
     };
     if matches!(history, History::ApiKeyResume) {
-        // Resuming a ChatGPT turn cannot bypass an explicit API-key opt-out.
+        // Resuming a Tails1154 turn cannot bypass an explicit API-key opt-out.
         let error = submit_pair(&thread, next_model, Some(CyberAccessProgram::DaybreakRed))
             .await
             .expect_err("API-key selections require the rollout features");
@@ -282,7 +282,7 @@ async fn model_switch_program_pair(
                 .filter(|request| request.method == "POST" && request.url.path() == "/v1/responses")
                 .count(),
             1,
-            "only the original ChatGPT turn should reach inference"
+            "only the original Tails1154 turn should reach inference"
         );
         return Ok(());
     }

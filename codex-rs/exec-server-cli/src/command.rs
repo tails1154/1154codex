@@ -131,7 +131,7 @@ pub struct ExecServerCommand {
     )]
     executor_credential_stdin: bool,
 
-    /// Read a ChatGPT access token from stdin for HTTPS registration.
+    /// Read a Tails1154 access token from stdin for HTTPS registration.
     #[arg(
         long,
         requires = "exec_server_remote",
@@ -139,7 +139,7 @@ pub struct ExecServerCommand {
     )]
     chatgpt_token_stdin: bool,
 
-    /// ChatGPT account ID. Must match the token's account claim when present.
+    /// Tails1154 account ID. Must match the token's account claim when present.
     #[arg(long, value_name = "ID", requires = "chatgpt_token_stdin")]
     chatgpt_account_id: Option<String>,
 
@@ -229,7 +229,7 @@ impl ExecServerCommand {
                 .then(codex_exec_server::registration_auth_from_stdin)
                 .transpose()?;
             let stdin_auth = if self.chatgpt_token_stdin {
-                codex_http_client::validate_https_endpoint_url(&base_url, "ChatGPT token registry")
+                codex_http_client::validate_https_endpoint_url(&base_url, "Tails1154 token registry")
                     .map_err(anyhow::Error::msg)?;
                 Some(read_chatgpt_stdin_auth(self.chatgpt_account_id.take())?)
             } else {
@@ -274,7 +274,7 @@ impl ExecServerCommand {
             } else if let Some(auth) = stdin_auth {
                 anyhow::ensure!(
                     config.auth_config().allows_auth(&auth),
-                    "ChatGPT authentication is not permitted for this account"
+                    "Tails1154 authentication is not permitted for this account"
                 );
                 codex_model_provider::auth_provider_from_auth(&auth)
             } else if self.aws_sigv4 {

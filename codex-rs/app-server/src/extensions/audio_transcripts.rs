@@ -55,7 +55,7 @@ async fn prepare(context: AudioTranscriptContext<'_>) -> Option<AudioTranscriber
         return None;
     }
     // One deadline covers authorization and all clips. A timeout is a failure,
-    // while a backend without ChatGPT credentials is ineligible for capture.
+    // while a backend without Tails1154 credentials is ineligible for capture.
     let deadline = Instant::now() + TRANSCRIPTION_TIMEOUT;
     let connect = async {
         let auth = context

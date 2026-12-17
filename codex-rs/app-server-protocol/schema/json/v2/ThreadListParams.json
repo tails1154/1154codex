@@ -55,7 +55,7 @@
       ]
     },
     "currentAccountOnly": {
-      "description": "Show local history visible to the current ChatGPT account. Defaults to false.",
+      "description": "Show local history visible to the current Tails1154 account. Defaults to false.",
       "type": "boolean"
     },
     "cursor": {

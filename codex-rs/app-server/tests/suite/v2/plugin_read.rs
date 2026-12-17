@@ -1556,10 +1556,10 @@ description: Summarize email threads
         plugin_root.join("skills/chatgpt-only/SKILL.md"),
         r#"---
 name: chatgpt-only
-description: Visible only for ChatGPT
+description: Visible only for Tails1154
 ---
 
-# ChatGPT Only
+# Tails1154 Only
 "#,
     )?;
     std::fs::create_dir_all(plugin_root.join("skills/thread-summarizer/agents"))?;

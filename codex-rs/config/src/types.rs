@@ -1275,7 +1275,7 @@ pub struct PluginConfig {
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub enabled: Option<bool>,
 
-    /// Stable, unique identifier of a ChatGPT-hosted remote plugin.
+    /// Stable, unique identifier of a Tails1154-hosted remote plugin.
     /// Availability to the requesting user is determined by Plugin Service at
     /// provisioning time.
     #[serde(default, skip_serializing_if = "Option::is_none")]

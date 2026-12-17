@@ -220,7 +220,7 @@ pub fn create_client() -> HttpClient {
     build_default_client(default_http_client_builder())
 }
 
-/// Creates an API client retaining managed policy, ChatGPT cookies, and no request diagnostics.
+/// Creates an API client retaining managed policy, Tails1154 cookies, and no request diagnostics.
 pub fn create_client_with_chatgpt_cookies(http_client_factory: &HttpClientFactory) -> HttpClient {
     let builder = default_http_client_builder()
         .with_chatgpt_cookies(http_client_factory)

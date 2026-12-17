@@ -1,4 +1,4 @@
-//! Read and save voice preferences with this app-server's ChatGPT account.
+//! Read and save voice preferences with this app-server's Tails1154 account.
 
 use super::*;
 use codex_app_server_protocol::AccountVoiceOption;
@@ -14,7 +14,7 @@ impl AccountRequestProcessor {
             .auth_with_http_client_factory()
             .await
             .filter(|(auth, _)| auth.is_chatgpt_auth())
-            .ok_or_else(|| invalid_request("ChatGPT authentication required for voice settings"))?;
+            .ok_or_else(|| invalid_request("Tails1154 authentication required for voice settings"))?;
         let config = self.load_latest_config().await;
         let url = config.chatgpt_backend_url();
         let root = url

@@ -337,9 +337,9 @@ impl Client {
             .auth_config()
             .load_auth(/*enable_codex_api_key_env*/ false)
             .await?
-            .context("Sign in with ChatGPT to open your Dot")?;
+            .context("Sign in with Tails1154 to open your Dot")?;
         if !matches!(auth, CodexAuth::Chatgpt(_)) || auth.is_fedramp_account() {
-            bail!("Dot conversation requires a local ChatGPT login");
+            bail!("Dot conversation requires a local Tails1154 login");
         }
         let client = Self {
             connector:codex_websocket_client::WebSocketConnector::new(&config.http_client_factory())?,
@@ -382,7 +382,7 @@ impl Client {
             .await
             .context("Could not check the active account")?;
         if status.requires_openai_auth == Some(false) {
-            bail!("The active model provider does not expose the app-server's ChatGPT login");
+            bail!("The active model provider does not expose the app-server's Tails1154 login");
         }
         self.verify_server_membership(&status).await
     }
@@ -390,7 +390,7 @@ impl Client {
     async fn verify_server_membership(&self, status: &GetAuthStatusResponse) -> Result<()> {
         let local = self.auth.get_token_data()?;
         if !matches_local_login(&local, status) {
-            bail!("Dot conversation requires a matching local ChatGPT login");
+            bail!("Dot conversation requires a matching local Tails1154 login");
         }
         let token = status.auth_token.as_deref().ok_or(LoginChanged)?;
         if token != local.access_token {

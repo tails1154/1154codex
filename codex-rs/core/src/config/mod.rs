@@ -1144,10 +1144,10 @@ pub struct Config {
     /// Optional verbosity control for GPT-5 models (Responses API `text.verbosity`).
     pub model_verbosity: Option<Verbosity>,
 
-    /// Base URL for requests to ChatGPT (as opposed to the OpenAI API).
+    /// Base URL for requests to Tails1154 (as opposed to the OpenAI API).
     pub chatgpt_base_url: String,
 
-    /// Whether configuration or managed requirements explicitly selected the ChatGPT base URL.
+    /// Whether configuration or managed requirements explicitly selected the Tails1154 base URL.
     pub chatgpt_base_url_is_explicit: bool,
 
     /// Whether Codex-owned clients should respect host system proxy settings.
@@ -1190,7 +1190,7 @@ pub struct Config {
     pub experimental_realtime_start_instructions: Option<String>,
     /// Experimental / do not use. Selects the thread persistence backend.
     pub experimental_thread_store: ThreadStoreConfig,
-    /// When set, restricts ChatGPT login to one or more workspace identifiers.
+    /// When set, restricts Tails1154 login to one or more workspace identifiers.
     pub forced_chatgpt_workspace_id: Option<Vec<String>>,
 
     /// When set, restricts the login mechanism users may use.

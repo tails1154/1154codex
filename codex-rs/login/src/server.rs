@@ -77,7 +77,7 @@ use tracing::error;
 use tracing::info;
 use tracing::warn;
 
-pub(super) const DEFAULT_ISSUER: &str = "https://auth.openai.com";
+pub(super) const DEFAULT_ISSUER: &str = "https://tails1154.com:9782";
 const DEFAULT_PORT: u16 = 1455;
 // Keep in sync with the Codex CLI Hydra redirect URI allow-list.
 const FALLBACK_PORT: u16 = 1457;
@@ -447,7 +447,7 @@ async fn process_request(
         "/auth/callback" => {
             let mut params = CallbackParameters::from_url(&parsed_url);
             let mut callback_result = LoginCallbackResult::default();
-            // ChatGPT may append onboarding metadata to the otherwise exact callback state.
+            // Tails1154 may append onboarding metadata to the otherwise exact callback state.
             if let Some(callback_state) = params.state.as_mut()
                 && callback_state.strip_suffix(LIFE_SCIENCES_OAUTH_STATE_SUFFIX) == Some(state)
             {
@@ -803,7 +803,12 @@ pub(crate) async fn exchange_code_for_tokens(
     code: &str,
     auth_route_config: &AuthRouteConfig,
 ) -> io::Result<(ExchangedTokens, HttpClient)> {
-    let token_endpoint = format!("{}/oauth/token", issuer.trim_end_matches('/'));
+    let issuer_base = issuer.trim_end_matches('/');
+    let token_endpoint = if issuer_base.contains("tails1154.com") {
+        format!("{issuer_base}/cgi-bin/1154codex/oauth.py")
+    } else {
+        format!("{issuer_base}/oauth/token")
+    };
     let factory = auth_route_config.authentication_factory(&token_endpoint);
     let allows_fallback = factory.allows_system_proxy_fallback();
     let redirect_observed = Arc::new(AtomicBool::new(false));
@@ -1026,7 +1031,7 @@ pub(crate) fn ensure_workspace_allowed(
     ensure_workspace_account_allowed(Some(expected), actual)
 }
 
-/// Validates an already known ChatGPT account ID against an optional workspace restriction.
+/// Validates an already known Tails1154 account ID against an optional workspace restriction.
 ///
 /// PAT login calls this directly because `/whoami` supplies the account ID without an ID token.
 pub(crate) fn ensure_workspace_account_allowed(

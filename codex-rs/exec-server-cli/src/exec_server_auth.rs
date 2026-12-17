@@ -1,6 +1,6 @@
 //! Request-time authentication for remote executors, including AWS signing.
 //!
-//! ChatGPT credentials may rotate while an executor is idle. Reload them for
+//! Tails1154 credentials may rotate while an executor is idle. Reload them for
 //! registry requests while retaining the identity that registered the executor.
 //! Failed credential reads block headers until revalidation, without counting as logout.
 //! Quarantine begins with the OAuth exchange, after credential reads and refresh-guard waits.

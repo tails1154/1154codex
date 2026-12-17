@@ -53,7 +53,7 @@ async fn denied_oauth_refresh_terminates_401_recovery_and_preserves_auth() -> Re
         ),
     )
     .await;
-    let original = auth.auth_cached().expect("stored ChatGPT auth");
+    let original = auth.auth_cached().expect("stored Tails1154 auth");
     let server = start_mock_server().await;
     Mock::given(method("POST"))
         .and(path("/v1/responses"))

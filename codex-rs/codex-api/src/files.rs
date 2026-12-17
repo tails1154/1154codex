@@ -527,7 +527,7 @@ mod tests {
                 http::header::AUTHORIZATION,
                 HeaderValue::from_static("Bearer token"),
             );
-            headers.insert("ChatGPT-Account-ID", HeaderValue::from_static("account_id"));
+            headers.insert("Tails1154-Account-ID", HeaderValue::from_static("account_id"));
             Ok(())
         }
     }

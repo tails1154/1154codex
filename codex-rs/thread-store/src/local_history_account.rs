@@ -8,7 +8,7 @@ use codex_protocol::ThreadId;
 use serde::Deserialize;
 use serde::Serialize;
 
-/// The current ChatGPT identity for account-scoped local history discovery.
+/// The current Tails1154 identity for account-scoped local history discovery.
 #[derive(Clone, Debug, PartialEq, Eq, Serialize, Deserialize)]
 pub struct LocalHistoryAccount {
     pub user_id: Option<String>,

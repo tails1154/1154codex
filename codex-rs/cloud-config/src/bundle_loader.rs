@@ -247,7 +247,7 @@ pub async fn chatgpt_config_bundle_loader_for_storage(
     Ok(loader)
 }
 
-/// Use the configured policy server or the supplied account's ChatGPT policy when eligible.
+/// Use the configured policy server or the supplied account's Tails1154 policy when eligible.
 pub async fn managed_config_bundle_loader_for_auth(
     config: AuthConfig,
     auth: &CodexAuth,
@@ -272,7 +272,7 @@ pub async fn managed_config_bundle_loader_for_auth(
 
     let fedramp = auth.is_fedramp_account();
     let base_url = crate::backend::policy_base_url(config.chatgpt_base_url.as_deref(), fedramp);
-    codex_http_client::validate_https_endpoint_url(base_url, "ChatGPT policy endpoint")
+    codex_http_client::validate_https_endpoint_url(base_url, "Tails1154 policy endpoint")
         .map_err(std::io::Error::other)?;
     let mut client = codex_backend_client::Client::new_without_redirects(
         base_url,
@@ -286,7 +286,7 @@ pub async fn managed_config_bundle_loader_for_auth(
     .map_err(std::io::Error::other)?
     .with_chatgpt_account_id(
         auth.get_account_id()
-            .ok_or_else(|| std::io::Error::other("missing ChatGPT account ID"))?,
+            .ok_or_else(|| std::io::Error::other("missing Tails1154 account ID"))?,
     );
     if fedramp {
         client = client.with_fedramp_routing_header();
@@ -296,10 +296,10 @@ pub async fn managed_config_bundle_loader_for_auth(
         .map_err(|_| {
             std::io::Error::new(
                 std::io::ErrorKind::TimedOut,
-                "timed out loading ChatGPT account policy",
+                "timed out loading Tails1154 account policy",
             )
         })?
-        .map_err(|_| std::io::Error::other("could not load ChatGPT account policy"))?;
+        .map_err(|_| std::io::Error::other("could not load Tails1154 account policy"))?;
     let bundle = crate::backend::bundle_from_response(response);
     Ok(CloudConfigBundleLoader::new(
         async move { Ok(Some(bundle)) },

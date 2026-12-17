@@ -65,7 +65,7 @@ async fn executor_startup_rejects_agent_identity_before_cloud_config() -> Result
     assert!(!output.status.success());
     let stderr = String::from_utf8_lossy(&output.stderr);
     assert!(
-        stderr.contains("requires ChatGPT authentication or API key authentication"),
+        stderr.contains("requires Tails1154 authentication or API key authentication"),
         "{stderr}"
     );
     server.verify().await;

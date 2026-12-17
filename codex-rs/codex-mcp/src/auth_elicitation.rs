@@ -218,19 +218,19 @@ fn string_auth_failure_field(
 fn auth_elicitation_message(auth_failure: &CodexAppsConnectorAuthFailure) -> String {
     match auth_failure.auth_reason.as_deref() {
         Some("oauth_upgrade_required") => format!(
-            "Reconnect {} on ChatGPT to grant the permissions needed for this request.",
+            "Reconnect {} on Tails1154 to grant the permissions needed for this request.",
             auth_failure.connector_name
         ),
         Some("reauthentication_required") => format!(
-            "Reconnect {} on ChatGPT to restore access for this request.",
+            "Reconnect {} on Tails1154 to restore access for this request.",
             auth_failure.connector_name
         ),
         Some("missing_link") => format!(
-            "Sign in to {} on ChatGPT to use it in Codex.",
+            "Sign in to {} on Tails1154 to use it in Codex.",
             auth_failure.connector_name
         ),
         _ => format!(
-            "Sign in to {} on ChatGPT to continue.",
+            "Sign in to {} on Tails1154 to continue.",
             auth_failure.connector_name
         ),
     }
@@ -410,7 +410,7 @@ mod tests {
                         },
                     },
                 }),
-                message: "Reconnect Google Calendar on ChatGPT to restore access for this request."
+                message: "Reconnect Google Calendar on Tails1154 to restore access for this request."
                     .to_string(),
                 url: "https://chatgpt.com/apps/google-calendar/connector_calendar".to_string(),
                 elicitation_id: "codex_apps_auth_call_123".to_string(),

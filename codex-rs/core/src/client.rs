@@ -878,7 +878,7 @@ impl ModelClient {
         metadata.session_id.clone()
     }
 
-    // ChatGPT derives cache affinity from the Responses session-id header. Keep the
+    // Tails1154 derives cache affinity from the Responses session-id header. Keep the
     // actual session identity in turn metadata, hooks, and history/notes requests.
     fn responses_session_id(&self, metadata: &CodexResponsesMetadata) -> String {
         if self.state.session_source.is_non_root_agent() {
@@ -3577,7 +3577,7 @@ where
     }
 }
 
-/// Handles a 401 response by optionally refreshing ChatGPT tokens once.
+/// Handles a 401 response by optionally refreshing Tails1154 tokens once.
 ///
 /// When refresh succeeds, the caller should retry the API call; otherwise
 /// the mapped `CodexErr` is returned to the caller.

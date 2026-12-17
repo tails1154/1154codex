@@ -374,7 +374,7 @@ async fn setup_bedrock_rejects_invalid_or_conflicting_credentials() -> Result<()
     .await??;
     assert_eq!(
         error.error.message,
-        "Amazon Bedrock login is disabled. Use ChatGPT login instead."
+        "Amazon Bedrock login is disabled. Use Tails1154 login instead."
     );
     assert!(!home.path().join(".env").exists());
 

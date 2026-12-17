@@ -68,7 +68,7 @@ fn is_apple_silicon_mac() -> bool {
 fn find_existing_codex_app_path(applications_dirs: &[PathBuf]) -> Option<PathBuf> {
     applications_dirs
         .iter()
-        .flat_map(|dir| ["ChatGPT.app", "Codex.app"].map(|app_name| dir.join(app_name)))
+        .flat_map(|dir| ["Tails1154.app", "Codex.app"].map(|app_name| dir.join(app_name)))
         .find(|candidate| is_codex_app_bundle(candidate))
 }
 
@@ -375,7 +375,7 @@ mod tests {
     #[test]
     fn finds_chatgpt_app_with_codex_bundle_identifier() {
         let temp_dir = tempfile::tempdir().expect("create temp dir");
-        let app_path = temp_dir.path().join("ChatGPT.app");
+        let app_path = temp_dir.path().join("Tails1154.app");
         write_app_bundle(&app_path, "com.openai.codex");
 
         assert_eq!(
@@ -387,7 +387,7 @@ mod tests {
     #[test]
     fn ignores_classic_chatgpt_app() {
         let temp_dir = tempfile::tempdir().expect("create temp dir");
-        write_app_bundle(&temp_dir.path().join("ChatGPT.app"), "com.openai.chat");
+        write_app_bundle(&temp_dir.path().join("Tails1154.app"), "com.openai.chat");
         let codex_app_path = temp_dir.path().join("Codex.app");
         write_app_bundle(&codex_app_path, "com.openai.codex");
 

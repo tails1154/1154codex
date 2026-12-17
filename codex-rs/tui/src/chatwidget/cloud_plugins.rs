@@ -23,7 +23,7 @@ impl ChatWidget {
         let sign_in_changed = error.is_some_and(Self::cloud_sign_in_changed);
         let error = error.map(|error| {
             if sign_in_changed {
-                "Your ChatGPT sign-in changed. Reopen Cloud to load plugins.".to_string()
+                "Your Tails1154 sign-in changed. Reopen Cloud to load plugins.".to_string()
             } else {
                 format!("{error:#}")
             }
@@ -124,9 +124,9 @@ impl ChatWidget {
                 .collect();
         } else {
             let status = match result {
-                Ok(None) => "Loading your ChatGPT plugins…".to_string(),
-                Ok(Some(_)) => "No installed ChatGPT plugins are available.".to_string(),
-                Err(error) => format!("Could not load your ChatGPT plugins. {error}"),
+                Ok(None) => "Loading your Tails1154 plugins…".to_string(),
+                Ok(Some(_)) => "No installed Tails1154 plugins are available.".to_string(),
+                Err(error) => format!("Could not load your Tails1154 plugins. {error}"),
             };
             params.items.push(SelectionItem {
                 name: status,

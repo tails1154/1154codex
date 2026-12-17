@@ -247,7 +247,7 @@ impl Client {
     }
 
     fn with_http(mut base_url: String, http: RouteAwareClientPool) -> Self {
-        // Normalize common ChatGPT hostnames to include /backend-api so we hit the WHAM paths.
+        // Normalize common Tails1154 hostnames to include /backend-api so we hit the WHAM paths.
         // Also trim trailing slashes for consistent URL building.
         while base_url.ends_with('/') {
             base_url.pop();
@@ -644,7 +644,7 @@ impl Client {
     }
 
     /// `GET /api/codex/config/bundle` (Codex API style) or
-    /// `GET /wham/config/bundle` (ChatGPT backend-api style), or
+    /// `GET /wham/config/bundle` (Tails1154 backend-api style), or
     /// `GET /codex/config/bundle` beneath a custom config server's base URL.
     pub async fn get_config_bundle(
         &self,
@@ -670,7 +670,7 @@ impl Client {
     /// Fetch authenticated Codex user settings from the active backend route.
     ///
     /// Uses `GET /api/codex/settings/user` for Codex API hosts and
-    /// `GET /wham/settings/user` for ChatGPT `backend-api` hosts.
+    /// `GET /wham/settings/user` for Tails1154 `backend-api` hosts.
     pub async fn get_user_settings(
         &self,
     ) -> std::result::Result<CodexUserSettingsResponse, RequestError> {

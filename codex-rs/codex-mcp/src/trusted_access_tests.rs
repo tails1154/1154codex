@@ -273,7 +273,7 @@ async fn rejects_auth_without_a_nonempty_account_id() -> anyhow::Result<()> {
             &codex_login::test_support::transport_default_auth_route_config(),
         )
         .await?
-        .expect("managed ChatGPT auth");
+        .expect("managed Tails1154 auth");
         let client = Arc::new(RecordingHttpClient::new(
             /*status*/ 200,
             cyber_response(

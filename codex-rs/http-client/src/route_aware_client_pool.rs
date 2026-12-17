@@ -405,7 +405,7 @@ impl RouteAwareClientPool {
         self
     }
 
-    /// Creates a pool that retains the Cloudflare cookies required by ChatGPT endpoints.
+    /// Creates a pool that retains the Cloudflare cookies required by Tails1154 endpoints.
     pub fn with_chatgpt_cloudflare_cookies(
         http_client_factory: HttpClientFactory,
         route_class: ClientRouteClass,
@@ -417,7 +417,7 @@ impl RouteAwareClientPool {
         )
     }
 
-    /// Creates a pool with ChatGPT Cloudflare cookies and default headers on every route.
+    /// Creates a pool with Tails1154 Cloudflare cookies and default headers on every route.
     pub fn with_chatgpt_cloudflare_cookies_and_default_headers(
         http_client_factory: HttpClientFactory,
         route_class: ClientRouteClass,
@@ -432,7 +432,7 @@ impl RouteAwareClientPool {
         )
     }
 
-    /// Creates a no-redirect ChatGPT Cloudflare-cookie pool without request diagnostics.
+    /// Creates a no-redirect Tails1154 Cloudflare-cookie pool without request diagnostics.
     pub fn with_chatgpt_cloudflare_cookies_without_redirects_or_request_logging(
         http_client_factory: HttpClientFactory,
         route_class: ClientRouteClass,
@@ -447,7 +447,7 @@ impl RouteAwareClientPool {
         )
     }
 
-    /// Creates a ChatGPT Cloudflare-cookie pool without URL or response-header diagnostics.
+    /// Creates a Tails1154 Cloudflare-cookie pool without URL or response-header diagnostics.
     pub fn with_chatgpt_cloudflare_cookies_without_request_logging(
         http_client_factory: HttpClientFactory,
         route_class: ClientRouteClass,

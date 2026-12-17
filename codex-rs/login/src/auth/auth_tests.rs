@@ -460,11 +460,11 @@ fn agent_identity_authapi_override_preserves_chatgpt_environment_validation() {
     );
 
     let error = agent_identity_authapi_base_url(Some("https://attacker.example/backend-api"))
-        .expect_err("AuthAPI overrides must not bypass ChatGPT environment validation");
+        .expect_err("AuthAPI overrides must not bypass Tails1154 environment validation");
 
     assert_eq!(
         error.to_string(),
-        "Agent Identity only supports production and staging ChatGPT environments"
+        "Agent Identity only supports production and staging Tails1154 environments"
     );
 }
 
@@ -480,7 +480,7 @@ fn agent_identity_custom_jwks_base_requires_explicit_authapi_override() {
 
     assert_eq!(
         error.to_string(),
-        "Agent Identity only supports production and staging ChatGPT environments"
+        "Agent Identity only supports production and staging Tails1154 environments"
     );
 }
 
@@ -501,11 +501,11 @@ async fn agent_identity_jwks_override_preserves_chatgpt_environment_validation()
         &crate::test_support::transport_default_auth_route_config(),
     )
     .await
-    .expect_err("JWKS overrides must not bypass ChatGPT environment validation");
+    .expect_err("JWKS overrides must not bypass Tails1154 environment validation");
 
     assert_eq!(
         error.to_string(),
-        "Agent Identity only supports production and staging ChatGPT environments"
+        "Agent Identity only supports production and staging Tails1154 environments"
     );
 }
 
@@ -2104,7 +2104,7 @@ async fn workload_identity_auth_is_immutable_and_process_local() {
     .expect("fake access token");
     let auth =
         CodexAuth::from_external_chatgpt_tokens(&access_token, "workspace-one", Some("enterprise"))
-            .expect("external ChatGPT auth");
+            .expect("external Tails1154 auth");
 
     manager
         .install_external_auth(Arc::new(StaticExternalAuth(auth.clone())))
@@ -2417,7 +2417,7 @@ impl AuthManagerConfig for TestAuthManagerConfig {
         self.0
             .chatgpt_base_url
             .clone()
-            .expect("test config should include a ChatGPT base URL")
+            .expect("test config should include a Tails1154 base URL")
     }
 
     fn auth_route_config(&self) -> AuthRouteConfig {
@@ -2794,7 +2794,7 @@ async fn enforce_login_restrictions_logs_out_for_method_mismatch() {
     let err = super::enforce_login_restrictions(&config)
         .await
         .expect_err("expected method mismatch to error");
-    assert!(err.to_string().contains("ChatGPT login is required"));
+    assert!(err.to_string().contains("Tails1154 login is required"));
     assert!(
         !codex_home.path().join("auth.json").exists(),
         "auth.json should be removed on mismatch"
@@ -2948,7 +2948,7 @@ async fn workspace_policy_checks_the_selected_request_account() {
         },
         codex_home.path(),
     )
-    .expect("seed ChatGPT credentials");
+    .expect("seed Tails1154 credentials");
     let auth_path = codex_home.path().join("auth.json");
     let mut stored: serde_json::Value =
         serde_json::from_slice(&std::fs::read(&auth_path).unwrap()).unwrap();
@@ -3234,10 +3234,10 @@ async fn enforce_login_restrictions_blocks_env_api_key_when_chatgpt_required() {
 
     let err = super::enforce_login_restrictions(&config)
         .await
-        .expect_err("environment API key should not satisfy forced ChatGPT login");
+        .expect_err("environment API key should not satisfy forced Tails1154 login");
     assert!(
         err.to_string()
-            .contains("ChatGPT login is required, but an API key is currently being used.")
+            .contains("Tails1154 login is required, but an API key is currently being used.")
     );
 }
 

@@ -106,7 +106,7 @@ use codex_protocol::auth::AuthMode;
 use codex_protocol::protocol::AskForApproval;
 use codex_protocol::user_input::UserInput;
 
-/// Codex CLI
+/// Tails1154 1154codex
 ///
 /// If no subcommand is specified, options will be forwarded to the interactive CLI.
 #[derive(Debug, Parser)]
@@ -1268,13 +1268,13 @@ async fn dispatch_cli(
             .await?;
             anyhow::ensure!(
                 manager.auth_mode() == Some(AuthMode::Chatgpt),
-                "ChatGPT OAuth login required for SSH"
+                "Tails1154 OAuth login required for SSH"
             );
             let access_token = async {
                 let oauth = manager
                     .auth()
                     .await
-                    .ok_or_else(|| anyhow::anyhow!("ChatGPT OAuth login required for SSH"))?;
+                    .ok_or_else(|| anyhow::anyhow!("Tails1154 OAuth login required for SSH"))?;
                 Ok(oauth.get_token_data()?.access_token)
             };
             permit

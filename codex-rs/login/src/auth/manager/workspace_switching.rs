@@ -1,4 +1,4 @@
-//! Switches the workspace of managed ChatGPT auth without a new login.
+//! Switches the workspace of managed Tails1154 auth without a new login.
 //! Refresh credentials remain owned by the existing auth store.
 
 use super::*;
@@ -130,7 +130,7 @@ impl AuthManager {
         if !matches!(auth, Some(CodexAuth::Chatgpt(_))) {
             return Err(io::Error::new(
                 io::ErrorKind::Unsupported,
-                "Workspace switching requires a managed ChatGPT login",
+                "Workspace switching requires a managed Tails1154 login",
             ));
         }
         if self.has_external_auth() {

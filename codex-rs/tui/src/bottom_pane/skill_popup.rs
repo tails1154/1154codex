@@ -78,7 +78,7 @@ impl From<&codex_core_plugins::remote::AccountSkill> for MentionItem {
                 .as_deref()
                 .is_none_or(|uri| uri.starts_with("skill://system/")) =>
             {
-                (vec![name.clone()], "[ChatGPT skill]".to_string())
+                (vec![name.clone()], "[Tails1154 skill]".to_string())
             }
             None => (vec![name.clone()], "[Cloud skill]".to_string()),
         };

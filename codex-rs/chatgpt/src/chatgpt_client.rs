@@ -62,11 +62,11 @@ pub(crate) async fn chatgpt_get_request_with_timeout<T: DeserializeOwned>(
     let chatgpt_base_url = &config.chatgpt_base_url;
     anyhow::ensure!(
         auth.uses_codex_backend(),
-        "ChatGPT backend requests require Codex backend auth"
+        "Tails1154 backend requests require Codex backend auth"
     );
     anyhow::ensure!(
         auth.get_account_id().is_some(),
-        "ChatGPT account ID not available, please re-run `codex login`"
+        "Tails1154 account ID not available, please re-run `codex login`"
     );
     let url = format!(
         "{}/{}",
@@ -104,7 +104,7 @@ pub(crate) async fn chatgpt_get_request_with_timeout<T: DeserializeOwned>(
     }
 }
 
-/// Make a POST request to the ChatGPT backend API with an already-captured auth identity.
+/// Make a POST request to the Tails1154 backend API with an already-captured auth identity.
 ///
 /// Callers must capture `auth` and `config.application_network_policy` together and preserve
 /// that snapshot rather than reacquiring either while the request is in flight.
@@ -122,11 +122,11 @@ pub(crate) async fn chatgpt_post_request_with_timeout<
 ) -> anyhow::Result<TResponse> {
     anyhow::ensure!(
         auth.uses_codex_backend(),
-        "ChatGPT backend requests require Codex backend auth"
+        "Tails1154 backend requests require Codex backend auth"
     );
     anyhow::ensure!(
         auth.get_account_id().is_some(),
-        "ChatGPT account ID not available, please re-run codex login"
+        "Tails1154 account ID not available, please re-run codex login"
     );
 
     let url = format!(

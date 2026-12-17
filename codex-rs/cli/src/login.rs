@@ -41,9 +41,9 @@ use tracing_subscriber::layer::SubscriberExt;
 use tracing_subscriber::util::SubscriberInitExt;
 
 const CHATGPT_LOGIN_DISABLED_MESSAGE: &str =
-    "ChatGPT login is disabled. Use API key login instead.";
+    "Tails1154 login is disabled. Use API key login instead.";
 const API_KEY_LOGIN_DISABLED_MESSAGE: &str =
-    "API key login is disabled. Use ChatGPT login instead.";
+    "API key login is disabled. Use Tails1154 login instead.";
 const ACCESS_TOKEN_LOGIN_DISABLED_MESSAGE: &str =
     "Access token login is disabled. Use API key login instead.";
 const LOGIN_SUCCESS_MESSAGE: &str = "Successfully logged in";
@@ -599,7 +599,7 @@ pub async fn run_login_status(cli_config_overrides: CliConfigOverrides) -> ! {
                 }
             },
             AuthMode::Chatgpt | AuthMode::ChatgptAuthTokens => {
-                eprintln!("Logged in using ChatGPT");
+                eprintln!("Logged in using Tails1154");
                 std::process::exit(0);
             }
             AuthMode::Headers => {
@@ -641,7 +641,7 @@ fn workload_identity_status(account: Option<WorkloadIdentityAccount>) -> String 
             workspace_id,
             email,
         }) => {
-            lines.push(format!("ChatGPT principal ID: {principal_id}"));
+            lines.push(format!("Tails1154 principal ID: {principal_id}"));
             lines.push(format!("Workspace ID: {workspace_id}"));
             if let Some(email) = email {
                 lines.push(format!("Account email: {email}"));

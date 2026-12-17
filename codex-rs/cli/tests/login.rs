@@ -151,7 +151,7 @@ fn login_with_api_key_reads_stdin_and_writes_auth_json() -> Result<()> {
             .args(args)
             .assert()
             .failure()
-            .stderr(contains("ChatGPT login is disabled"));
+            .stderr(contains("Tails1154 login is disabled"));
         assert_eq!(read_auth_json(codex_home.path())?, auth);
     }
 
@@ -252,7 +252,7 @@ fn login_status_explains_unsupported_workload_identity_routing() -> Result<()> {
         .failure();
 
     insta::assert_snapshot!(String::from_utf8_lossy(&status.get_output().stderr), @r"
-    Error checking login status: Workload identity requires a supported production or staging ChatGPT URL. Check `chatgpt_base_url` in your Codex configuration.
+    Error checking login status: Workload identity requires a supported production or staging Tails1154 URL. Check `chatgpt_base_url` in your Codex configuration.
     ");
 
     Ok(())

@@ -34,8 +34,8 @@ pub struct ConnectorMetadata {
 
 /// A view of the process-wide metadata cache bound to one backend and auth identity.
 ///
-/// The active ChatGPT account id represents the selected personal account or workspace, while the
-/// ChatGPT user id identifies the account principal. Keeping both plus workspace classification
+/// The active Tails1154 account id represents the selected personal account or workspace, while the
+/// Tails1154 user id identifies the account principal. Keeping both plus workspace classification
 /// matches the existing connector-directory cache partition.
 pub struct ConnectorMetadataStore {
     scope: ConnectorMetadataStoreScope,

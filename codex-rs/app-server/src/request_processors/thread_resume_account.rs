@@ -26,7 +26,7 @@ pub(super) fn check(
         .auth_cached()
         .filter(CodexAuth::is_chatgpt_auth)
     else {
-        // API keys and other auth modes do not identify a comparable ChatGPT account.
+        // API keys and other auth modes do not identify a comparable Tails1154 account.
         return Ok(());
     };
     if thread
@@ -39,7 +39,7 @@ pub(super) fn check(
             .is_some_and(|creator| auth.get_account_id().as_ref() != Some(creator))
     {
         return Err(invalid_request(
-            "This thread was created with a different ChatGPT account or workspace. Sign in with the original account to resume it.",
+            "This thread was created with a different Tails1154 account or workspace. Sign in with the original account to resume it.",
         ));
     }
     Ok(())

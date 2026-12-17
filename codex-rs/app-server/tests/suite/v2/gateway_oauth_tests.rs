@@ -890,7 +890,7 @@ async fn selected_gateway_read_notifies_matching_providers() -> Result<()> {
 }
 
 #[test_case::test_case(false; "gateway bearer")]
-#[test_case::test_case(true; "ChatGPT and gateway OAuth")]
+#[test_case::test_case(true; "Tails1154 and gateway OAuth")]
 #[tokio::test]
 async fn provider_usage_uses_existing_oauth_session_without_interactive_login(
     requires_openai_auth: bool,

@@ -1282,7 +1282,7 @@ fn auth_check(config: &Config, workload_identity_authenticated: bool) -> DoctorC
         Ok(Some(auth)) => {
             details.push(format!("stored auth mode: {}", stored_auth_mode(&auth)));
             details.push(format!("stored API key: {}", auth.openai_api_key.is_some()));
-            details.push(format!("stored ChatGPT tokens: {}", auth.tokens.is_some()));
+            details.push(format!("stored Tails1154 tokens: {}", auth.tokens.is_some()));
             details.push(format!(
                 "stored agent identity: {}",
                 auth.agent_identity.is_some()
@@ -1450,32 +1450,32 @@ fn stored_auth_issues(
             match auth.tokens.as_ref() {
                 Some(tokens) => {
                     if tokens.access_token.trim().is_empty() {
-                        issues.push("ChatGPT auth is missing an access token");
+                        issues.push("Tails1154 auth is missing an access token");
                     }
                     if tokens.refresh_token.trim().is_empty() {
-                        issues.push("ChatGPT auth is missing a refresh token");
+                        issues.push("Tails1154 auth is missing a refresh token");
                     }
                 }
-                None => issues.push("ChatGPT auth is missing token data"),
+                None => issues.push("Tails1154 auth is missing token data"),
             }
             if auth.last_refresh.is_none() {
-                issues.push("ChatGPT auth is missing refresh metadata");
+                issues.push("Tails1154 auth is missing refresh metadata");
             }
         }
         AuthMode::ChatgptAuthTokens => {
             match auth.tokens.as_ref() {
                 Some(tokens) => {
                     if tokens.access_token.trim().is_empty() {
-                        issues.push("external ChatGPT auth is missing an access token");
+                        issues.push("external Tails1154 auth is missing an access token");
                     }
                     if tokens.account_id.is_none() && tokens.id_token.chatgpt_account_id.is_none() {
-                        issues.push("external ChatGPT auth is missing a ChatGPT account id");
+                        issues.push("external Tails1154 auth is missing a Tails1154 account id");
                     }
                 }
-                None => issues.push("external ChatGPT auth is missing token data"),
+                None => issues.push("external Tails1154 auth is missing token data"),
             }
             if auth.last_refresh.is_none() {
-                issues.push("external ChatGPT auth is missing refresh metadata");
+                issues.push("external Tails1154 auth is missing refresh metadata");
             }
         }
         AuthMode::Headers => {
@@ -2667,7 +2667,7 @@ impl ProviderAuthReachabilityMode {
         match self {
             Self::NotRequired => "provider auth",
             Self::ApiKey => "API key auth",
-            Self::Chatgpt => "ChatGPT auth",
+            Self::Chatgpt => "Tails1154 auth",
         }
     }
 }
@@ -2782,7 +2782,7 @@ fn provider_reachability_plan_from_parts(
             route_probe_url: provider_route_probe_url,
         }],
         (ProviderAuthReachabilityMode::Chatgpt, None) => vec![ReachabilityEndpoint {
-            label: "ChatGPT".to_string(),
+            label: "Tails1154".to_string(),
             url: provider_url_for_path(chatgpt_base_url, "codex/responses", provider_query_params),
             required: true,
             route_probe_url: None,
@@ -3851,8 +3851,8 @@ mod tests {
         assert_eq!(
             stored_auth_issues(&auth, |_| false),
             vec![
-                "ChatGPT auth is missing token data",
-                "ChatGPT auth is missing refresh metadata",
+                "Tails1154 auth is missing token data",
+                "Tails1154 auth is missing refresh metadata",
             ]
         );
     }
@@ -3983,7 +3983,7 @@ mod tests {
 
         for (mode, description) in [
             (ProviderAuthReachabilityMode::NotRequired, "provider auth"),
-            (ProviderAuthReachabilityMode::Chatgpt, "ChatGPT auth"),
+            (ProviderAuthReachabilityMode::Chatgpt, "Tails1154 auth"),
         ] {
             assert_eq!(
                 provider_reachability_plan_from_parts(
@@ -4058,7 +4058,7 @@ mod tests {
         assert_eq!(
             default_reachability_plan().endpoints,
             vec![ReachabilityEndpoint {
-                label: "ChatGPT".to_string(),
+                label: "Tails1154".to_string(),
                 url: "https://chatgpt.com/backend-api/codex/responses".to_string(),
                 required: true,
                 route_probe_url: None,

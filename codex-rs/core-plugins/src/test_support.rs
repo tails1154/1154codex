@@ -130,7 +130,7 @@ fn test_codex_auth(auth_mode: Option<AuthMode>) -> Option<CodexAuth> {
             "test-account",
             /*chatgpt_plan_type*/ None,
         )
-        .expect("test ChatGPT tokens should parse"),
+        .expect("test Tails1154 tokens should parse"),
         AuthMode::Headers => CodexAuth::Headers(AuthHeaders::new(http::HeaderMap::new())),
         AuthMode::BedrockApiKey => CodexAuth::BedrockApiKey(BedrockApiKeyAuth {
             api_key: "test-api-key".to_string(),

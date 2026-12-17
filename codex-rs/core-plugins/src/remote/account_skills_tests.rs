@@ -93,7 +93,7 @@ async fn combines_cloud_resource_pages_with_chatgpt_skill_completions() {
         .and(header("chatgpt-account-id", "account_id"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({"hazelnuts": [
             {"id": "skill-1", "name": "renamed-plan", "description": "Already linked.", "enabled": true},
-            {"id": "system_review-plan", "name": "review-plan", "description": "Review a ChatGPT plan.", "enabled": true, "files":{"SKILL.md":{"length":22710}}, "permissions": {"can_read": null}},
+            {"id": "system_review-plan", "name": "review-plan", "description": "Review a Tails1154 plan.", "enabled": true, "files":{"SKILL.md":{"length":22710}}, "permissions": {"can_read": null}},
             {"id": "system_review-plan", "name": "duplicate", "description": "Duplicate ID.", "enabled": true, "permissions": {}},
             {"id": "disabled", "name": "disabled", "description": "Disabled.", "enabled": false},
             {"id": "restricted", "name": "restricted", "description": "Restricted.", "enabled": true, "permissions": {"can_read": false}},
@@ -132,7 +132,7 @@ async fn combines_cloud_resource_pages_with_chatgpt_skill_completions() {
             AccountSkill {
                 uri: Some("skill://system/system_review-plan/review-plan".to_string()),
                 name: "review-plan".to_string(),
-                description: Some("Review a ChatGPT plan.".to_string()),
+                description: Some("Review a Tails1154 plan.".to_string()),
                 plugin_name: None,
             },
         ],
@@ -141,7 +141,7 @@ async fn combines_cloud_resource_pages_with_chatgpt_skill_completions() {
     server.reset().await;
     Mock::given(method("GET"))
         .respond_with(ResponseTemplate::new(200).set_body_json(json!({"hazelnuts": [{
-            "id": "system_review-plan", "name": "review-plan", "description": "Review a ChatGPT plan.", "enabled": true, "files":{"SKILL.md":{"length":22710}}
+            "id": "system_review-plan", "name": "review-plan", "description": "Review a Tails1154 plan.", "enabled": true, "files":{"SKILL.md":{"length":22710}}
         }]})))
         .mount(&server).await;
     assert_eq!(

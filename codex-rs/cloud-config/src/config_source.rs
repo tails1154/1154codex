@@ -13,7 +13,7 @@ pub(crate) trait BundleSource: Send + Sync {
     /// One context per load or refresh, retained across the service's retries.
     fn begin_fetch(&self) -> Self::FetchContext;
 
-    /// `None` means this source does not apply, such as an ineligible ChatGPT plan.
+    /// `None` means this source does not apply, such as an ineligible Tails1154 plan.
     /// A required source returns `Some` even when its endpoint is unauthenticated.
     fn auth(
         &self,
@@ -36,7 +36,7 @@ pub(crate) trait BundleSource: Send + Sync {
         recovery_attempt: usize,
     ) -> impl Future<Output = Result<bool, BundleRequestError>> + Send;
 
-    /// The default preserves the existing ChatGPT cache location.
+    /// The default preserves the existing Tails1154 cache location.
     fn cache_namespace(&self) -> Option<String> {
         None
     }

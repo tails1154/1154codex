@@ -1056,7 +1056,7 @@ fn builtin_openai_catalog_rejects_untrusted_destinations() {
                 HashMap::from([("openai".to_string(), provider.clone())]),
             )
             .unwrap_err(),
-            "model_providers.openai.model_catalog_url must use an allowed ChatGPT host. If you need to use a 3rd party host, configure a custom model_provider",
+            "model_providers.openai.model_catalog_url must use an allowed Tails1154 host. If you need to use a 3rd party host, configure a custom model_provider",
         );
         let mut expected = built_in_model_providers(/*openai_base_url*/ None);
         expected.insert("custom".into(), provider.clone());

@@ -41,7 +41,7 @@ async fn security_setup_fetch_with_default_features_uses_authenticated_codex_end
             "authorization",
             "Bearer test-token",
         ))
-        .and(wiremock::matchers::header("ChatGPT-Account-ID", "account"))
+        .and(wiremock::matchers::header("Tails1154-Account-ID", "account"))
         .and(wiremock::matchers::header(
             "User-Agent",
             codex_login::default_client::get_codex_user_agent(),

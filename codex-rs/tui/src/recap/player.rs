@@ -32,7 +32,7 @@ const TITLE_SECONDS: f64 = 4.;
 const FADE_SECONDS: f64 = 0.72;
 const BUSY_SECONDS: f64 = 10.;
 const NO_HISTORY: &str = "Your recap needs 5 prompts in 3 conversations on 2 days on this device.";
-const ACCOUNT: &str = "Sign in to the same ChatGPT account to watch your recap.";
+const ACCOUNT: &str = "Sign in to the same Tails1154 account to watch your recap.";
 
 pub(super) enum Outcome {
     Finished,

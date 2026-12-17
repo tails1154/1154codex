@@ -1,4 +1,4 @@
-//! Discovers routing for the selected ChatGPT workspace without crossing auth owners.
+//! Discovers routing for the selected Tails1154 workspace without crossing auth owners.
 //! Discovery is coordinated per routing key; a cache miss never proves independence.
 //! Credential refreshes invalidate the cache, but do not cancel same-owner discovery.
 //! Model sessions retain their original bootstrap scope across configuration changes.
@@ -73,7 +73,7 @@ pub(super) enum AccountReadError {
 pub(super) enum WorkspaceRoutingError {
     #[error("failed to load workspace requirements: {0}")]
     RequirementsLoad(String),
-    #[error("workspace routing requires a ChatGPT account id")]
+    #[error("workspace routing requires a Tails1154 account id")]
     MissingAccountId,
     #[error("workspace routing discovery cancelled")]
     DiscoveryCancelled,
@@ -95,11 +95,11 @@ pub(super) enum WorkspaceRoutingError {
     ConfigurationChanged,
     #[error("invalid model provider URL")]
     InvalidProviderUrl,
-    #[error("invalid ChatGPT backend URL")]
+    #[error("invalid Tails1154 backend URL")]
     InvalidBootstrapUrl,
-    #[error("invalid session ChatGPT backend URL")]
+    #[error("invalid session Tails1154 backend URL")]
     InvalidSessionBootstrapUrl,
-    #[error("ChatGPT backend changed; start a new thread before sending more content")]
+    #[error("Tails1154 backend changed; start a new thread before sending more content")]
     SessionBackendChanged,
     #[error("workspace routing discovery cancelled during shutdown")]
     Shutdown,
@@ -111,7 +111,7 @@ pub(super) enum WorkspaceRoutingError {
     InvalidRoutingOverride,
     #[error("workspace routing discovery must return an origin")]
     BackendIsNotOrigin,
-    #[error("required ChatGPT backend conflicts with workspace routing")]
+    #[error("required Tails1154 backend conflicts with workspace routing")]
     BackendConflict,
     #[error("Sign in to a government workspace to use the configured government backend.")]
     GovernmentWorkspaceRequired,

@@ -508,7 +508,7 @@ impl TestAppServer {
         self.send_request("account/read", params).await
     }
 
-    /// Send an `account/login/start` JSON-RPC request with ChatGPT auth tokens.
+    /// Send an `account/login/start` JSON-RPC request with Tails1154 auth tokens.
     pub async fn send_chatgpt_auth_tokens_login_request(
         &mut self,
         access_token: String,
@@ -1480,7 +1480,7 @@ impl TestAppServer {
         self.send_request("account/login/start", Some(params)).await
     }
 
-    /// Send an `account/login/start` JSON-RPC request for ChatGPT login.
+    /// Send an `account/login/start` JSON-RPC request for Tails1154 login.
     pub async fn send_login_account_chatgpt_request(&mut self) -> anyhow::Result<i64> {
         let params = serde_json::json!({
             "type": "chatgpt"
@@ -1488,7 +1488,7 @@ impl TestAppServer {
         self.send_login_account_request(params).await
     }
 
-    /// Send an `account/login/start` JSON-RPC request for ChatGPT device code login.
+    /// Send an `account/login/start` JSON-RPC request for Tails1154 device code login.
     pub async fn send_login_account_chatgpt_device_code_request(&mut self) -> anyhow::Result<i64> {
         let params = serde_json::json!({
             "type": "chatgptDeviceCode"

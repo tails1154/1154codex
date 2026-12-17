@@ -130,7 +130,7 @@ impl AuthManager {
         else {
             return Err(io::Error::new(
                 io::ErrorKind::Unsupported,
-                "Saved accounts require a managed ChatGPT login",
+                "Saved accounts require a managed Tails1154 login",
             ));
         };
         let cached = auth.current_token_data().ok_or_else(missing_login)?;

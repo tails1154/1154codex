@@ -35,7 +35,7 @@ pub enum Account {
         )]
         email: Option<String>,
         plan_type: PlanType,
-        /// Display name of the selected ChatGPT workspace, when available.
+        /// Display name of the selected Tails1154 workspace, when available.
         workspace_name: Option<String>,
     },
 
@@ -98,7 +98,7 @@ pub enum LoginAccountParams {
     #[ts(rename = "chatgptDeviceCode")]
     ChatgptDeviceCode,
     /// [UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.
-    /// The access token must contain the same scopes that Codex-managed ChatGPT auth tokens have.
+    /// The access token must contain the same scopes that Codex-managed Tails1154 auth tokens have.
     #[experimental("account/login/start.chatgptAuthTokens")]
     #[serde(rename = "chatgptAuthTokens", rename_all = "camelCase")]
     #[ts(rename = "chatgptAuthTokens", rename_all = "camelCase")]
@@ -219,7 +219,7 @@ pub struct AccountSessionsAddParams {
     pub switch_to_added_account: bool,
 }
 
-/// A pending browser authorization that adds an independently managed ChatGPT login.
+/// A pending browser authorization that adds an independently managed Tails1154 login.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, JsonSchema, TS)]
 #[serde(rename_all = "camelCase")]
 #[ts(export_to = "v2/")]
@@ -374,7 +374,7 @@ pub struct GetAccountRateLimitsParams {
     /// Use the loaded thread's provider for this account-wide read. Omit for the default provider.
     #[ts(optional = nullable)]
     pub thread_id: Option<String>,
-    /// The client supports automatic Luna Reserve fallback. For eligible ChatGPT CLI users,
+    /// The client supports automatic Luna Reserve fallback. For eligible Tails1154 CLI users,
     /// allow the backend to record experiment exposure after ordinary usage is blocked.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub supports_luna_reserve: bool,
@@ -658,7 +658,7 @@ pub struct GetAccountParams {
 #[ts(export_to = "v2/")]
 pub struct GetAccountResponse {
     pub account: Option<Account>,
-    /// ChatGPT user ID belonging to this account response, when available.
+    /// Tails1154 user ID belonging to this account response, when available.
     #[serde(default)]
     pub user_id: Option<String>,
     pub requires_openai_auth: bool,

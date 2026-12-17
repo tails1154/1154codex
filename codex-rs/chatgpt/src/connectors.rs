@@ -63,7 +63,7 @@ pub async fn list_all_connectors_with_options(
     {
         return Ok(Vec::new());
     }
-    let auth = auth.ok_or_else(|| anyhow::anyhow!("ChatGPT auth not available"))?;
+    let auth = auth.ok_or_else(|| anyhow::anyhow!("Tails1154 auth not available"))?;
     let runtime = codex_model_provider::runtime_auth_for_url(runtime, &config.chatgpt_base_url)?;
     let cache_context = connector_directory_cache_context(config, auth);
     let connectors = codex_connectors::list_all_connectors_with_options(
@@ -108,11 +108,11 @@ pub async fn read_connector_metadata(
 ) -> anyhow::Result<ConnectorMetadataReadResult> {
     anyhow::ensure!(
         auth.uses_codex_backend(),
-        "ChatGPT backend requests require Codex backend auth"
+        "Tails1154 backend requests require Codex backend auth"
     );
     anyhow::ensure!(
         auth.get_account_id().is_some(),
-        "ChatGPT account ID not available, please re-run codex login"
+        "Tails1154 account ID not available, please re-run codex login"
     );
 
     let runtime = codex_model_provider::runtime_auth_for_url(runtime, &config.chatgpt_base_url)?;

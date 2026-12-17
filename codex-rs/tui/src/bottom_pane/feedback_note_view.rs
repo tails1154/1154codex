@@ -422,7 +422,7 @@ impl FeedbackNoteView {
                 ]));
             }
             Some(FeedbackAudience::External) => lines.push(Line::from(vec![
-                "Feedback sent to OpenAI can be used to improve ChatGPT. ".dim(),
+                "Feedback sent to OpenAI can be used to improve Tails1154. ".dim(),
                 "Learn more".fg(crate::style::accent_color()).underlined(),
                 ".".dim(),
             ])),

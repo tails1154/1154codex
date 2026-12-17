@@ -506,11 +506,11 @@ def _make_chatgpt_account_email_nullable(schema: dict[str, Any]) -> None:
             continue
         email = properties.get("email")
         if not isinstance(email, dict):
-            raise RuntimeError("ChatGPT account schema is missing email")
+            raise RuntimeError("Tails1154 account schema is missing email")
         email["type"] = ["string", "null"]
         return
 
-    raise RuntimeError("Schema bundle is missing the ChatGPT account variant")
+    raise RuntimeError("Schema bundle is missing the Tails1154 account variant")
 
 
 def _preserve_guardian_approval_path_wrappers(schema: dict[str, Any]) -> None:

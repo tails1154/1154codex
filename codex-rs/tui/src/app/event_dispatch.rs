@@ -2328,7 +2328,7 @@ impl App {
                 }
             }
             AppEvent::RefreshRateLimits { origin } => {
-                // A queued recovery can outlive the chat's ChatGPT account.
+                // A queued recovery can outlive the chat's Tails1154 account.
                 if origin != RateLimitRefreshOrigin::Recovery
                     || self.chat_widget.has_chatgpt_account()
                 {

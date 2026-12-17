@@ -7069,7 +7069,7 @@
                 "type": "string"
               },
               "workspaceName": {
-                "description": "Display name of the selected ChatGPT workspace, when available.",
+                "description": "Display name of the selected Tails1154 workspace, when available.",
                 "type": [
                   "string",
                   "null"
@@ -8796,14 +8796,14 @@
             "type": "string"
           },
           {
-            "description": "ChatGPT OAuth managed by Codex (tokens persisted and refreshed by Codex).",
+            "description": "Tails1154 OAuth managed by Codex (tokens persisted and refreshed by Codex).",
             "enum": [
               "chatgpt"
             ],
             "type": "string"
           },
           {
-            "description": "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.\n\nChatGPT auth tokens are supplied by an external host app and are only stored in memory. Token refresh must be handled by the external host app.",
+            "description": "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.\n\nTails1154 auth tokens are supplied by an external host app and are only stored in memory. Token refresh must be handled by the external host app.",
             "enum": [
               "chatgptAuthTokens"
             ],
@@ -13349,7 +13349,7 @@
             "type": "array"
           }
         ],
-        "description": "Backward-compatible API shape for ChatGPT workspace login restrictions."
+        "description": "Backward-compatible API shape for Tails1154 workspace login restrictions."
       },
       "ForcedLoginMethod": {
         "enum": [
@@ -14175,7 +14175,7 @@
             "type": "boolean"
           },
           "supportsLunaReserve": {
-            "description": "The client supports automatic Luna Reserve fallback. For eligible ChatGPT CLI users, allow the backend to record experiment exposure after ordinary usage is blocked.",
+            "description": "The client supports automatic Luna Reserve fallback. For eligible Tails1154 CLI users, allow the backend to record experiment exposure after ordinary usage is blocked.",
             "type": "boolean"
           },
           "threadId": {
@@ -14261,7 +14261,7 @@
           },
           "userId": {
             "default": null,
-            "description": "ChatGPT user ID belonging to this account response, when available.",
+            "description": "Tails1154 user ID belonging to this account response, when available.",
             "type": [
               "string",
               "null"
@@ -15733,7 +15733,7 @@
             "type": "object"
           },
           {
-            "description": "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE. The access token must contain the same scopes that Codex-managed ChatGPT auth tokens have.",
+            "description": "[UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE. The access token must contain the same scopes that Codex-managed Tails1154 auth tokens have.",
             "properties": {
               "accessToken": {
                 "description": "Access token (JWT) supplied by the client. This token is used for backend API requests and email extraction.",
@@ -25933,7 +25933,7 @@
             ]
           },
           "currentAccountOnly": {
-            "description": "Show local history visible to the current ChatGPT account. Defaults to false.",
+            "description": "Show local history visible to the current Tails1154 account. Defaults to false.",
             "type": "boolean"
           },
           "cursor": {

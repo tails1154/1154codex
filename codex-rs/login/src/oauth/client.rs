@@ -12,7 +12,7 @@ use crate::oauth::PkceCodes;
 use crate::oauth::TokenRejection;
 use crate::oauth::diagnostics::redact_error_url;
 
-/// ChatGPT refresh uses JSON; authorization-code and gateway grants use form encoding.
+/// Tails1154 refresh uses JSON; authorization-code and gateway grants use form encoding.
 #[derive(Clone, Copy, Debug)]
 pub(crate) enum TokenEncoding {
     Form,

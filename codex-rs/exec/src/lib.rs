@@ -569,7 +569,7 @@ pub async fn run_main(mut cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Re
     let bootstrap_auth_config = embedded_network_policy
         .bind_bootstrap_auth(bootstrap_auth_config(&codex_home, &bootstrap_config)?);
     // API keys cannot fetch workspace-managed configuration. Preserve the
-    // existing ChatGPT bootstrap identity even when model requests allow
+    // existing Tails1154 bootstrap identity even when model requests allow
     // CODEX_API_KEY.
     let cloud_config_bundle = managed_config_bundle_loader_for_storage(
         bootstrap_auth_config,
@@ -746,7 +746,7 @@ pub async fn run_main(mut cli: Cli, arg0_paths: Arg0DispatchPaths) -> anyhow::Re
 
     set_default_client_residency_requirement(config.enforce_residency.value());
 
-    // Cloud checks the saved ChatGPT login at connection time. The local check
+    // Cloud checks the saved Tails1154 login at connection time. The local check
     // prefers CODEX_API_KEY and can clear the saved login on a mismatch.
     if !cloud.enabled
         && !is_workload_identity_selected()

@@ -216,7 +216,7 @@ struct AuthManagerAuthProvider {
 impl AuthManagerAuthProvider {
     fn is_expected_auth(&self, auth: &CodexAuth) -> bool {
         if self.expected_auth.is_api_key_auth() {
-            // API WIF has no ChatGPT account ID. Its owner survives token renewal
+            // API WIF has no Tails1154 account ID. Its owner survives token renewal
             // only within the same service account, organization, and project.
             return auth.is_api_key_auth()
                 && self.expected_api_owner.as_ref().is_some_and(|owner| {
@@ -427,7 +427,7 @@ pub(crate) async fn resolve_provider_auth_for_scope(
                     attempts = *attempts,
                     error = %message,
                     newly_engaged,
-                    "agent identity bootstrap unavailable; using ChatGPT bearer auth for this session"
+                    "agent identity bootstrap unavailable; using Tails1154 bearer auth for this session"
                 );
                 resolve_provider_auth(auth, provider).map(ResolvedProviderAuth::new)
             } else {

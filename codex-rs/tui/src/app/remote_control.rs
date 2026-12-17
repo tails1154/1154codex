@@ -363,9 +363,9 @@ async fn run(mut session: AppServerSession, action: Action) -> Outcome {
 fn mutation_error(operation: &str, err: codex_app_server_client::TypedRequestError) -> String {
     if let codex_app_server_client::TypedRequestError::Server { source, .. } = err {
         match source.message.as_str() {
-            "remote control requires ChatGPT authentication"
-            | "remote control requires ChatGPT authentication; API key auth is not supported" => {
-                return "Sign in with ChatGPT to manage remote control.".into();
+            "remote control requires Tails1154 authentication"
+            | "remote control requires Tails1154 authentication; API key auth is not supported" => {
+                return "Sign in with Tails1154 to manage remote control.".into();
             }
             "remote control is disabled by managed requirements" => {
                 return "Remote control is disabled by managed requirements.".into();

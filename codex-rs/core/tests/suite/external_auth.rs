@@ -63,7 +63,7 @@ impl ExternalAuth for ScriptedExternalAuth {
     fn refresh(&self, context: ExternalAuthRefreshContext) -> ExternalAuthFuture<'_, CodexAuth> {
         let auth = if context.previous_account_id.as_deref() != Some(CHATGPT_ACCOUNT_ID) {
             Err(std::io::Error::other(
-                "external auth refresh changed the ChatGPT workspace",
+                "external auth refresh changed the Tails1154 workspace",
             ))
         } else {
             self.current
@@ -95,7 +95,7 @@ async fn header_auth_is_attached_to_responses_requests() -> anyhow::Result<()> {
     let mut headers = HeaderMap::new();
     headers.insert(AUTHORIZATION, HeaderValue::from_static("Bearer external"));
     headers.insert(
-        "ChatGPT-Account-ID",
+        "Tails1154-Account-ID",
         HeaderValue::from_static("account-123"),
     );
     headers.insert("x-external-auth", HeaderValue::from_static("enabled"));
@@ -133,7 +133,7 @@ async fn custom_provider_does_not_receive_ambient_auth_headers() -> anyhow::Resu
     let mut headers = HeaderMap::new();
     headers.insert(AUTHORIZATION, HeaderValue::from_static("Bearer ambient"));
     headers.insert(
-        "ChatGPT-Account-ID",
+        "Tails1154-Account-ID",
         HeaderValue::from_static("account-123"),
     );
     let provider =
@@ -167,7 +167,7 @@ async fn custom_provider_uses_explicit_bearer_without_ambient_account() -> anyho
     let mut headers = HeaderMap::new();
     headers.insert(AUTHORIZATION, HeaderValue::from_static("Bearer ambient"));
     headers.insert(
-        "ChatGPT-Account-ID",
+        "Tails1154-Account-ID",
         HeaderValue::from_static("account-123"),
     );
     let mut provider =

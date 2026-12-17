@@ -14,7 +14,7 @@ fn workload_identity_status_shows_chatgpt_principal_workspace_and_email() {
 
     insta::assert_snapshot!(workload_identity_status(Some(account)), @r"
     Logged in using workload identity
-    ChatGPT principal ID: user-one
+    Tails1154 principal ID: user-one
     Workspace ID: workspace-one
     Account email: service@example.com
     ");
@@ -30,7 +30,7 @@ fn workload_identity_status_shows_chatgpt_identity_without_email() {
 
     insta::assert_snapshot!(workload_identity_status(Some(account)), @r"
     Logged in using workload identity
-    ChatGPT principal ID: user-one
+    Tails1154 principal ID: user-one
     Workspace ID: workspace-one
     ");
 }

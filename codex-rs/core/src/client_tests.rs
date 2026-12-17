@@ -593,7 +593,7 @@ async fn client_setup_rebuilds_chatgpt_refresh_but_rejects_account_switches() {
                 &format!("Bearer {refreshed_token}")
             );
             let empty = http::HeaderMap::new();
-            // A configured provider using the same ChatGPT credentials cannot receive results.
+            // A configured provider using the same Tails1154 credentials cannot receive results.
             assert_eq!(
                 sampling_result_destination(&setup, /*include_internal*/ true, &empty),
                 None

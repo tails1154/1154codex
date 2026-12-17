@@ -191,7 +191,7 @@ sandbox_mode = "read-only"
 model_provider = "mock_provider"
 
 [model_providers.mock_provider]
-name = "Mock ChatGPT provider for test"
+name = "Mock Tails1154 provider for test"
 base_url = "{server_uri}/v1"
 wire_api = "responses"
 request_max_retries = 0

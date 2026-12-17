@@ -43,7 +43,7 @@ pub(super) fn resolve_backend_url(
             && url.password().is_none()
             && url.query().is_none()
             && url.fragment().is_none(),
-        "invalid Cloud ChatGPT backend URL"
+        "invalid Cloud Tails1154 backend URL"
     );
     Ok(url)
 }

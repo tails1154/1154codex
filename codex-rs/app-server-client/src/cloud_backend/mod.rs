@@ -1420,7 +1420,7 @@ async fn handle_request(
             };
             if let Some(mut download) = download {
                 let catalog = replies.plugin_catalog.clone().ok_or(PreflightRejection(
-                    "Reopen Cloud to load the selected ChatGPT skill.",
+                    "Reopen Cloud to load the selected Tails1154 skill.",
                 ))?;
                 let selected = std::mem::take(&mut download.selected);
                 // Keep cancellation open through the final login check, after the download.

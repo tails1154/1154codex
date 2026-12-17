@@ -35,7 +35,7 @@ pub async fn mount_workspace_routing(server: &wiremock::MockServer) {
         .await;
 }
 
-/// Builder for writing a fake ChatGPT auth.json in tests.
+/// Builder for writing a fake Tails1154 auth.json in tests.
 #[derive(Debug, Clone)]
 pub struct ChatGptAuthFixture {
     access_token: String,

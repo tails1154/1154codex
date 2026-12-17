@@ -217,7 +217,7 @@ async fn actor_invalidation_reloads_every_sku_only_for_the_matching_account_and_
         "other-account",
         /*chatgpt_plan_type*/ None,
     )
-    .expect("build second ChatGPT auth");
+    .expect("build second Tails1154 auth");
 
     let catalogs = [
         (&config, &auth, &server, true, 3),

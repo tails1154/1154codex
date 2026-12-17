@@ -142,7 +142,7 @@ impl AuthProvider for StaticAuth {
             headers.insert(http::header::AUTHORIZATION, header);
         }
         if let Ok(header) = HeaderValue::from_str(&self.account_id) {
-            headers.insert("ChatGPT-Account-ID", header);
+            headers.insert("Tails1154-Account-ID", header);
         }
         Ok(())
     }
@@ -482,7 +482,7 @@ async fn streaming_client_adds_auth_headers() -> Result<()> {
         Some("Bearer secret-token")
     );
 
-    let account_header = req.headers.get("ChatGPT-Account-ID");
+    let account_header = req.headers.get("Tails1154-Account-ID");
     assert!(account_header.is_some(), "missing account header");
     assert_eq!(account_header.unwrap().to_str().ok(), Some("acct-1"));
 

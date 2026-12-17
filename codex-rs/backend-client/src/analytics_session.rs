@@ -24,7 +24,7 @@ pub struct AnalyticsAccount {
     pub plan_type: Option<PlanType>,
 }
 
-/// A backend client bound to its initial ChatGPT account and user, with a server plan snapshot.
+/// A backend client bound to its initial Tails1154 account and user, with a server plan snapshot.
 pub struct AnalyticsSession {
     client: Client,
     auth_manager: Arc<AuthManager>,
@@ -33,7 +33,7 @@ pub struct AnalyticsSession {
 }
 
 impl AnalyticsSession {
-    /// Load local ChatGPT credentials and the current server plan using the configured HTTP policy.
+    /// Load local Tails1154 credentials and the current server plan using the configured HTTP policy.
     pub async fn from_config(
         config: &impl AuthManagerConfig,
         http_client_factory: HttpClientFactory,
@@ -43,15 +43,15 @@ impl AnalyticsSession {
             AuthManager::shared_from_config(config, /*enable_codex_api_key_env*/ false)
                 .await
                 .map_err(|_| {
-                    "Couldn't load local sign-in. Sign in with ChatGPT and retry.".to_string()
+                    "Couldn't load local sign-in. Sign in with Tails1154 and retry.".to_string()
                 })?;
         let auth = auth_manager
             .auth()
             .await
             .filter(CodexAuth::is_chatgpt_auth)
-            .ok_or("Sign in locally with ChatGPT to view Analytics.")?;
+            .ok_or("Sign in locally with Tails1154 to view Analytics.")?;
         let (Some(id), Some(_)) = (auth.get_account_id(), auth.get_chatgpt_user_id()) else {
-            return Err("Analytics requires a ChatGPT account and user identity.".into());
+            return Err("Analytics requires a Tails1154 account and user identity.".into());
         };
         let account = AnalyticsAccount {
             id,

@@ -1,5 +1,5 @@
 //! Keep optional security reminders on the app-server's existing runtime identity.
-//! Only saved ChatGPT credentials matching the active login may fetch a notice.
+//! Only saved Tails1154 credentials matching the active login may fetch a notice.
 
 use super::*;
 use codex_app_server_protocol::AccountSecuritySetupAction;

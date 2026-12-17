@@ -140,7 +140,7 @@ remote_plugin = true
         .env("CODEX_HOME", home.path())
         .env("HOME", home.path())
         .env("USERPROFILE", home.path())
-        // Use the synthetic ChatGPT session even on a workload-identity devbox.
+        // Use the synthetic Tails1154 session even on a workload-identity devbox.
         .env_remove("OPENAI_API_KEY")
         .env_remove("CODEX_API_KEY")
         .env_remove("CODEX_ACCESS_TOKEN")

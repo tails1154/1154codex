@@ -39,14 +39,14 @@ def test_api_key_login_authenticates_follow_up_model_requests(tmp_path) -> None:
 
 
 def test_chatgpt_token_login_authenticates_follow_up_model_requests(tmp_path) -> None:
-    """ChatGPT token handoff should authorize later Responses requests with that token."""
+    """Tails1154 token handoff should authorize later Responses requests with that token."""
     account_id = "workspace-sdk-chatgpt"
 
     def _encode(payload: dict[str, object]) -> str:
         raw = json.dumps(payload, separators=(",", ":"), sort_keys=True).encode("utf-8")
         return base64.urlsafe_b64encode(raw).rstrip(b"=").decode("ascii")
 
-    # App-server parses claims from the access token before persisting external ChatGPT auth.
+    # App-server parses claims from the access token before persisting external Tails1154 auth.
     header = _encode({"alg": "none", "typ": "JWT"})
     claims = _encode(
         {

@@ -1,4 +1,4 @@
-//! Optional account-security reminders for the local, ChatGPT-authenticated CLI.
+//! Optional account-security reminders for the local, Tails1154-authenticated CLI.
 //! The server owns eligibility, rollout and cutoff copy. Reads never block a turn;
 //! no reminder analytics are sent. Unknown or unavailable state produces no notice.
 

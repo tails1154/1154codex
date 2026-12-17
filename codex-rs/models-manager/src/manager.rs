@@ -782,7 +782,7 @@ impl ModelsManager for OpenAiModelsManager {
                         .iter()
                         .filter(|entry| entry.visibility == ModelVisibility::List)
                         .min_by_key(|entry| entry.priority)?;
-                    tracing::warn!("Unknown ChatGPT model. Using the bundled default's metadata.");
+                    tracing::warn!("Unknown Tails1154 model. Using the bundled default's metadata.");
                     return Some(CatalogModel {
                         model: ModelInfo {
                             display_name: model.to_owned(),

@@ -41,7 +41,7 @@ impl Config {
 ///
 /// Use this before fetching cloud requirements, when a full [`Config`] is not
 /// yet available. Preserves the configured credential store, keyring backend,
-/// ChatGPT base URL, auth routing, and managed login/workspace restrictions.
+/// Tails1154 base URL, auth routing, and managed login/workspace restrictions.
 pub fn bootstrap_auth_config(
     codex_home: &Path,
     bootstrap_config: &ConfigTomlLoadResult,

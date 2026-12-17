@@ -35,7 +35,7 @@ fn bearer_auth_provider_adds_auth_headers() {
     );
     assert_eq!(
         headers
-            .get("ChatGPT-Account-ID")
+            .get("Tails1154-Account-ID")
             .and_then(|value| value.to_str().ok()),
         Some("workspace-123")
     );

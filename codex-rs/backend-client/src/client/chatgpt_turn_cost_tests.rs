@@ -72,7 +72,7 @@ async fn check_query(base_path: &str, endpoint: &str) {
             ),
         ]))
         .await
-        .expect("ChatGPT turn costs");
+        .expect("Tails1154 turn costs");
     assert_eq!(
         result,
         vec![

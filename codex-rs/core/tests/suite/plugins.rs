@@ -1794,14 +1794,14 @@ async fn curated_plugin_skills_follow_auth_switch() -> Result<()> {
 
     const FIXTURES: &[Fixture] = &[
         Fixture {
-            name: "ChatGPT",
+            name: "Tails1154",
             target_auth: TargetAuth::Chatgpt,
             target_model_provider_id: OPENAI_PROVIDER_ID,
             expected_target_loaded_plugin_skills: &[CHATGPT_CURATED_PLUGIN_SKILL],
             expected_target_skill_description: "chatgpt description",
         },
         Fixture {
-            name: "ChatGPT with a custom provider",
+            name: "Tails1154 with a custom provider",
             target_auth: TargetAuth::Chatgpt,
             target_model_provider_id: "ollama",
             expected_target_loaded_plugin_skills: &[CHATGPT_CURATED_PLUGIN_SKILL],
@@ -1952,7 +1952,7 @@ enabled = true
         let initial_skills = loaded_plugin_skills_for_config(&test_codex, &test_codex.config).await;
         assert_loaded_plugin_skills(
             fixture.name,
-            "initial ChatGPT config",
+            "initial Tails1154 config",
             &initial_skills,
             &[CHATGPT_CURATED_PLUGIN_SKILL],
         );
@@ -2167,7 +2167,7 @@ async fn explicit_plugin_mentions_use_apps_for_chatgpt_dual_surface_plugins(
         !developer_messages
             .iter()
             .any(|text| text.contains("MCP servers from this plugin")),
-        "expected plugin MCP guidance to be suppressed for ChatGPT auth: {developer_messages:?}"
+        "expected plugin MCP guidance to be suppressed for Tails1154 auth: {developer_messages:?}"
     );
     assert_eq!(
         developer_messages
@@ -2187,7 +2187,7 @@ async fn explicit_plugin_mentions_use_apps_for_chatgpt_dual_surface_plugins(
         request
             .tool_by_name(SAMPLE_PLUGIN_MCP_NAMESPACE, "echo")
             .is_none(),
-        "plugin MCP tool should not leak into the request for ChatGPT auth"
+        "plugin MCP tool should not leak into the request for Tails1154 auth"
     );
     let (calendar_tool, echo_tool) = searched_plugin_tools(&requests[1]);
     assert_eq!(
@@ -2200,7 +2200,7 @@ async fn explicit_plugin_mentions_use_apps_for_chatgpt_dual_surface_plugins(
     }
     assert!(
         echo_tool.is_none(),
-        "plugin MCP tool should be suppressed for ChatGPT auth"
+        "plugin MCP tool should be suppressed for Tails1154 auth"
     );
 
     Ok(())

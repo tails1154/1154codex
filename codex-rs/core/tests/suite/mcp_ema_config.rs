@@ -167,7 +167,7 @@ async fn enterprise_activation_respects_configuration(scenario: ActivationScenar
 }
 
 #[test_case("oauth"; "OAuth")]
-#[test_case("chatgpt"; "ChatGPT")]
+#[test_case("chatgpt"; "Tails1154")]
 #[tokio::test]
 async fn trusted_project_cannot_downgrade_enterprise_auth(project_auth: &str) -> Result<()> {
     let home = tempdir()?;

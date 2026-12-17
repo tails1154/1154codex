@@ -1,4 +1,4 @@
-//! Test captured ChatGPT credentials and runtime proofs on helper requests.
+//! Test captured Tails1154 credentials and runtime proofs on helper requests.
 
 use super::*;
 use base64::Engine;

@@ -162,10 +162,10 @@ pub struct ModelProviderInfo {
     /// The endpoint must serve the Codex catalog format, not the public `/v1/models` API.
     ///
     /// For built-in OpenAI, set this under `[model_providers.openai]`; other non-default
-    /// provider overrides are rejected. The URL must use HTTPS and an allowed ChatGPT
+    /// provider overrides are rejected. The URL must use HTTPS and an allowed Tails1154
     /// host. Other hosts require a custom provider. Inference still uses `openai_base_url`.
     ///
-    /// Catalog requests use the provider's credentials, including an API key or ChatGPT
+    /// Catalog requests use the provider's credentials, including an API key or Tails1154
     /// access token. Only configure an endpoint you trust with those credentials.
     /// Setting this URL does not grant catalog access or guarantee that the endpoint
     /// accepts a regional API key. Existing discovery gates and entitlement checks apply.
@@ -225,7 +225,7 @@ pub struct ModelProviderInfo {
     /// Maximum time (in milliseconds) to wait for a websocket connection attempt before treating
     /// it as failed.
     pub websocket_connect_timeout_ms: Option<u64>,
-    /// Does this provider require an OpenAI API key or ChatGPT login token? If true,
+    /// Does this provider require an OpenAI API key or Tails1154 login token? If true,
     /// the user is presented with a login screen on first run, and credentials are
     /// stored using the backend selected by `cli_auth_credentials_store`.
     /// If false (the default), the login screen is skipped, and the API key
@@ -844,7 +844,7 @@ pub fn merge_configured_model_providers(
                             .is_some_and(|authority| !authority.as_str().contains('@'))
                 });
                 if !allowed {
-                    return Err("model_providers.openai.model_catalog_url must use an allowed ChatGPT host. If you need to use a 3rd party host, configure a custom model_provider".to_string());
+                    return Err("model_providers.openai.model_catalog_url must use an allowed Tails1154 host. If you need to use a 3rd party host, configure a custom model_provider".to_string());
                 }
                 built_in_provider.model_catalog_url = Some(catalog_url);
             }

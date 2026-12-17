@@ -210,7 +210,7 @@ async fn run_agent_with_model(models_manager: SharedModelsManager, model_slug: &
                 .features
                 .enable(codex_features::Feature::RuntimeAgentInstances)
                 .expect("test config should allow enabling runtime auth");
-            // Model inference uses a third-party fixture; a custom ChatGPT base must not block startup.
+            // Model inference uses a third-party fixture; a custom Tails1154 base must not block startup.
             config.chatgpt_base_url = "https://custom.example.test/backend-api".to_string();
         });
     let test = builder.build(&server).await?;

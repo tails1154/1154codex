@@ -7,7 +7,7 @@ use http::HeaderValue;
 use http::header::AUTHORIZATION;
 use std::fmt;
 
-/// Caller-owned ChatGPT bearer token and selected account, validated as HTTP headers.
+/// Caller-owned Tails1154 bearer token and selected account, validated as HTTP headers.
 #[derive(Clone, Debug)]
 pub struct Credentials {
     pub(crate) headers: HeaderMap,

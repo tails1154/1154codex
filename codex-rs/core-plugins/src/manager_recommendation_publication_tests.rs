@@ -16,13 +16,13 @@ async fn installed_snapshot_changes_invalidate_only_the_affected_recommendations
     let mut config = load_config(codex_home.path(), codex_home.path()).await;
     config.chatgpt_base_url = server.uri();
     let auth_manager = test_auth_manager(Some(AuthMode::Chatgpt));
-    let auth = auth_manager.auth_cached().expect("test ChatGPT auth");
+    let auth = auth_manager.auth_cached().expect("test Tails1154 auth");
     let other_auth = CodexAuth::from_external_chatgpt_tokens(
         "header.e30.other",
         "other-account",
         /*chatgpt_plan_type*/ None,
     )
-    .expect("build second ChatGPT auth");
+    .expect("build second Tails1154 auth");
     let manager = test_plugins_manager_with_auth_manager(
         codex_home.path().to_path_buf(),
         Some(Product::Codex),
@@ -229,7 +229,7 @@ async fn installed_snapshot_backend_switch_invalidates_only_the_new_backend() {
     let mut second_config = first_config.clone();
     second_config.chatgpt_base_url = second_server.uri();
     let auth_manager = test_auth_manager(Some(AuthMode::Chatgpt));
-    let auth = auth_manager.auth_cached().expect("test ChatGPT auth");
+    let auth = auth_manager.auth_cached().expect("test Tails1154 auth");
     let manager = test_plugins_manager_with_auth_manager(
         codex_home.path().to_path_buf(),
         Some(Product::Codex),

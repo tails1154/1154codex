@@ -214,7 +214,7 @@ async fn session_and_settings_sync_server_provider_id() {
     let displayed = status(&mut chat);
     assert!(displayed.contains("Model provider:") && displayed.contains("server-ollama"));
     assert!(!displayed.contains("local-provider.example"));
-    assert!(!displayed.contains("ChatGPT workspace:"));
+    assert!(!displayed.contains("Tails1154 workspace:"));
     assert_eq!(
         status_line_text(&chat).as_deref(),
         Some("provider: server-ollama")

@@ -144,7 +144,7 @@ manager.user_prompt(&prompt_items);
 including reads through the skills tools. It contains `skill.name`,
 `skill.invocation_type` (`explicit` or `implicit`), `conversation.id`, `turn.id`,
 model and client metadata, and available `skill.scope`, `skill.plugin_id`,
-`user.id`, and `user.account_id`. The user ID identifies the authenticated ChatGPT
+`user.id`, and `user.account_id`. The user ID identifies the authenticated Tails1154
 user; the account ID identifies the workspace. Missing identity fields are omitted,
 including the user ID for API-key authentication.
 

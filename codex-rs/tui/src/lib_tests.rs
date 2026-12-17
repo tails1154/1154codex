@@ -192,7 +192,7 @@ gateway_setup_wizard = true
             [false, false, false],
         ),
         (
-            "forced ChatGPT login",
+            "forced Tails1154 login",
             "forced_login_method = \"chatgpt\"\n[features]\nbedrock_setup_wizard = true\ngcp_setup_wizard = true\ngateway_setup_wizard = true\n",
             LoginStatus::NotAuthenticated,
             AppServerTarget::Embedded,

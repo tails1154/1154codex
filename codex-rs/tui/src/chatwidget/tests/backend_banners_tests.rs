@@ -338,7 +338,7 @@ async fn backend_banner_fallback_candidates_and_notice_follow_selected_model() {
         chat.backend_banner_fallback().map(|switch| switch.model),
         Some(models[2].clone())
     );
-    // A retained ChatGPT login must not change a task whose server does not require auth.
+    // A retained Tails1154 login must not change a task whose server does not require auth.
     chat.requires_openai_auth = false;
     assert_eq!(chat.backend_banner_fallback(), None);
     chat.requires_openai_auth = true;

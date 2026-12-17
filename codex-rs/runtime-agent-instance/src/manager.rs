@@ -52,7 +52,7 @@ impl RuntimeAuthManager {
         )
     }
 
-    /// Resolve the ChatGPT registration origin only when a first-party request needs a runtime.
+    /// Resolve the Tails1154 registration origin only when a first-party request needs a runtime.
     pub fn for_chatgpt(
         credentials: Arc<AuthManager>,
         installation_id: String,

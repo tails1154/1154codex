@@ -51,7 +51,7 @@ async fn cloud_skill_picker_distinguishes_same_named_builtin_and_hosted_skills_w
     let rows = popup
         .lines()
         .filter(|line| {
-            line.contains("[ChatGPT skill]")
+            line.contains("[Tails1154 skill]")
                 || line.contains("[Cloud skill]")
                 || line.contains("[Demo]")
         })
@@ -60,7 +60,7 @@ async fn cloud_skill_picker_distinguishes_same_named_builtin_and_hosted_skills_w
         .join("\n");
     insta::assert_snapshot!(rows, @"
     › skill-creator [Cloud skill] skill-1/skill-creator · Create a workspace skill.
-    skill-creator [ChatGPT skill] system_test/skill-creator · Create a skill.
+    skill-creator [Tails1154 skill] system_test/skill-creator · Create a skill.
     ");
 
     chat.handle_key_event(KeyEvent::from(KeyCode::Down));

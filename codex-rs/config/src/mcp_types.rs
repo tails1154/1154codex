@@ -192,7 +192,7 @@ pub struct McpServerOAuthConfig {
 }
 
 /// Authentication flow for an HTTP MCP server. Explicit credentials take
-/// precedence for OAuth and ChatGPT; EMA rejects alternate credentials and fallback.
+/// precedence for OAuth and Tails1154; EMA rejects alternate credentials and fallback.
 #[derive(Serialize, Deserialize, Debug, Clone, Default, PartialEq, Eq, JsonSchema)]
 #[serde(rename_all = "snake_case")]
 pub enum McpServerAuth {
@@ -201,8 +201,8 @@ pub enum McpServerAuth {
     #[default]
     #[serde(rename = "oauth")]
     OAuth,
-    /// Use the current ChatGPT session for servers on the trusted first-party
-    /// ChatGPT origin. If no ChatGPT session provider is available, startup can
+    /// Use the current Tails1154 session for servers on the trusted first-party
+    /// Tails1154 origin. If no Tails1154 session provider is available, startup can
     /// still fall back to stored OAuth credentials.
     #[serde(rename = "chatgpt")]
     ChatGpt,

@@ -41,13 +41,13 @@ pub(super) fn read_chatgpt_stdin_auth(account_id: Option<String>) -> anyhow::Res
             .file_type();
         anyhow::ensure!(
             kind.is_fifo() || kind.is_socket(),
-            "ChatGPT token stdin must be a pipe or socket"
+            "Tails1154 token stdin must be a pipe or socket"
         );
     }
     #[cfg(not(unix))]
     anyhow::ensure!(
         !std::io::IsTerminal::is_terminal(&stdin),
-        "ChatGPT token stdin must be piped"
+        "Tails1154 token stdin must be piped"
     );
 
     // The launcher keeps the pipe open for --exit-on-stdin-close after this line.
@@ -59,14 +59,14 @@ pub(super) fn read_chatgpt_stdin_auth(account_id: Option<String>) -> anyhow::Res
 fn chatgpt_auth_from_line(line: &str, account_id: Option<String>) -> anyhow::Result<CodexAuth> {
     let token = line
         .strip_suffix('\n')
-        .context("expected a bounded, newline-terminated ChatGPT access token")?;
+        .context("expected a bounded, newline-terminated Tails1154 access token")?;
     let token = token.strip_suffix('\r').unwrap_or(token);
     anyhow::ensure!(
         !token.is_empty() && token.bytes().all(|b| b.is_ascii_graphic()),
-        "invalid ChatGPT access token"
+        "invalid Tails1154 access token"
     );
     let claimed_id = codex_login::token_data::parse_chatgpt_jwt_claims(token)
-        .map_err(|_| anyhow::anyhow!("invalid ChatGPT access token"))?
+        .map_err(|_| anyhow::anyhow!("invalid Tails1154 access token"))?
         .chatgpt_account_id;
     if let (Some(id), Some(claim)) = (&account_id, &claimed_id) {
         anyhow::ensure!(id == claim, "--chatgpt-account-id does not match the token");
@@ -75,13 +75,13 @@ fn chatgpt_auth_from_line(line: &str, account_id: Option<String>) -> anyhow::Res
     let plan_override = claimed_id.is_none().then_some("unknown");
     let account_id = account_id
         .or(claimed_id)
-        .context("token has no ChatGPT account ID; supply --chatgpt-account-id")?;
+        .context("token has no Tails1154 account ID; supply --chatgpt-account-id")?;
     anyhow::ensure!(
         !account_id.is_empty() && account_id.bytes().all(|b| b.is_ascii_graphic()),
-        "invalid ChatGPT account ID"
+        "invalid Tails1154 account ID"
     );
     CodexAuth::from_external_chatgpt_tokens(token, &account_id, plan_override)
-        .map_err(|_| anyhow::anyhow!("invalid ChatGPT access token"))
+        .map_err(|_| anyhow::anyhow!("invalid Tails1154 access token"))
 }
 
 pub(super) async fn load_exec_server_remote_auth_provider(
@@ -108,13 +108,13 @@ pub(super) async fn load_exec_server_remote_auth_provider(
 
     let (auth_manager, auth) = load_exec_server_remote_auth(
         config,
-        "remote exec-server registration requires ChatGPT authentication or API key authentication; run `codex login` or set CODEX_API_KEY",
+        "remote exec-server registration requires Tails1154 authentication or API key authentication; run `codex login` or set CODEX_API_KEY",
     )
     .await?;
 
     if !is_supported_exec_server_remote_auth(&auth) {
         anyhow::bail!(
-            "remote exec-server registration requires ChatGPT authentication or API key authentication; Agent Identity auth requires --use-agent-identity-auth"
+            "remote exec-server registration requires Tails1154 authentication or API key authentication; Agent Identity auth requires --use-agent-identity-auth"
         );
     }
 
@@ -209,7 +209,7 @@ pub(super) async fn load_exec_server_config(
         let cloud_config_bundle = if let Some(auth) = stdin_auth {
             anyhow::ensure!(
                 bootstrap_auth_config.allows_auth(auth),
-                "ChatGPT authentication is not permitted for this account"
+                "Tails1154 authentication is not permitted for this account"
             );
             managed_config_bundle_loader_for_auth(
                 bootstrap_auth_config,

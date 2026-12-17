@@ -98,7 +98,7 @@ pub(super) fn use_local_voice_account(
         ChatGptAuthFixture::new("local-voice-token").account_id("local-voice-account"),
         AuthCredentialsStoreMode::File,
     )
-    .expect("write local ChatGPT voice account");
+    .expect("write local Tails1154 voice account");
 }
 
 fn configure_voice_settings_server(
@@ -112,7 +112,7 @@ fn configure_voice_settings_server(
         ChatGptAuthFixture::new("server-token").account_id("server-account"),
         AuthCredentialsStoreMode::File,
     )
-    .expect("write server ChatGPT login");
+    .expect("write server Tails1154 login");
     std::fs::write(
         config.codex_home.join("config.toml"),
         format!(

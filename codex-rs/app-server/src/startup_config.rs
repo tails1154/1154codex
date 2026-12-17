@@ -106,7 +106,7 @@ pub async fn print_startup_config(
         .map_err(|_| io::Error::other("startup configuration unavailable"))
 }
 
-/// Resolve each saved ChatGPT login's policy. Other logins use the CLI's loaded config.
+/// Resolve each saved Tails1154 login's policy. Other logins use the CLI's loaded config.
 pub async fn logout_cli_account(
     config: &codex_core::config::Config,
     overrides: CliConfigOverrides,

@@ -2217,7 +2217,7 @@ pub struct GuardianResponseAttribution {
 }
 
 /// Response-scoped duration aggregates computed by Rust Responses on local clocks.
-/// This boundary is upstream of ChatGPT delivery and is not an exact harness residual.
+/// This boundary is upstream of Tails1154 delivery and is not an exact harness residual.
 #[derive(Debug, Clone, PartialEq, Deserialize, Serialize, TS, JsonSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct EngineTiming {
@@ -3627,10 +3627,10 @@ pub struct SessionMeta {
     /// Scope discovery to the creator. Absent on threads created before account filtering.
     #[serde(default, skip_serializing_if = "std::ops::Not::not")]
     pub account_scoped: bool,
-    /// ChatGPT user that created this thread; absent when unavailable or for older threads.
+    /// Tails1154 user that created this thread; absent when unavailable or for older threads.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub creator_user_id: Option<String>,
-    /// ChatGPT account selected when this thread was created. Never updated on resume.
+    /// Tails1154 account selected when this thread was created. Never updated on resume.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub creator_account_id: Option<String>,
     /// session_id is equal to the root thread's ID.

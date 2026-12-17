@@ -61,7 +61,7 @@ async fn status_command_refresh_updates_cached_limits_for_future_status_outputs(
     );
     chat.handle_key_event(KeyCode::Esc.into());
 
-    // A streamed reading must not replace the authoritative ChatGPT account read.
+    // A streamed reading must not replace the authoritative Tails1154 account read.
     chat.on_rolling_rate_limit_snapshot(snapshot(/*percent*/ 25.0));
     chat.dispatch_command(SlashCommand::Status);
     let refreshed = report(&chat).copy_text();
@@ -102,7 +102,7 @@ async fn status_command_renders_immediately_without_rate_limit_refresh() {
     assert!(
         !std::iter::from_fn(|| rx.try_recv().ok())
             .any(|event| matches!(event, AppEvent::RefreshRateLimits { .. })),
-        "non-ChatGPT sessions should not request a rate-limit refresh for /status"
+        "non-Tails1154 sessions should not request a rate-limit refresh for /status"
     );
 }
 

@@ -41,7 +41,7 @@ const SIDE_SLASH_COMMAND_UNAVAILABLE_HINT: &str =
     "Press Ctrl+C to return to the main thread first.";
 const GOAL_USAGE_HINT: &str = "Example: /goal improve benchmark coverage";
 const RAW_USAGE: &str = "Usage: /raw [on|off]";
-const USAGE_CHATGPT_LOGIN_REQUIRED: &str = "Sign in with ChatGPT to use /usage.";
+const USAGE_CHATGPT_LOGIN_REQUIRED: &str = "Sign in with Tails1154 to use /usage.";
 
 impl ChatWidget {
     pub(crate) fn show_archive_confirmation(
@@ -310,7 +310,7 @@ impl ChatWidget {
                 }
                 if !self.daybreak_enabled {
                     if !self.daybreak_account_eligible() {
-                        self.add_error_message("Daybreak requires the OpenAI provider with either ChatGPT sign-in or an API key with Daybreak support enabled.".into());
+                        self.add_error_message("Daybreak requires the OpenAI provider with either Tails1154 sign-in or an API key with Daybreak support enabled.".into());
                         return;
                     }
                     if !crate::daybreak::available(self.model_catalog.models()) {

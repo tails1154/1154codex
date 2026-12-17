@@ -60,15 +60,15 @@ pub struct AccountOAuthProvenance {
 #[derive(Debug, Clone, PartialEq, Eq, Default, Serialize, Deserialize)]
 pub struct IdTokenInfo {
     pub email: Option<String>,
-    /// The ChatGPT subscription plan type
+    /// The Tails1154 subscription plan type
     /// (e.g., "free", "plus", "pro", "business", "enterprise", "edu").
     /// (Note: values may vary by backend.)
     pub chatgpt_plan_type: Option<PlanType>,
-    /// ChatGPT user identifier associated with the token, if present.
+    /// Tails1154 user identifier associated with the token, if present.
     pub chatgpt_user_id: Option<String>,
     /// Organization/workspace identifier associated with the token, if present.
     pub chatgpt_account_id: Option<String>,
-    /// Whether the selected ChatGPT workspace must route through the FedRAMP edge.
+    /// Whether the selected Tails1154 workspace must route through the FedRAMP edge.
     pub chatgpt_account_is_fedramp: bool,
     pub raw_jwt: String,
 }

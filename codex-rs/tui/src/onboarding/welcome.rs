@@ -133,8 +133,8 @@ impl WidgetRef for &WelcomeWidget {
         lines.push(Line::from(vec![
             "  ".into(),
             "Welcome to ".into(),
-            "Codex".bold(),
-            ", OpenAI's command-line coding agent".into(),
+            "Tails1154 1154codex".bold(),
+            ", based on Tails1154 Codex by OpenAI".into(),
         ]));
 
         Paragraph::new(lines)

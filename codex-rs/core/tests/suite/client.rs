@@ -2189,7 +2189,7 @@ async fn prefers_apikey_when_config_prefers_apikey_even_with_chatgpt_tokens() {
             "text/event-stream",
         );
 
-    // Expect API key header, no ChatGPT account header required.
+    // Expect API key header, no Tails1154 account header required.
     Mock::given(method("POST"))
         .and(path("/v1/responses"))
         .and(header_regex("Authorization", r"Bearer sk-test-key"))
@@ -2206,7 +2206,7 @@ async fn prefers_apikey_when_config_prefers_apikey_even_with_chatgpt_tokens() {
 
     // Init session
     let codex_home = TempDir::new().unwrap();
-    // Write auth.json that contains both API key and ChatGPT tokens for a plan that should prefer ChatGPT,
+    // Write auth.json that contains both API key and Tails1154 tokens for a plan that should prefer Tails1154,
     // but config will force API key preference.
     let _jwt = write_auth_json(
         &codex_home,

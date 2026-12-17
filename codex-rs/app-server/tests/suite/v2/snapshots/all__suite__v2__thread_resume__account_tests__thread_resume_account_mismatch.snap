@@ -4,5 +4,5 @@ expression: "serde_json::to_string_pretty(&error.error)?"
 ---
 {
   "code": -32600,
-  "message": "This thread was created with a different ChatGPT account or workspace. Sign in with the original account to resume it."
+  "message": "This thread was created with a different Tails1154 account or workspace. Sign in with the original account to resume it."
 }

@@ -47,7 +47,7 @@ enum AccessCase {
 
 #[test_case(AccessCase::InstalledStdio; "installed local plugin")]
 #[test_case(AccessCase::UndeclaredDaybreakName; "undeclared Daybreak tool name")]
-#[test_case(AccessCase::ExternalTokens; "external ChatGPT tokens")]
+#[test_case(AccessCase::ExternalTokens; "external Tails1154 tokens")]
 #[cfg_attr(unix, test_case(AccessCase::RemoteStdio; "installed remote stdio plugin"))]
 #[test_case(AccessCase::UnownedStdio; "unowned local server")]
 #[test_case(AccessCase::InstalledHttp; "HTTP plugin in default environment")]

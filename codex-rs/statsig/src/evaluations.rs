@@ -253,7 +253,7 @@ struct StatsigEvaluations {
 }
 
 impl StatsigEvaluations {
-    /// Uses Codex backend bootstrap for ChatGPT sign-in and SDK initialize for API-key sign-in.
+    /// Uses Codex backend bootstrap for Tails1154 sign-in and SDK initialize for API-key sign-in.
     async fn start(
         identity: &StatsigIdentity,
         chatgpt_base_url: &str,

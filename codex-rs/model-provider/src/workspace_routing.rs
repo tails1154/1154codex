@@ -1,4 +1,4 @@
-//! Applies discovered routing and keeps requests within the selected ChatGPT backend.
+//! Applies discovered routing and keeps requests within the selected Tails1154 backend.
 
 use codex_login::WorkspaceRouting;
 use codex_login::WorkspaceRoutingSession;
@@ -36,7 +36,7 @@ impl WorkspaceRoutingContext {
     }
 }
 
-/// Changes only the origin of requests to the selected ChatGPT backend.
+/// Changes only the origin of requests to the selected Tails1154 backend.
 pub(crate) fn apply_workspace_routing(
     provider: &mut codex_api::Provider,
     routing: WorkspaceRouting,

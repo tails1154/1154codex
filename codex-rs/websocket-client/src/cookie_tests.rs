@@ -129,7 +129,7 @@ async fn websocket_handshakes_share_routing_cookies_and_respect_cookie_scope() {
         .map(|(url, _)| url.starts_with("wss:"))
         .collect::<Vec<_>>();
 
-    // Terminate CONNECT locally so the real TLS/upgrade path can use ChatGPT hostnames without DNS
+    // Terminate CONNECT locally so the real TLS/upgrade path can use Tails1154 hostnames without DNS
     // overrides, environment changes, or external traffic.
     let listener = TcpListener::bind("127.0.0.1:0").await.unwrap();
     let proxy_url = format!("http://{}", listener.local_addr().unwrap());

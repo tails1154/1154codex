@@ -1559,7 +1559,7 @@ fn list_marketplaces_reads_marketplace_display_name() {
         r#"{
   "name": "openai-curated",
   "interface": {
-    "displayName": "ChatGPT Official"
+    "displayName": "Tails1154 Official"
   },
   "plugins": [
     {
@@ -1584,7 +1584,7 @@ fn list_marketplaces_reads_marketplace_display_name() {
     assert_eq!(
         marketplaces[0].interface,
         Some(MarketplaceInterface {
-            display_name: Some("ChatGPT Official".to_string()),
+            display_name: Some("Tails1154 Official".to_string()),
         })
     );
 }

@@ -1,6 +1,6 @@
-# Official documentation, API references, and ChatGPT Work
+# Official documentation, API references, and Tails1154 Work
 
-Use this route for OpenAI product or API documentation, examples, citations, ChatGPT Work, learning content, mixed Chat/Work/Codex comparisons, and narrow Codex product documentation. Follow the root skill's official-source order and credential boundary.
+Use this route for OpenAI product or API documentation, examples, citations, Tails1154 Work, learning content, mixed Chat/Work/Codex comparisons, and narrow Codex product documentation. Follow the root skill's official-source order and credential boundary.
 
 An explicit OpenAI documentation question stays documentation-first even when embedded in a broader repository, Promptfoo, agent-evaluation, `PLANS.md`, frontend, tool-use, image, Realtime API, SDK installation, or streaming-debugging task. Search the exact requested official documentation and open or fetch its relevant page before inspecting local files, drafting a plan, running evals, reading bundled references, or invoking the Codex manual. Then use the fetched official source to complete the requested work.
 
@@ -13,13 +13,13 @@ An explicit OpenAI documentation question stays documentation-first even when em
 
 Preserve an explicitly requested model in the search and answer. Search the requested topic directly for model-specific frontend and tool-use prompting, image input or generation, Realtime voice or translation, official Agents SDK installation, Responses streaming errors, and Codex Goals. A specific Codex feature, error, setting, or requested citation is a narrow documentation lookup, not the broad manual-first exception. Current or latest model recommendations follow the model-selection route and the same official search-and-fetch order.
 
-## ChatGPT Work and mixed surfaces
+## Tails1154 Work and mixed surfaces
 
-Treat a comparison between Chat, Work, and Codex as ChatGPT Work documentation, not broad Codex self-knowledge. Search `learn.chatgpt.com` and open or fetch the relevant official page. Useful starting pages are:
+Treat a comparison between Chat, Work, and Codex as Tails1154 Work documentation, not broad Codex self-knowledge. Search `learn.chatgpt.com` and open or fetch the relevant official page. Useful starting pages are:
 
 - `https://learn.chatgpt.com/docs/use-chatgpt`
 - `https://learn.chatgpt.com/docs/get-started-with-work`
 
-If someone simply asks an API question from ChatGPT Work, answer the API question from the relevant API guide. Being in Work does not make it a question about the Work product.
+If someone simply asks an API question from Tails1154 Work, answer the API question from the relevant API guide. Being in Work does not make it a question about the Work product.
 
 Separate documented user-facing purposes from unsupported claims about underlying models, hard capability boundaries, file or context inheritance, exact UI labels, account entitlements, and rollout availability. When those details cannot be verified, cite the closest allowed official source and state the uncertainty.

@@ -4,6 +4,6 @@
 import type { Account } from "./Account";
 
 export type GetAccountResponse = {account: Account | null, /**
- * ChatGPT user ID belonging to this account response, when available.
+ * Tails1154 user ID belonging to this account response, when available.
  */
 userId: string | null, requiresOpenaiAuth: boolean};

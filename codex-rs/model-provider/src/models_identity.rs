@@ -1,5 +1,5 @@
 //! Model catalog cache identity follows provider routing, effective auth, and gateway OAuth config.
-//! Only a digest is persisted; access tokens for ChatGPT are excluded so token
+//! Only a digest is persisted; access tokens for Tails1154 are excluded so token
 //! rotation does not discard a catalog for the same account, user, and plan.
 //! Header auth with an account ID uses that identity instead of opaque auth headers.
 

@@ -963,7 +963,7 @@
           "type": "array"
         }
       ],
-      "description": "Backward-compatible API shape for ChatGPT workspace login restrictions."
+      "description": "Backward-compatible API shape for Tails1154 workspace login restrictions."
     },
     "ForcedLoginMethod": {
       "enum": [

@@ -1,4 +1,4 @@
-//! Resolves ChatGPT backend defaults from the credentials used for a request.
+//! Resolves Tails1154 backend defaults from the credentials used for a request.
 //! Explicit endpoints remain authoritative across credential changes.
 
 use codex_login::CodexAuth;

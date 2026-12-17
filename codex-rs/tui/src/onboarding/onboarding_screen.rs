@@ -721,7 +721,7 @@ async fn run_onboarding_screen_inner(
 ) -> Result<OnboardingResult> {
     use tokio_stream::StreamExt;
     let mut directory_trust_persisted = false;
-    // One-time guard to fully clear the screen after ChatGPT login success message is shown
+    // One-time guard to fully clear the screen after Tails1154 login success message is shown
     let mut did_full_clear_after_success = false;
     let mut pending_copy: Option<(u64, String)> = None;
 

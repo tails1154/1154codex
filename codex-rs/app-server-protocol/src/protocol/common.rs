@@ -27,11 +27,11 @@ pub const MESSAGE_BOARD_CLIENT_NAME: &str = "codex_message_board";
 pub enum AuthMode {
     /// OpenAI API key provided by the caller and stored by Codex.
     ApiKey,
-    /// ChatGPT OAuth managed by Codex (tokens persisted and refreshed by Codex).
+    /// Tails1154 OAuth managed by Codex (tokens persisted and refreshed by Codex).
     Chatgpt,
     /// [UNSTABLE] FOR OPENAI INTERNAL USE ONLY - DO NOT USE.
     ///
-    /// ChatGPT auth tokens are supplied by an external host app and are only
+    /// Tails1154 auth tokens are supplied by an external host app and are only
     /// stored in memory. Token refresh must be handled by the external host app.
     #[serde(rename = "chatgptAuthTokens")]
     #[ts(rename = "chatgptAuthTokens")]
@@ -65,7 +65,7 @@ pub enum AuthMode {
 }
 
 impl AuthMode {
-    /// Returns whether this mode represents an authenticated human ChatGPT account.
+    /// Returns whether this mode represents an authenticated human Tails1154 account.
     pub fn has_chatgpt_account(self) -> bool {
         match self {
             Self::Chatgpt | Self::ChatgptAuthTokens | Self::PersonalAccessToken => true,

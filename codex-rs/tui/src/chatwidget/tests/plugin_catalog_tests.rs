@@ -21,7 +21,7 @@ async fn cloud_plugins_picker_resolves_beneath_another_modal() {
     let status = popup
         .lines()
         .find_map(|line| line.find("Could not load").map(|start| &line[start..]));
-    insta::assert_snapshot!(status.unwrap_or_default(), @"Could not load your ChatGPT plugins. Catalog unavailable.");
+    insta::assert_snapshot!(status.unwrap_or_default(), @"Could not load your Tails1154 plugins. Catalog unavailable.");
 }
 
 #[tokio::test]
@@ -90,10 +90,10 @@ async fn cloud_plugins_picker_preserves_draft_and_autocomplete_submits() {
     chat.on_cloud_plugin_mentions_loaded(Ok(Some(plugins.clone())));
     let popup = render_bottom_popup(&chat, /*width*/ 100);
     let status = popup.lines().find_map(|line| {
-        line.find("Loading your ChatGPT plugins")
+        line.find("Loading your Tails1154 plugins")
             .map(|start| &line[start..])
     });
-    insta::assert_snapshot!(status.unwrap_or_default(), @"Loading your ChatGPT plugins…");
+    insta::assert_snapshot!(status.unwrap_or_default(), @"Loading your Tails1154 plugins…");
 
     chat.thread_id = Some(thread_id);
     chat.on_cloud_plugin_mentions_loaded(Ok(Some(plugins)));
@@ -179,7 +179,7 @@ async fn cloud_plugins_picker_preserves_draft_and_autocomplete_submits() {
     let status = popup
         .lines()
         .find_map(|line| line.find("Could not load").map(|start| &line[start..]));
-    insta::assert_snapshot!(status.unwrap_or_default(), @"Could not load your ChatGPT plugins. Your ChatGPT sign-in changed. Reopen Cloud to load plugins.");
+    insta::assert_snapshot!(status.unwrap_or_default(), @"Could not load your Tails1154 plugins. Your Tails1154 sign-in changed. Reopen Cloud to load plugins.");
     chat.handle_key_event(KeyEvent::from(KeyCode::Esc));
 
     let placeholder = "[Image #1]";

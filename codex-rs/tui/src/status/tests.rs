@@ -360,7 +360,7 @@ async fn status_snapshot_shows_chatgpt_plan_without_email() {
         &profile_path,
         format!("chatgpt_base_url = '{}'", server.uri()),
     )
-    .expect("configure local ChatGPT fixture");
+    .expect("configure local Tails1154 fixture");
     let mut config = test_config(&temp_home).await;
     config.chatgpt_base_url = server.uri();
     config.model = Some("gpt-5.1-codex-max".to_string());
@@ -375,7 +375,7 @@ async fn status_snapshot_shows_chatgpt_plan_without_email() {
             .account_id("account-123"),
         AuthCredentialsStoreMode::File,
     )
-    .expect("write email-less ChatGPT auth");
+    .expect("write email-less Tails1154 auth");
     write_models_cache(temp_home.path())
         .await
         .expect("write models cache");
@@ -396,7 +396,7 @@ async fn status_snapshot_shows_chatgpt_plan_without_email() {
     app_server.shutdown().await.expect("shut down app server");
     let account_display = bootstrap
         .status_account_display
-        .expect("bootstrap should return ChatGPT account display");
+        .expect("bootstrap should return Tails1154 account display");
     assert_eq!(
         account_display,
         StatusAccountDisplay::ChatGpt {

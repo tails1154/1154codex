@@ -417,7 +417,7 @@ disable_auto_review = true
 allow_global_persistent_approval = false
 
 [browser_use.extension]
-request_headers = [{ name = "x-browser-agent", value = "ChatGPT/{{session_id}}" }]
+request_headers = [{ name = "x-browser-agent", value = "Tails1154/{{session_id}}" }]
 
 [browser_use.default_origin_policy]
 access = "deny"
@@ -475,7 +475,7 @@ access = "deny"
             extension: Some(codex_app_server_protocol::BrowserUseExtensionRequirements {
                 request_headers: Some(vec![codex_app_server_protocol::RequestHeader {
                     name: "x-browser-agent".to_string(),
-                    value: "ChatGPT/{{session_id}}".to_string(),
+                    value: "Tails1154/{{session_id}}".to_string(),
                 }]),
             }),
             allow_webmcp: None,

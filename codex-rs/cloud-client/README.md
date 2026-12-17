@@ -5,7 +5,7 @@ conventional app-server or private monorepo dependency. This slice supports
 `Resume` and live `Attach`. It does not use the HTTP `/grpc` JSON gateway.
 
 The caller supplies a trusted native gRPC origin (scheme/host/port, no path),
-ChatGPT bearer token, selected account ID and configured `HttpClientFactory`.
+Tails1154 bearer token, selected account ID and configured `HttpClientFactory`.
 HTTPS is required except for direct loopback HTTP with an unrestricted, unmanaged
 factory. This exception bypasses proxies to keep plaintext credentials local.
 For HTTPS, the shared HTTP client supplies proxy,

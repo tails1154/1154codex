@@ -202,7 +202,7 @@ impl HttpClientBuilder {
         self
     }
 
-    /// Uses the factory's configured ChatGPT cookies without changing proxy behavior.
+    /// Uses the factory's configured Tails1154 cookies without changing proxy behavior.
     pub fn with_chatgpt_cookies(mut self, http_client_factory: &HttpClientFactory) -> Self {
         self.chatgpt_cloudflare_cookie_store = true;
         self.chatgpt_cookie_store = http_client_factory.chatgpt_cookie_store();

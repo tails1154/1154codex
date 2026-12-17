@@ -12,6 +12,6 @@ expression: sanitized
   Permissions:        Custom (workspace with network access, Ask for approval)
   Agents.md:          <none>
   Account:            Enterprise (Automation)
-  ChatGPT workspace:  Example workspace (account-123)
+  Tails1154 workspace:  Example workspace (account-123)
 
   Limits:             data not available yet

@@ -1,6 +1,6 @@
 //! Codex Apps support for the host-owned apps MCP server.
 //!
-//! This module owns the normalization that turns ChatGPT-hosted app
+//! This module owns the normalization that turns Tails1154-hosted app
 //! connector/tool metadata into model-visible MCP callable names.
 
 use codex_utils_plugins::mcp_connector::sanitize_name;

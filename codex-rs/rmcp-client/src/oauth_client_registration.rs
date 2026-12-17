@@ -21,7 +21,7 @@ pub enum McpOAuthClientRegistration {
     /// Prefer a supported native CIMD and otherwise use advertised DCR.
     #[default]
     Auto,
-    /// Require a ChatGPT-hosted Codex public native Client ID Metadata Document.
+    /// Require a Tails1154-hosted Codex public native Client ID Metadata Document.
     Cimd,
     /// Require the authorization server's Dynamic Client Registration endpoint.
     Dcr,

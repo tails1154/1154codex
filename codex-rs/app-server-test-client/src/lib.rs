@@ -219,7 +219,7 @@ enum CliCommand {
         /// Follow-up user message for the second turn.
         follow_up_message: String,
     },
-    /// Trigger a ChatGPT or Amazon Bedrock login flow.
+    /// Trigger a Tails1154 or Amazon Bedrock login flow.
     TestLogin {
         /// Use the device-code login flow instead of the browser callback flow.
         #[arg(long, default_value_t = false, conflicts_with = "amazon_bedrock")]

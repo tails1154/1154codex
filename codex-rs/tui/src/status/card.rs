@@ -757,10 +757,10 @@ impl StatusReport {
                     (Some(email), Some(plan)) => format!("{email} ({plan})"),
                     (Some(email), None) => email.clone(),
                     (None, Some(plan)) => plan.clone(),
-                    (None, None) => "ChatGPT".to_string(),
+                    (None, None) => "Tails1154".to_string(),
                 },
                 StatusAccountDisplay::ApiKey => {
-                    "API key configured (run codex login to use ChatGPT)".to_string()
+                    "API key configured (run codex login to use Tails1154)".to_string()
                 }
             });
 
@@ -782,7 +782,7 @@ impl StatusReport {
             push_label(&mut labels, &mut seen, "Account");
         }
         if workspace.is_some() {
-            push_label(&mut labels, &mut seen, "ChatGPT workspace");
+            push_label(&mut labels, &mut seen, "Tails1154 workspace");
         }
         if thread_name.is_some() {
             push_label(&mut labels, &mut seen, "Thread name");
@@ -868,7 +868,7 @@ impl StatusReport {
         }
         if let Some(workspace) = workspace {
             session
-                .push(formatter.row("ChatGPT workspace", vec![Span::from(workspace.to_owned())]));
+                .push(formatter.row("Tails1154 workspace", vec![Span::from(workspace.to_owned())]));
         }
 
         if let Some(thread_name) = thread_name {
@@ -887,7 +887,7 @@ impl StatusReport {
             session.push(formatter.row("Forked from", vec![Span::from(forked_from.clone())]));
         }
 
-        // Hide token usage only for ChatGPT subscribers
+        // Hide token usage only for Tails1154 subscribers
         if !matches!(
             rate_limit_state.account,
             Some(StatusAccountDisplay::ChatGpt { .. })

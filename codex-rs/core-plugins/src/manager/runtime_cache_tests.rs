@@ -533,7 +533,7 @@ async fn plugins_for_config_discards_in_flight_load_after_account_change() {
     manager.write_remote_installed_plugins_cache(vec![remote_installed_plugin("remote-only")]);
     let account_a = auth_manager
         .auth_cached()
-        .expect("capture first ChatGPT auth");
+        .expect("capture first Tails1154 auth");
 
     let load_permit = manager
         .loaded_plugins_load_semaphore
@@ -550,7 +550,7 @@ async fn plugins_for_config_discards_in_flight_load_after_account_change() {
         "other-account",
         /*chatgpt_plan_type*/ None,
     )
-    .expect("build second ChatGPT auth");
+    .expect("build second Tails1154 auth");
     set_test_auth(&auth_manager, Some(account_b)).await;
     drop(load_permit);
     assert_eq!(load.await, PluginLoadOutcome::default());

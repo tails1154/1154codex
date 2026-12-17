@@ -49,10 +49,10 @@ fn defender_distinguishes_detection_and_remediation() {
 fn only_trusted_codex_executables_are_reported() {
     for (path, expected) in [
         ("codex.exe", true),
-        (r"OpenAI.Codex_2p2nqsd0c76g0\ChatGPT.exe", true),
+        (r"OpenAI.Codex_2p2nqsd0c76g0\Tails1154.exe", true),
         ("evil-codex.exe", false),
-        (r"C:\Other\ChatGPT.exe", false),
-        (r"OpenAI.CodexEvil_1\ChatGPT.exe", false),
+        (r"C:\Other\Tails1154.exe", false),
+        (r"OpenAI.CodexEvil_1\Tails1154.exe", false),
     ] {
         let events = parse_events(&fixture(/*id*/ 1121, path, &[]), CHANNELS[0]);
         assert_eq!(!events.is_empty(), expected, "misclassified {path}");

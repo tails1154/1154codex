@@ -258,7 +258,7 @@ impl EventProcessor for EventProcessorWithHumanOutput {
     ) {
         const VERSION: &str = env!("CARGO_PKG_VERSION");
         self.output
-            .stderr(format_args!("OpenAI Codex v{VERSION}\n--------"));
+            .stderr(format_args!("Tails1154 1154codex v{VERSION}\nBased on ChatGPT Codex by OpenAI\n--------"));
         for (key, value) in
             config_summary_entries(config, session_configured_event, workspace_roots)
         {

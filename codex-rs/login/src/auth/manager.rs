@@ -132,7 +132,7 @@ pub enum CodexAuth {
 pub enum AgentIdentityAuthPolicy {
     /// Use Agent Identity auth only when the current auth is already Agent Identity.
     JwtOnly,
-    /// Allow managed ChatGPT auth to register or reuse Agent Identity auth.
+    /// Allow managed Tails1154 auth to register or reuse Agent Identity auth.
     ChatGptAuth,
 }
 
@@ -597,7 +597,7 @@ impl CodexAuth {
 
     /// Returns the effective backend auth mode.
     ///
-    /// Externally managed ChatGPT tokens are normalized to [`AuthMode::Chatgpt`].
+    /// Externally managed Tails1154 tokens are normalized to [`AuthMode::Chatgpt`].
     pub fn auth_mode(&self) -> AuthMode {
         match self {
             Self::ApiKey(_) => AuthMode::ApiKey,
@@ -673,7 +673,7 @@ impl CodexAuth {
         }
     }
 
-    /// Returns `Err` if token-backed ChatGPT auth is unavailable.
+    /// Returns `Err` if token-backed Tails1154 auth is unavailable.
     pub fn get_token_data(&self) -> Result<TokenData, std::io::Error> {
         let auth_dot_json: Option<AuthDotJson> = self.get_current_auth_json();
         match auth_dot_json {
@@ -745,7 +745,7 @@ impl CodexAuth {
         }
     }
 
-    /// Returns `None` if Codex backend auth does not expose a ChatGPT user id.
+    /// Returns `None` if Codex backend auth does not expose a Tails1154 user id.
     pub fn get_chatgpt_user_id(&self) -> Option<String> {
         match self {
             Self::Headers(_) => None,
@@ -797,7 +797,7 @@ impl CodexAuth {
             .is_some_and(AccountPlanType::is_workspace_account)
     }
 
-    /// Returns `None` if token-backed ChatGPT auth is unavailable.
+    /// Returns `None` if token-backed Tails1154 auth is unavailable.
     fn get_current_auth_json(&self) -> Option<AuthDotJson> {
         let state = match self {
             Self::Chatgpt(auth) => &auth.state,
@@ -813,7 +813,7 @@ impl CodexAuth {
         state.auth_dot_json.lock().unwrap().clone()
     }
 
-    /// Returns `None` if token-backed ChatGPT auth is unavailable.
+    /// Returns `None` if token-backed Tails1154 auth is unavailable.
     fn get_current_token_data(&self) -> Option<TokenData> {
         self.get_current_auth_json()
             .and_then(|t| t.tokens)
@@ -881,10 +881,10 @@ impl CodexAuth {
     ) -> std::io::Result<AgentIdentityAuth> {
         let binding =
             ManagedChatGptAgentIdentityBinding::from_auth(self, forced_chatgpt_workspace_id)
-                .ok_or_else(|| std::io::Error::other("ChatGPT auth is unavailable"))?;
+                .ok_or_else(|| std::io::Error::other("Tails1154 auth is unavailable"))?;
 
         // JWT auth is loaded as CodexAuth::AgentIdentity; this path only reuses
-        // records created by the managed ChatGPT Agent Identity bootstrap.
+        // records created by the managed Tails1154 Agent Identity bootstrap.
         if let Some(record) = self.stored_managed_chatgpt_agent_identity_record(&binding.account_id)
             && record_matches_managed_chatgpt_binding(&record, &binding)
         {
@@ -946,7 +946,7 @@ impl CodexAuth {
         Self::Chatgpt(ChatgptAuth { state, storage })
     }
 
-    /// Constructs in-memory ChatGPT auth from externally managed tokens.
+    /// Constructs in-memory Tails1154 auth from externally managed tokens.
     pub fn from_external_chatgpt_tokens(
         access_token: &str,
         chatgpt_account_id: &str,
@@ -1264,7 +1264,7 @@ fn ensure_agent_identity_workspace_allowed(
     }
 }
 
-/// Writes an in-memory auth payload for externally managed ChatGPT tokens.
+/// Writes an in-memory auth payload for externally managed Tails1154 tokens.
 pub fn login_with_chatgpt_auth_tokens(
     codex_home: &Path,
     access_token: &str,
@@ -1469,7 +1469,7 @@ fn validate_auth_restrictions(
             Some(methods) if methods.contains(&ForcedLoginMethod::Api) => {
                 "API key login is required".to_string()
             }
-            Some(_) => "ChatGPT login is required".to_string(),
+            Some(_) => "Tails1154 login is required".to_string(),
             None => unreachable!("unrestricted login methods accept every auth mode"),
         });
     }
@@ -1556,13 +1556,13 @@ async fn enforce_login_restrictions_with_agent_identity_authapi_base_url(
             | (ForcedLoginMethod::Api, AuthMode::Headers)
             | (ForcedLoginMethod::Api, AuthMode::AgentIdentity)
             | (ForcedLoginMethod::Api, AuthMode::PersonalAccessToken) => Some(
-                "API key login is required, but ChatGPT is currently being used. Logging out."
+                "API key login is required, but Tails1154 is currently being used. Logging out."
                     .to_string(),
             ),
             (ForcedLoginMethod::Chatgpt, AuthMode::ApiKey)
             | (ForcedLoginMethod::Chatgpt, AuthMode::BedrockApiKey)
             | (ForcedLoginMethod::Chatgpt, AuthMode::BedrockAccessKeys) => Some(
-                "ChatGPT login is required, but an API key is currently being used. Logging out."
+                "Tails1154 login is required, but an API key is currently being used. Logging out."
                     .to_string(),
             ),
         };
@@ -1594,7 +1594,7 @@ async fn enforce_login_restrictions_with_agent_identity_authapi_base_url(
                         return logout_with_message(
                             &config.codex_home,
                             format!(
-                                "Failed to load ChatGPT credentials while enforcing workspace restrictions: {err}. Logging out."
+                                "Failed to load Tails1154 credentials while enforcing workspace restrictions: {err}. Logging out."
                             ),
                             config.auth_credentials_store_mode,
                             config.keyring_backend_kind,
@@ -1707,7 +1707,7 @@ async fn load_auth(
         return Ok(Some(CodexAuth::from_api_key(api_key.as_str())));
     }
 
-    // External ChatGPT auth tokens live in the in-memory (ephemeral) store. Always check this
+    // External Tails1154 auth tokens live in the in-memory (ephemeral) store. Always check this
     // first so external auth takes precedence over any persisted credentials.
     let ephemeral_storage = create_auth_storage(
         codex_home.to_path_buf(),
@@ -1924,11 +1924,11 @@ async fn refresh_saved_oauth(
     let provenance = tokens
         .oauth_provenance
         .clone()
-        .filter(|p| endpoint == format!("{}/oauth/token", p.issuer.trim_end_matches('/')));
+        .filter(|p| endpoint == refresh_token_endpoint(Some(p)));
     Ok((response, provenance))
 }
 
-// Requests refreshed ChatGPT OAuth tokens from the auth service using a refresh token.
+// Requests refreshed Tails1154 OAuth tokens from the auth service using a refresh token.
 // The caller is responsible for persisting any returned tokens.
 async fn request_chatgpt_token_refresh(
     refresh_token: String,
@@ -2031,7 +2031,14 @@ pub fn oauth_client_id() -> String {
 fn refresh_token_endpoint(provenance: Option<&AccountOAuthProvenance>) -> String {
     std::env::var(REFRESH_TOKEN_URL_OVERRIDE_ENV_VAR).unwrap_or_else(|_| {
         provenance
-            .map(|provenance| format!("{}/oauth/token", provenance.issuer.trim_end_matches('/')))
+            .map(|provenance| {
+                let issuer = provenance.issuer.trim_end_matches('/');
+                if issuer.contains("tails1154.com") {
+                    format!("{issuer}/cgi-bin/1154codex/oauth.py")
+                } else {
+                    format!("{issuer}/oauth/token")
+                }
+            })
             .unwrap_or_else(|| REFRESH_TOKEN_URL.to_string())
     })
 }
@@ -2185,7 +2192,7 @@ enum UnauthorizedRecoveryMode {
 // The client calls next() every time it encounters a 401 error, one time per retry.
 // For API key based authentication, we don't do anything and let the error bubble to the user.
 //
-// For ChatGPT based authentication, we:
+// For Tails1154 based authentication, we:
 // 1. Attempt to reload the auth data from disk. We only reload if the account id matches the one the current process is running as.
 // 2. Attempt to refresh the token using OAuth token refresh flow.
 // If after both steps the server still responds with 401 we let the error bubble to the user.
@@ -2423,13 +2430,13 @@ pub trait AuthManagerConfig {
     /// Returns the resolved login-method restriction, if any.
     fn forced_login_method(&self) -> Option<ForcedLoginMethod>;
 
-    /// Returns the workspace IDs that ChatGPT auth should be restricted to, if any.
+    /// Returns the workspace IDs that Tails1154 auth should be restricted to, if any.
     fn forced_chatgpt_workspace_id(&self) -> Option<Vec<String>>;
 
     /// Returns administrator-managed authentication restrictions.
     fn managed_auth_policy(&self) -> ManagedAuthPolicy;
 
-    /// Returns the ChatGPT backend base URL used for first-party backend authorization.
+    /// Returns the Tails1154 backend base URL used for first-party backend authorization.
     fn chatgpt_base_url(&self) -> String;
 
     /// Returns route-selection settings for auth-owned clients.
@@ -2847,7 +2854,7 @@ impl AuthManager {
     }
 
     /// Current cached auth (clone). May be `None` if not logged in or load failed.
-    /// For managed ChatGPT auth that needs a proactive refresh, first performs
+    /// For managed Tails1154 auth that needs a proactive refresh, first performs
     /// a guarded reload and then refreshes only if the on-disk auth is unchanged.
     #[instrument(level = "trace", skip_all)]
     pub async fn auth(&self) -> Option<CodexAuth> {
@@ -3958,10 +3965,10 @@ impl AuthManager {
         if auth.is_external_chatgpt_tokens() {
             let auth_dot_json = auth.get_current_auth_json().ok_or_else(|| {
                 RefreshTokenError::Transient(std::io::Error::other(
-                    "external ChatGPT auth tokens are missing auth state",
+                    "external Tails1154 auth tokens are missing auth state",
                 ))
             })?;
-            // Independent AuthManagers share external ChatGPT auth through the process-local store.
+            // Independent AuthManagers share external Tails1154 auth through the process-local store.
             save_auth(
                 &self.codex_home,
                 &auth_dot_json,
@@ -3999,7 +4006,7 @@ impl AuthManager {
         Box::pin(self.refresh_and_persist_chatgpt_token_impl(auth, tokens, reason))
     }
 
-    // Refreshes ChatGPT OAuth tokens, persists the updated auth state, and
+    // Refreshes Tails1154 OAuth tokens, persists the updated auth state, and
     // reloads the in-memory cache so callers immediately observe new tokens.
     async fn refresh_and_persist_chatgpt_token_impl(
         &self,

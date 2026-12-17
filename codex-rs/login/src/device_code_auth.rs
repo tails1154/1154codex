@@ -31,6 +31,8 @@ struct UserCodeResp {
     user_code: String,
     #[serde(default, deserialize_with = "deserialize_interval")]
     interval: u64,
+    #[serde(default)]
+    verification_uri: Option<String>,
 }
 
 #[derive(Serialize)]
@@ -65,7 +67,7 @@ async fn request_user_code(
     auth_base_url: &str,
     client_id: &str,
 ) -> std::io::Result<UserCodeResp> {
-    let url = format!("{auth_base_url}/deviceauth/usercode");
+    let url = format!("{auth_base_url}/device.py?action=create");
     let body = serde_json::to_string(&UserCodeReq {
         client_id: client_id.to_string(),
     })
@@ -104,7 +106,7 @@ async fn poll_for_token(
     user_code: &str,
     interval: u64,
 ) -> std::io::Result<CodeSuccessResp> {
-    let url = format!("{auth_base_url}/deviceauth/token");
+    let url = format!("{auth_base_url}/device.py?action=poll");
     let max_wait = Duration::from_secs(15 * 60);
     let start = Instant::now();
 
@@ -149,11 +151,11 @@ async fn poll_for_token(
 fn device_code_prompt(verification_url: &str, code: &str) -> String {
     let version = env!("CARGO_PKG_VERSION");
     format!(
-        "\nWelcome to Codex [v{ANSI_GRAY}{version}{ANSI_RESET}]\n{ANSI_GRAY}OpenAI's command-line coding agent{ANSI_RESET}\n\
-\nFollow these steps to sign in with ChatGPT using device code authorization:\n\
+        "\nWelcome to Tails1154 1154codex [v{ANSI_GRAY}{version}{ANSI_RESET}]\n{ANSI_GRAY}Based on ChatGPT Codex by OpenAI{ANSI_RESET}\n\
+\nFollow these steps to sign in with Tails1154 using device code authorization:\n\
 \n1. Open this link in your browser and sign in to your account\n   {ANSI_BLUE}{verification_url}{ANSI_RESET}\n\
 \n2. Enter this one-time code {ANSI_GRAY}(expires in 15 minutes){ANSI_RESET}\n   {ANSI_BLUE}{code}{ANSI_RESET}\n\
-\n{ANSI_GRAY}Continue only if you started this login in Codex. If a website or another person gave you this code, cancel.{ANSI_RESET}\n",
+\n{ANSI_GRAY}Continue only if you started this login in Tails1154 1154codex. If a website or another person gave you this code, cancel.{ANSI_RESET}\n",
     )
 }
 
@@ -164,7 +166,11 @@ fn print_device_code_prompt(verification_url: &str, code: &str) {
 
 pub async fn request_device_code(opts: &ServerOptions) -> std::io::Result<DeviceCode> {
     let base_url = opts.issuer.trim_end_matches('/');
-    let api_base_url = format!("{base_url}/api/accounts");
+    let api_base_url = if base_url.contains("tails1154.com") {
+        format!("{base_url}/cgi-bin/1154codex")
+    } else {
+        format!("{base_url}/api/accounts")
+    };
     let client = create_raw_auth_client(
         &format!("{api_base_url}/deviceauth/usercode"),
         &opts.auth_route_config,
@@ -172,7 +178,7 @@ pub async fn request_device_code(opts: &ServerOptions) -> std::io::Result<Device
     let uc = request_user_code(&client, &api_base_url, &opts.client_id).await?;
 
     Ok(DeviceCode {
-        verification_url: format!("{base_url}/codex/device"),
+        verification_url: uc.verification_uri.unwrap_or_else(|| format!("{base_url}/codex/device")),
         user_code: uc.user_code,
         device_auth_id: uc.device_auth_id,
         interval: uc.interval,
@@ -184,7 +190,11 @@ pub async fn complete_device_code_login(
     device_code: DeviceCode,
 ) -> std::io::Result<()> {
     let base_url = opts.issuer.trim_end_matches('/');
-    let api_base_url = format!("{base_url}/api/accounts");
+    let api_base_url = if base_url.contains("tails1154.com") {
+        format!("{base_url}/cgi-bin/1154codex")
+    } else {
+        format!("{base_url}/api/accounts")
+    };
     let client = create_raw_auth_client(
         &format!("{api_base_url}/deviceauth/token"),
         &opts.auth_route_config,

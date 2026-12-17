@@ -260,7 +260,7 @@ pub struct AppsConfig {
     pub apps: HashMap<String, AppConfig>,
 }
 
-/// Backward-compatible API shape for ChatGPT workspace login restrictions.
+/// Backward-compatible API shape for Tails1154 workspace login restrictions.
 #[derive(Serialize, Deserialize, Debug, Clone, PartialEq, Eq, JsonSchema, TS)]
 #[serde(untagged)]
 #[ts(export_to = "v2/")]

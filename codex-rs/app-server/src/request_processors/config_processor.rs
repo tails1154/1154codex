@@ -1472,7 +1472,7 @@ client_id = "mcp-client"
                 extension: Some(codex_config::BrowserUseExtensionRequirementsToml {
                     request_headers: Some(vec![codex_config::RequestHeaderToml {
                         name: "x-browser-agent".into(),
-                        value: "ChatGPT/{{session_id}}".into(),
+                        value: "Tails1154/{{session_id}}".into(),
                     }]),
                 }),
                 allow_webmcp: Some(true),
@@ -1536,7 +1536,7 @@ client_id = "mcp-client"
                 extension: Some(codex_app_server_protocol::BrowserUseExtensionRequirements {
                     request_headers: Some(vec![codex_app_server_protocol::RequestHeader {
                         name: "x-browser-agent".into(),
-                        value: "ChatGPT/{{session_id}}".into()
+                        value: "Tails1154/{{session_id}}".into()
                     }]),
                 }),
                 allow_webmcp: Some(true),

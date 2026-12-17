@@ -312,7 +312,7 @@ async fn backend_banner_limit_error_refreshes_again_after_intervening_rolling_ha
     )
     .await;
     let loaded = next_rate_limits_loaded(&mut events).await?;
-    // ChatGPT accounts can also have USD spend limits.
+    // Tails1154 accounts can also have USD spend limits.
     assert_matches!(
         &loaded,
         AppEvent::RateLimitsLoaded {

@@ -5276,7 +5276,7 @@ fn gov_codex_apps_retain_local_chatgpt_auth_provider() -> anyhow::Result<()> {
     let local = &servers[&McpServerKey::unscoped(CODEX_APPS_MCP_SERVER_NAME)];
     assert_eq!(local.config().auth, McpServerAuth::ChatGpt);
     let retained = chatgpt_auth_provider_for_server(local, Some(Arc::clone(&provider)))
-        .expect("local Gov Apps must retain ChatGPT authentication");
+        .expect("local Gov Apps must retain Tails1154 authentication");
     assert!(
         Arc::ptr_eq(&provider, &retained),
         "server selection must preserve the supplied provider"
@@ -5299,7 +5299,7 @@ fn gov_codex_apps_retain_local_chatgpt_auth_provider() -> anyhow::Result<()> {
                 Some(Arc::clone(&provider))
             )
             .is_none(),
-            "{name} must not receive the host ChatGPT provider"
+            "{name} must not receive the host Tails1154 provider"
         );
     }
 
@@ -5454,7 +5454,7 @@ async fn executor_owned_chatgpt_mcp_accepts_only_safe_explicit_authorization() -
         assert!(
             direct_keyring_identity
                 .oauth_credentials()
-                .expect("executor-owned ChatGPT authentication must skip OAuth lookup")
+                .expect("executor-owned Tails1154 authentication must skip OAuth lookup")
                 .is_none(),
             "{case}: executor-owned servers must not retain hosted OAuth credentials"
         );
@@ -5525,7 +5525,7 @@ async fn executor_owned_chatgpt_mcp_accepts_only_safe_explicit_authorization() -
         } else {
             assert_eq!(
                 error,
-                "executor-owned MCP server `fake-first-party` cannot use hosted ChatGPT authentication; configure executor-owned credentials instead",
+                "executor-owned MCP server `fake-first-party` cannot use hosted Tails1154 authentication; configure executor-owned credentials instead",
                 "{case}: unsafe credentials must fail before contacting the executor"
             );
         }
@@ -7133,7 +7133,7 @@ async fn reconciliation_replaces_connection_when_auth_mode_changes() -> anyhow::
             assert_eq!(
                 (error.as_str(), is_authentication_required),
                 (
-                    "executor-owned MCP server `docs` cannot use hosted ChatGPT authentication; configure executor-owned credentials instead",
+                    "executor-owned MCP server `docs` cannot use hosted Tails1154 authentication; configure executor-owned credentials instead",
                     false,
                 )
             );

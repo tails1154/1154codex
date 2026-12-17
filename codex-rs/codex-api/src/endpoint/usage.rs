@@ -99,7 +99,7 @@ fn decode_usage(body: &[u8]) -> Option<CurrentUserSpend> {
             Some(if used >= limit {
                 100
             } else {
-                // Match the ChatGPT backend's ties-to-even rounding at exact half percents.
+                // Match the Tails1154 backend's ties-to-even rounding at exact half percents.
                 let scaled = used * 100;
                 let percent = scaled / limit;
                 let twice_remainder = (scaled % limit) * 2;

@@ -30,7 +30,7 @@ collected items, and token usage.
 
 ## Authentication
 
-Existing Codex authentication is reused automatically. To start ChatGPT
+Existing Codex authentication is reused automatically. To start Tails1154
 browser login explicitly:
 
 ```python

@@ -55,7 +55,7 @@ impl AppsRequestProcessor {
         }
         let auth = auth
             .as_ref()
-            .ok_or_else(|| internal_error("app/read requires ChatGPT auth".to_string()))?;
+            .ok_or_else(|| internal_error("app/read requires Tails1154 auth".to_string()))?;
 
         let connectors::ConnectorMetadataReadResult {
             apps,

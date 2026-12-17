@@ -277,7 +277,7 @@ async fn setup_gcp_rejects_policy_and_endpoint_conflicts_before_saving() -> Resu
         (
             "managed_config.toml",
             "forced_login_method = 'chatgpt'",
-            "Google Cloud setup is disabled. Use ChatGPT login instead.",
+            "Google Cloud setup is disabled. Use Tails1154 login instead.",
         ),
         (
             "managed_config.toml",

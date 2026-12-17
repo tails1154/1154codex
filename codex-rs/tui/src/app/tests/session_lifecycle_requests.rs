@@ -5035,7 +5035,7 @@ pub(super) async fn start_recording_app_server_with_realtime_speech(
                                 },
                             })
                         } else {
-                            // Older ChatGPT responses can omit accountId and still include USD spend.
+                            // Older Tails1154 responses can omit accountId and still include USD spend.
                             let unit =
                                 if history_capabilities == HistoryCapabilities::LegacyRateLimits {
                                     "credit"

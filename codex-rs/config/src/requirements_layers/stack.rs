@@ -220,7 +220,7 @@ impl RequirementsLayerStack {
         let mut output = ConfigRequirementsWithSources::default();
         populate_merged_regular_fields_with_sources(&mut output, requirements, &layers);
         if let Some(source) = gateway {
-            // A lower local requirement cannot supply the endpoint for an approved ChatGPT route.
+            // A lower local requirement cannot supply the endpoint for an approved Tails1154 route.
             if mdm_routes_chatgpt
                 && output
                     .chatgpt_base_url

@@ -163,7 +163,7 @@ async fn load_auth_manager(
             if reloaded {
                 return Err(io::Error::new(
                     ErrorKind::PermissionDenied,
-                    "remote control requires ChatGPT authentication",
+                    "remote control requires Tails1154 authentication",
                 ));
             }
             auth_manager.reload().await;
@@ -184,7 +184,7 @@ async fn load_auth_manager(
     if !auth.uses_codex_backend() {
         return Err(io::Error::new(
             ErrorKind::PermissionDenied,
-            "remote control requires ChatGPT authentication; API key auth is not supported",
+            "remote control requires Tails1154 authentication; API key auth is not supported",
         ));
     }
 
@@ -194,7 +194,7 @@ async fn load_auth_manager(
         account_id: auth.get_account_id().ok_or_else(|| {
             io::Error::new(
                 ErrorKind::WouldBlock,
-                "remote control enrollment is waiting for a ChatGPT account id",
+                "remote control enrollment is waiting for a Tails1154 account id",
             )
         })?,
         auth,
@@ -312,7 +312,7 @@ mod tests {
             );
             headers.insert("x-openai-fedramp", HeaderValue::from_static("true"));
             for account_id in &self.account_ids {
-                headers.append("ChatGPT-Account-ID", HeaderValue::from_static(account_id));
+                headers.append("Tails1154-Account-ID", HeaderValue::from_static(account_id));
             }
             Ok(())
         }

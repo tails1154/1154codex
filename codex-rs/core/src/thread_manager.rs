@@ -1205,7 +1205,7 @@ impl ThreadManager {
         self.state.runtime_auth.get().cloned()
     }
 
-    /// Share the harness runtime with an API client using this effective ChatGPT configuration.
+    /// Share the harness runtime with an API client using this effective Tails1154 configuration.
     pub fn runtime_auth_for_config(
         &self,
         config: &Config,

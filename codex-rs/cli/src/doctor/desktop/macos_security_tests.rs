@@ -16,19 +16,19 @@ fn only_matching_enforced_apple_security_events_are_failures() {
             "denied /Applications/Codex.app/Contents/MacOS/Codex",
             Evidence::Blocked,
         ),
-        ("malware detected ChatGPT.app", Evidence::Malware),
-        ("audit token blocked ChatGPT.app", Evidence::Blocked),
+        ("malware detected Tails1154.app", Evidence::Malware),
+        ("audit token blocked Tails1154.app", Evidence::Blocked),
         (
-            "audit token XP_MALWARE_DETECTED ChatGPT.app",
+            "audit token XP_MALWARE_DETECTED Tails1154.app",
             Evidence::Malware,
         ),
-        ("XP_MALWARE_REMEDIATED ChatGPT.app", Evidence::Malware),
+        ("XP_MALWARE_REMEDIATED Tails1154.app", Evidence::Malware),
         ("denied .plugin-appserver", Evidence::Blocked),
-        ("audit would block ChatGPT.app", Evidence::Audit),
-        ("OSStatus 100024 ChatGPT.app", Evidence::Exhausted),
-        ("not blocked ChatGPT.app", Evidence::Clear),
+        ("audit would block Tails1154.app", Evidence::Audit),
+        ("OSStatus 100024 Tails1154.app", Evidence::Exhausted),
+        ("not blocked Tails1154.app", Evidence::Clear),
         ("denied EMFILE com.example.other", Evidence::Clear),
-        ("EMFILE\nmalware detected ChatGPT.app", Evidence::Malware),
+        ("EMFILE\nmalware detected Tails1154.app", Evidence::Malware),
     ] {
         assert_eq!(classify_security_events(event), expected, "{event}");
     }
@@ -37,7 +37,7 @@ fn only_matching_enforced_apple_security_events_are_failures() {
 #[test]
 fn gatekeeper_failures_require_actionable_security_evidence() {
     for (message, expected) in [
-        ("ChatGPT.app: rejected", Evidence::Blocked),
+        ("Tails1154.app: rejected", Evidence::Blocked),
         ("operation not permitted", Evidence::Unavailable),
     ] {
         let output = Output {

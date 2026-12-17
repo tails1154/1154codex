@@ -49,10 +49,10 @@ fn extension_headers_preserve_templates_and_explicit_disablement() {
     for (value, expected) in [
         ("[]", vec![]),
         (
-            r#"[{name = "x-browser-agent", value = "ChatGPT/{{session_id}}"}]"#,
+            r#"[{name = "x-browser-agent", value = "Tails1154/{{session_id}}"}]"#,
             vec![crate::RequestHeaderToml {
                 name: "x-browser-agent".into(),
-                value: "ChatGPT/{{session_id}}".into(),
+                value: "Tails1154/{{session_id}}".into(),
             }],
         ),
     ] {

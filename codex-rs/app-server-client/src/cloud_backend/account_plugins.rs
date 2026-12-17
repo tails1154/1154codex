@@ -35,7 +35,7 @@ impl AccountPluginCatalog {
     ) -> Result<Vec<AccountSkill>, JSONRPCErrorError> {
         fetch_cloud_account_skills(&self.service, auth)
             .await
-            .map_err(|_| internal_error("Could not load your ChatGPT account skills."))
+            .map_err(|_| internal_error("Could not load your Tails1154 account skills."))
     }
 
     pub fn new(
@@ -58,7 +58,7 @@ impl AccountPluginCatalog {
     ) -> Result<PluginInstalledResponse, JSONRPCErrorError> {
         let marketplaces = fetch_cloud_installed_plugin_marketplaces(&self.service, auth)
             .await
-            .map_err(|_| internal_error("Could not load your ChatGPT account plugins."))?;
+            .map_err(|_| internal_error("Could not load your Tails1154 account plugins."))?;
         Ok(PluginInstalledResponse {
             marketplaces: marketplaces
                 .into_iter()

@@ -1123,7 +1123,7 @@ async fn plugin_detail_popup_distinguishes_admin_installed_from_enabled() {
             .find(|line| line.contains("Figma ·"))
             .expect("expected plugin detail header")
             .trim(),
-        @"Figma · Enabled by Admin · ChatGPT Marketplace"
+        @"Figma · Enabled by Admin · Tails1154 Marketplace"
     );
 }
 
@@ -1458,7 +1458,7 @@ async fn plugin_detail_popup_shows_admin_disabled_status_snapshot() {
         .expect("expected admin-disabled status row");
     insta::assert_snapshot!(
         status_row,
-        @"  Admin Blocked · Disabled by admin · ChatGPT Marketplace"
+        @"  Admin Blocked · Disabled by admin · Tails1154 Marketplace"
     );
     assert!(
         popup.contains("This plugin is disabled by your workspace admin")
@@ -1612,7 +1612,7 @@ async fn plugins_popup_remote_section_fallback_states_when_remote_plugin_disable
         vec![crate::app_event::PluginRemoteSectionError {
             section_id: "workspace".to_string(),
             label: "Workspace".to_string(),
-            message: "Sign in to ChatGPT to load workspace plugins.".to_string(),
+            message: "Sign in to Tails1154 to load workspace plugins.".to_string(),
         }],
     );
     let workspace_error_popup = select_tab_containing(&mut chat, "Workspace unavailable.");
@@ -1650,7 +1650,7 @@ async fn plugins_popup_remote_section_fallback_states_when_remote_plugin_disable
     Loading Shared with me plugins...  This updates when shared plugins finish loading
 
     Workspace unavailable.
-    Workspace unavailable  Sign in to ChatGPT to load workspace plugins.
+    Workspace unavailable  Sign in to Tails1154 to load workspace plugins.
 
     OpenAI Curated marketplace.
     No OpenAI Curated plugins available  No OpenAI Curated plugins available
@@ -2351,7 +2351,7 @@ async fn plugins_popup_openai_curated_tab_omits_marketplace_in_rows() {
         "expected OpenAI Curated tab to show only official marketplace plugins, got:\n{popup}"
     );
     assert!(
-        !popup.contains("ChatGPT Marketplace ·"),
+        !popup.contains("Tails1154 Marketplace ·"),
         "expected marketplace-specific rows to omit marketplace labels, got:\n{popup}"
     );
 }

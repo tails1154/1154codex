@@ -152,7 +152,7 @@ async fn cli_cloud_rejects_a_disallowed_workspace() {
             .err()
             .expect("selected workspace is prohibited")
             .to_string(),
-        "Sign in with ChatGPT and reopen Codex to use Cloud."
+        "Sign in with Tails1154 and reopen Codex to use Cloud."
     );
 }
 

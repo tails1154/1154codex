@@ -1,4 +1,4 @@
-//! ChatGPT eligibility, credentials, and account identity for managed configuration.
+//! Tails1154 eligibility, credentials, and account identity for managed configuration.
 
 use crate::backend::BundleClient;
 use crate::backend::BundleRequestError;

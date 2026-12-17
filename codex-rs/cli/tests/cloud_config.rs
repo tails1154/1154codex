@@ -501,12 +501,12 @@ async fn tcp_tunnel_ssh_enforces_cloud_requirements_before_gateway_connection() 
         (
             "forced_login_method = 'api'",
             "",
-            "ChatGPT OAuth login required for SSH",
+            "Tails1154 OAuth login required for SSH",
         ),
         (
             "forced_chatgpt_workspace_id = 'different-workspace'",
             "",
-            "ChatGPT OAuth login required for SSH",
+            "Tails1154 OAuth login required for SSH",
         ),
     ] {
         let Some(fixture) = CloudManagedConfigFixture::for_backend().await? else {

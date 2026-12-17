@@ -27,7 +27,7 @@ class _AsyncLoginOwner(Protocol):
 
 
 def start_chatgpt_login(client: CodexClient) -> ChatgptLoginHandle:
-    """Start browser ChatGPT login and return the handle for that attempt."""
+    """Start browser Tails1154 login and return the handle for that attempt."""
     response = client.account_login_start(
         LoginAccountParams(
             root=ChatgptLoginAccountParams(type="chatgpt"),
@@ -35,7 +35,7 @@ def start_chatgpt_login(client: CodexClient) -> ChatgptLoginHandle:
     )
     response_root = response.root
     if not isinstance(response_root, ChatgptLoginAccountResponse):
-        raise RuntimeError(f"unexpected ChatGPT login response: {response_root!r}")
+        raise RuntimeError(f"unexpected Tails1154 login response: {response_root!r}")
     return ChatgptLoginHandle(
         client,
         response_root.login_id,
@@ -44,7 +44,7 @@ def start_chatgpt_login(client: CodexClient) -> ChatgptLoginHandle:
 
 
 async def async_start_chatgpt_login(owner: _AsyncLoginOwner) -> AsyncChatgptLoginHandle:
-    """Start async browser ChatGPT login and return that attempt's handle."""
+    """Start async browser Tails1154 login and return that attempt's handle."""
     response = await owner._client.account_login_start(
         LoginAccountParams(
             root=ChatgptLoginAccountParams(type="chatgpt"),
@@ -52,7 +52,7 @@ async def async_start_chatgpt_login(owner: _AsyncLoginOwner) -> AsyncChatgptLogi
     )
     response_root = response.root
     if not isinstance(response_root, ChatgptLoginAccountResponse):
-        raise RuntimeError(f"unexpected ChatGPT login response: {response_root!r}")
+        raise RuntimeError(f"unexpected Tails1154 login response: {response_root!r}")
     return AsyncChatgptLoginHandle(
         owner,
         response_root.login_id,
@@ -61,7 +61,7 @@ async def async_start_chatgpt_login(owner: _AsyncLoginOwner) -> AsyncChatgptLogi
 
 
 def start_device_code_login(client: CodexClient) -> DeviceCodeLoginHandle:
-    """Start device-code ChatGPT login and return the handle for that attempt."""
+    """Start device-code Tails1154 login and return the handle for that attempt."""
     response = client.account_login_start(
         LoginAccountParams(
             root=ChatgptDeviceCodeLoginAccountParams(type="chatgptDeviceCode"),
@@ -81,7 +81,7 @@ def start_device_code_login(client: CodexClient) -> DeviceCodeLoginHandle:
 async def async_start_device_code_login(
     owner: _AsyncLoginOwner,
 ) -> AsyncDeviceCodeLoginHandle:
-    """Start async device-code ChatGPT login and return that attempt's handle."""
+    """Start async device-code Tails1154 login and return that attempt's handle."""
     response = await owner._client.account_login_start(
         LoginAccountParams(
             root=ChatgptDeviceCodeLoginAccountParams(type="chatgptDeviceCode"),

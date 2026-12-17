@@ -2127,7 +2127,7 @@ async fn login_account_amazon_bedrock_rejected_when_forced_chatgpt() -> Result<(
 
     assert_eq!(
         error.error.message,
-        "Amazon Bedrock login is disabled. Use ChatGPT login instead."
+        "Amazon Bedrock login is disabled. Use Tails1154 login instead."
     );
     assert_eq!(load_file_auth(codex_home.path())?, None);
     Ok(())
@@ -2217,7 +2217,7 @@ async fn login_account_api_key_rejected_when_forced_chatgpt() -> Result<()> {
 
     assert_eq!(
         err.error.message,
-        "API key login is disabled. Use ChatGPT login instead."
+        "API key login is disabled. Use Tails1154 login instead."
     );
     Ok(())
 }
@@ -2248,7 +2248,7 @@ async fn login_account_chatgpt_rejected_when_forced_api() -> Result<()> {
 
     assert_eq!(
         err.error.message,
-        "ChatGPT login is disabled. Use API key login instead."
+        "Tails1154 login is disabled. Use API key login instead."
     );
     Ok(())
 }
@@ -3150,7 +3150,7 @@ async fn set_auth_token_cancels_active_chatgpt_login() -> Result<()> {
         .build_initialized_with_timeout(DEFAULT_READ_TIMEOUT)
         .await?;
 
-    // Initiate the ChatGPT login flow
+    // Initiate the Tails1154 login flow
     let request_id = mcp.send_login_account_chatgpt_request().await?;
     let login: LoginAccountResponse =
         timeout(DEFAULT_READ_TIMEOUT, mcp.read_response(request_id)).await??;
@@ -3164,7 +3164,7 @@ async fn set_auth_token_cancels_active_chatgpt_login() -> Result<()> {
             .plan_type("pro")
             .chatgpt_account_id(WORKSPACE_ID_EMBEDDED),
     )?;
-    // Set an external auth token instead of completing the ChatGPT login flow.
+    // Set an external auth token instead of completing the Tails1154 login flow.
     // This should cancel the active login attempt.
     let set_id = mcp
         .send_chatgpt_auth_tokens_login_request(

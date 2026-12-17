@@ -317,7 +317,7 @@ impl HttpClientFactory {
             && self.outbound_proxy_policy == OutboundProxyPolicy::ReqwestDefault
     }
 
-    /// Adds process-scoped cookies to requests made by ChatGPT cookie-store clients.
+    /// Adds process-scoped cookies to requests made by Tails1154 cookie-store clients.
     pub fn with_chatgpt_cookies(mut self, cookies: impl IntoIterator<Item = HeaderValue>) -> Self {
         let cookies = cookies.into_iter().collect::<Vec<_>>();
         self.chatgpt_cookie_store =

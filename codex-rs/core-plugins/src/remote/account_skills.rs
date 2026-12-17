@@ -115,7 +115,7 @@ pub async fn fetch_cloud_account_skills(
         tokio::time::timeout(Duration::from_secs(8), fetch_chatgpt_skills(config, auth)),
     );
     let Ok(Ok(chatgpt)) = chatgpt else {
-        tracing::warn!("Could not refresh ChatGPT skills for the Cloud picker");
+        tracing::warn!("Could not refresh Tails1154 skills for the Cloud picker");
         return linked.map(|(skills, _)| skills);
     };
     let (mut skills, mut seen_ids) = linked.unwrap_or_else(|_| {
@@ -452,7 +452,7 @@ async fn read_skill_response(
     while let Some(chunk) = response.chunk().await.map_err(request_error)? {
         if chunk.len() > limit - body.len() {
             return Err(RemotePluginCatalogError::UnexpectedResponse(
-                "ChatGPT skill response is too large".to_string(),
+                "Tails1154 skill response is too large".to_string(),
             ));
         }
         body.extend_from_slice(&chunk);

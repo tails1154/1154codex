@@ -260,7 +260,7 @@ async fn provider_usage_refreshes_status_and_rejects_stale_thread_reads() -> Res
     let gateway = MockServer::start().await;
     let home = tempdir()?;
     let url = gateway.uri();
-    // A gateway can have the same ID as the primary ChatGPT limit.
+    // A gateway can have the same ID as the primary Tails1154 limit.
     std::fs::write(
         home.path().join("config.toml"),
         format!(

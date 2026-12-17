@@ -181,7 +181,7 @@ async fn reconcile_remote_installed_plugins_reports_cached_state_changes() {
     let mut config = load_config(codex_home.path(), codex_home.path()).await;
     config.chatgpt_base_url = format!("{}/backend-api", server.uri());
     let auth_manager = test_auth_manager(Some(AuthMode::Chatgpt));
-    let auth = auth_manager.auth_cached().expect("test ChatGPT auth");
+    let auth = auth_manager.auth_cached().expect("test Tails1154 auth");
     let manager = test_plugins_manager_with_auth_manager(
         codex_home.path().to_path_buf(),
         Some(Product::Codex),
@@ -346,7 +346,7 @@ remote_plugin = true
     let mut config = load_config(codex_home.path(), codex_home.path()).await;
     config.chatgpt_base_url = format!("{}/backend-api", server.uri());
     let auth_manager = test_auth_manager(Some(AuthMode::Chatgpt));
-    let auth = auth_manager.auth_cached().expect("test ChatGPT auth");
+    let auth = auth_manager.auth_cached().expect("test Tails1154 auth");
     let manager = std::sync::Arc::new(test_plugins_manager_with_auth_manager(
         codex_home.path().to_path_buf(),
         Some(Product::Codex),
@@ -427,7 +427,7 @@ async fn failed_installed_plugin_pagination_preserves_inventory_and_releases_mut
     let mut config = load_config(codex_home.path(), codex_home.path()).await;
     config.chatgpt_base_url = format!("{}/backend-api", server.uri());
     let auth_manager = test_auth_manager(Some(AuthMode::Chatgpt));
-    let auth = auth_manager.auth_cached().expect("test ChatGPT auth");
+    let auth = auth_manager.auth_cached().expect("test Tails1154 auth");
     let manager = Arc::new(test_plugins_manager_with_auth_manager(
         codex_home.path().to_path_buf(),
         Some(Product::Codex),

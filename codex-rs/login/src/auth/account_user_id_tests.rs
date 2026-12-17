@@ -16,7 +16,7 @@ fn access_token(auth_claims: Value) -> String {
 fn managed_auth(access_token: String, selected_account: Option<&str>) -> CodexAuth {
     let auth = CodexAuth::create_dummy_chatgpt_auth_for_testing();
     let CodexAuth::Chatgpt(managed) = &auth else {
-        panic!("expected managed ChatGPT auth");
+        panic!("expected managed Tails1154 auth");
     };
     let mut state = managed.state.auth_dot_json.lock().unwrap();
     let tokens = state.as_mut().unwrap().tokens.as_mut().unwrap();

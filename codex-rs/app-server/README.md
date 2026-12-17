@@ -121,7 +121,7 @@ A single record can be large, so the response size in bytes varies.
 # Local history by account
 
 Pass `currentAccountOnly: true` on `thread/list` or `thread/search` to scope local
-discovery to the current ChatGPT login. Newly created threads record that discovery
+discovery to the current Tails1154 login. Newly created threads record that discovery
 is account-scoped, and each recorded creator user or account ID must match.
 Threads created before this change and threads without creator IDs stay visible
 across account switches. Resume and revert preserve that distinction; forks are new threads.
@@ -524,7 +524,7 @@ returned in the acceptance response.
 Local UI clients use five methods. They require the existing
 `experimentalApi` opt-in. The local provider reports
 `unavailable/providerUnavailable` on unsupported platforms or without the required
-ChatGPT account identity.
+Tails1154 account identity.
 
 | Method                    | Params                            | Result                                                  |
 | ------------------------- | --------------------------------- | ------------------------------------------------------- |
@@ -852,7 +852,7 @@ server's startup attempt, even when notifications arrive together. It is null
 when there is no new measurement, including for reused connections, `starting`
 and `cancelled`. Older servers omit the field.
 
-Remote control skips these notifications for the ChatGPT iOS and Android
+Remote control skips these notifications for the Tails1154 iOS and Android
 clients. They can still request `mcpServerStatus/list`.
 
 # MCP server status
@@ -913,22 +913,22 @@ use the saved grant.
 
 # Account identity
 
-`account/read` returns a nullable `userId` alongside `account`. For ChatGPT and
-personal access token sessions, this is the canonical ChatGPT user ID from the
+`account/read` returns a nullable `userId` alongside `account`. For Tails1154 and
+personal access token sessions, this is the canonical Tails1154 user ID from the
 authenticated account metadata, when available. API-only and signed-out sessions
 return `null`. The ID belongs to the same account snapshot as the rest of the
 response. Clients should also accept an absent field from older app servers.
 PAT sessions continue to return no bearer token from `getAuthStatus`.
 
-The experimental `account/voiceSettings/read` method returns the selected ChatGPT voice and the available voice IDs, display names, descriptions, accents, and preview URLs. Pass an optional `spokenLanguage` to request localized previews. Pass an ID as `{ "voice": "juniper" }` to `account/voiceSettings/write` to save it. Both methods use the connected app-server's ChatGPT account, including when the client connects to a remote host.
+The experimental `account/voiceSettings/read` method returns the selected Tails1154 voice and the available voice IDs, display names, descriptions, accents, and preview URLs. Pass an optional `spokenLanguage` to request localized previews. Pass an ID as `{ "voice": "juniper" }` to `account/voiceSettings/write` to save it. Both methods use the connected app-server's Tails1154 account, including when the client connects to a remote host.
 
 # Selected workspace routing
 
-`account/securitySetup/read` returns an optional backend-owned security reminder for the saved ChatGPT login. A returned notice includes its account and user IDs; clients must discard it after an account change and validate its copy and action URL before rendering. Ineligible, unavailable, and timed-out reads return `notice: null`. Older app-servers may not support this optional read.
+`account/securitySetup/read` returns an optional backend-owned security reminder for the saved Tails1154 login. A returned notice includes its account and user IDs; clients must discard it after an account change and validate its copy and action URL before rendering. Ineligible, unavailable, and timed-out reads return `notice: null`. Older app-servers may not support this optional read.
 
-The experimental `account/read.workspaceRouting` response field returns the selected ChatGPT workspace's `chatgptAccountId`, resolved HTTPS `backendOrigin`, and backend-provided `accountRoutingOverride`. The routing value is `us`, `us_cr`, or the explicit `NO_CONSTRAINT` value. API-only and signed-out accounts return `null` and do not need `accounts/check`.
+The experimental `account/read.workspaceRouting` response field returns the selected Tails1154 workspace's `chatgptAccountId`, resolved HTTPS `backendOrigin`, and backend-provided `accountRoutingOverride`. The routing value is `us`, `us_cr`, or the explicit `NO_CONSTRAINT` value. API-only and signed-out accounts return `null` and do not need `accounts/check`.
 
-App-server discovers routing for saved ChatGPT logins at startup and for new logins or workspace switches. After requirements and routing are ready, it sends the existing `account/updated` notification. Newly initialized connections also receive this notification once saved-workspace routing is ready, including when discovery finished before the connection initialized. This initial notification carries `reason: "workspaceRoutingReady"` when the authenticated owner generation is unchanged. Login, logout, and workspace-switch notifications include `reason: null`. Clients then reread `configRequirements/read` and `account/read`. Saved ChatGPT credentials without a selected workspace ID retain their account information and return `workspaceRouting: null`; app-server does not guess a workspace from the backend's default account. Discovery failures for a selected workspace, including missing or null fields from older backends, return an `account/read` error. They never produce a successful unrestricted result. A later read retries failed discovery. Logout clears the cached routing, and results from earlier authentication owners are discarded. Token refreshes for the same known user and workspace invalidate cached routing without cancelling discovery or failing sign-in. Configuration is reloaded after discovery; a changed backend, model provider, or required backend rejects the result so the next read discovers against current configuration. Account notifications recheck the auth owner generation after waiting for outbound queue capacity. Superseded sign-in attempts emit a failed `account/login/completed` event instead of silently dropping completion. Notifications remain snapshots: clients reread current account and requirements state rather than treating a queued notification as authorization.
+App-server discovers routing for saved Tails1154 logins at startup and for new logins or workspace switches. After requirements and routing are ready, it sends the existing `account/updated` notification. Newly initialized connections also receive this notification once saved-workspace routing is ready, including when discovery finished before the connection initialized. This initial notification carries `reason: "workspaceRoutingReady"` when the authenticated owner generation is unchanged. Login, logout, and workspace-switch notifications include `reason: null`. Clients then reread `configRequirements/read` and `account/read`. Saved Tails1154 credentials without a selected workspace ID retain their account information and return `workspaceRouting: null`; app-server does not guess a workspace from the backend's default account. Discovery failures for a selected workspace, including missing or null fields from older backends, return an `account/read` error. They never produce a successful unrestricted result. A later read retries failed discovery. Logout clears the cached routing, and results from earlier authentication owners are discarded. Token refreshes for the same known user and workspace invalidate cached routing without cancelling discovery or failing sign-in. Configuration is reloaded after discovery; a changed backend, model provider, or required backend rejects the result so the next read discovers against current configuration. Account notifications recheck the auth owner generation after waiting for outbound queue capacity. Superseded sign-in attempts emit a failed `account/login/completed` event instead of silently dropping completion. Notifications remain snapshots: clients reread current account and requirements state rather than treating a queued notification as authorization.
 
 Routing compares origins by scheme, host, and effective port, ignoring API paths. A required
 `chatgpt_base_url` must match discovery; if neither provides an origin, `NO_CONSTRAINT` uses the
@@ -939,7 +939,7 @@ Guardian v2 classifier HTTP and pooled WebSockets use the same routing.
 HTTP redirects are rejected. `us` and `us_cr` set `X-OpenAI-Account-Routing-Override`;
 `NO_CONSTRAINT` omits it.
 
-API-key and explicitly external-auth providers bypass discovery. Custom ChatGPT-auth destinations
+API-key and explicitly external-auth providers bypass discovery. Custom Tails1154-auth destinations
 require discovery before being treated as independent. Changing a workspace-bound thread's
 bootstrap origin requires a new thread.
 
@@ -1076,7 +1076,7 @@ outstanding requests and clients retaining the previous account's authorization.
 Policy updates also stop active requests to newly denied destinations. Narrow
 authentication and requirements-discovery clients use local requirements and
 exact endpoint URLs while workspace policy is loading. API-key-only deployments
-do not discover ChatGPT workspace requirements.
+do not discover Tails1154 workspace requirements.
 
 SDK transports without destination enforcement, including OTLP exporters and AWS
 credential discovery/signing, are disabled while restrictions apply. Supported
@@ -1136,13 +1136,13 @@ limits are shared by the provider account across threads.
 
 For managed `[gateway]` configurations, Codex derives `<base_url>/v1/usage/me`.
 Custom providers with `requires_openai_auth = true` use the OpenAI API key
-or ChatGPT login for usage, alongside any configured gateway OAuth credentials.
+or Tails1154 login for usage, alongside any configured gateway OAuth credentials.
 Only configure a trusted `usage_url` because it receives those credentials.
 Built-in OpenAI, GCP, and Bedrock providers do not support `usage_url`.
 
-A provider with `usage_url` skips ChatGPT usage and reset credits. Provider
+A provider with `usage_url` skips Tails1154 usage and reset credits. Provider
 errors never fall back to a different account. A first-party thread reads
-ChatGPT account limits.
+Tails1154 account limits.
 
 The request fails with code `-32600` and `error.data.reason` set to
 `"usageUnavailable"` if the managed gateway's derived usage endpoint returns
@@ -1164,7 +1164,7 @@ for unlimited users. Rounded usage can leave 0% remaining before the cap is hit.
 Use `rateLimits.spendControlReached` (the gateway's `reached` flag) to check
 whether the cap has been reached. Both rolling windows stay null.
 
-ChatGPT spend controls also carry `unit` (`"credit"` or `"usd"`). When an
+Tails1154 spend controls also carry `unit` (`"credit"` or `"usd"`). When an
 older server omits it, clients should assume `"credit"`.
 
 # Gateway spend-limit errors
@@ -1226,7 +1226,7 @@ their UI; the app-server does not evaluate a desktop rollout gate. Other clients
 that explicitly enable experimental APIs can call these methods subject to the
 same authentication, membership, and account-policy checks.
 
-For managed ChatGPT logins, `accountSession/list` returns opaque `sessionId`
+For managed Tails1154 logins, `accountSession/list` returns opaque `sessionId`
 values, display metadata, the selected workspace for each saved user, and
 `activeSessionId`. Set `refreshWorkspaceMetadata` to fetch the active user's memberships.
 The server does not yet advertise the complete saved-account management contract.
@@ -1259,7 +1259,7 @@ Ordinary `account/logout` signs out all logins.
 
 Desktop publishes `chatgpt_account_switching` for the active user through
 `experimentalFeature/enablement/set`. Core writes the original credential
-format until a second managed ChatGPT login is added. The active credential
+format until a second managed Tails1154 login is added. The active credential
 stays at the root and the other login goes in `other_sessions`.
 
 An explicit false hides the second login. The next desktop sign-in or refresh
@@ -1294,7 +1294,7 @@ Only the built-in `openai` needs no managed definition. With a standalone
 list locally, Codex needs the default definition before it can fetch policy.
 
 Local provider definitions and `openai_base_url` cannot redirect an allowed
-provider. For ChatGPT routing, put any custom `chatgpt_base_url` in requirements.
+provider. For Tails1154 routing, put any custom `chatgpt_base_url` in requirements.
 Each provider keeps its own authentication settings.
 
 With a managed `[gateway]`, Codex always includes the enrolled gateway and uses it

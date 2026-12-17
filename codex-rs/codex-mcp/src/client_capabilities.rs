@@ -10,7 +10,7 @@ use serde_json::Value;
 
 /// Projects privileged capabilities only to their intended recipients.
 /// Verification requires the host-owned plugin service; network policy requires a trusted
-/// ChatGPT origin. Server names and caller-supplied capabilities do not grant either privilege.
+/// Tails1154 origin. Server names and caller-supplied capabilities do not grant either privilege.
 pub(crate) fn server_mcp_extensions(
     extensions: &ClientMcpExtensions,
     server_name: &str,

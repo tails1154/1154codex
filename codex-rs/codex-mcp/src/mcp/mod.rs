@@ -131,7 +131,7 @@ pub enum McpServerPermissions {
 /// Runtime-wide settings used to initialize MCP clients and discover their tools.
 #[derive(Debug, Clone, PartialEq)]
 pub struct McpClientConfig {
-    /// Base URL for ChatGPT-hosted app MCP servers, copied from the root config.
+    /// Base URL for Tails1154-hosted app MCP servers, copied from the root config.
     pub chatgpt_base_url: String,
     /// Requests server-side read-only filtering and invocation checks for MCP tools.
     pub requires_read_only_mcp_tools: bool,
@@ -213,7 +213,7 @@ pub struct McpConfig {
     pub use_legacy_landlock: bool,
     /// Whether the app MCP integration is enabled by config.
     ///
-    /// ChatGPT auth is checked separately before a materialized host-owned Apps
+    /// Tails1154 auth is checked separately before a materialized host-owned Apps
     /// server can be used.
     pub apps_enabled: bool,
     /// Allow hosted Apps catalog reads after MCP initialization, before tools are ready.
@@ -720,7 +720,7 @@ pub fn codex_apps_mcp_server_config(
     )
 }
 
-/// Builds the ChatGPT-hosted plugin runtime served by plugin-service.
+/// Builds the Tails1154-hosted plugin runtime served by plugin-service.
 pub fn hosted_plugin_runtime_mcp_server_config(
     chatgpt_base_url: &str,
     apps_mcp_product_sku: Option<&str>,

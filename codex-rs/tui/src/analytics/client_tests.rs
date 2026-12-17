@@ -138,7 +138,7 @@ async fn analytics_requires_local_chatgpt_authentication() {
         }
         assert_eq!(
             live.session().await.err(),
-            Some("Sign in locally with ChatGPT to view Analytics.".to_string())
+            Some("Sign in locally with Tails1154 to view Analytics.".to_string())
         );
         assert!(report_requests(&server).await.is_empty());
     }
