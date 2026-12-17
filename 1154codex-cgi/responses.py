@@ -10,6 +10,15 @@ from common import body, current_user, json_out, usage
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
 
+def llama_model():
+    if os.environ.get('TAILS1154_CODEX_MODEL'):
+        return os.environ['TAILS1154_CODEX_MODEL']
+    try:
+        result = requests.get(LLAMA_URL.rsplit('/v1/', 1)[0] + '/v1/models', timeout=10).json()
+        return str((result.get('data') or [{}])[0].get('id') or MODEL)
+    except (requests.RequestException, ValueError, AttributeError, IndexError):
+        return MODEL
+
 def text_of(value):
     if isinstance(value, str):
         return value
@@ -25,8 +34,8 @@ def messages_for(request):
     if instructions:
         messages.append({'role': 'system', 'content': instructions})
     for item in request.get('input', []):
-        if isinstance(item, dict) and item.get('type') in ('message', 'input_text'):
-            role = item.get('role', 'user') if item.get('type') == 'message' else 'user'
+        if isinstance(item, dict) and (item.get('type') in ('message', 'input_text') or 'role' in item):
+            role = item.get('role', 'user') if item.get('type') != 'input_text' else 'user'
             content = text_of(item.get('content', item.get('text', '')))
             if content:
                 messages.append({'role': role, 'content': content})
@@ -48,7 +57,9 @@ def main():
     if not quota.get('allowed', True):
         json_out({'error': {'message': 'daily usage limit reached', 'type': 'rate_limit_error'}}, 429)
         return
-    payload = {'model': request.get('model') or MODEL, 'messages': messages, 'stream': False}
+    # TailsGPT is the public model name. The llama-server keeps its own local
+    # model identifier and must never receive the UI alias.
+    payload = {'model': llama_model(), 'messages': messages, 'stream': False}
     if 'temperature' in request:
         payload['temperature'] = request['temperature']
     try:
@@ -63,7 +74,7 @@ def main():
     response_id = 'resp_' + uuid.uuid4().hex
     response = {
         'id': response_id, 'object': 'response', 'created_at': now,
-        'model': result.get('model', payload['model']), 'status': 'completed',
+        'model': 'TailsGPT', 'status': 'completed',
         'output': [{'id': 'msg_' + uuid.uuid4().hex, 'type': 'message', 'role': 'assistant',
                     'status': 'completed', 'content': [{'type': 'output_text', 'text': content, 'annotations': []}]}],
         'output_text': content,

@@ -7,6 +7,15 @@ LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
 MAX_INPUT = 24000
 
+def llama_model():
+    if os.environ.get('TAILS1154_CODEX_MODEL'):
+        return os.environ['TAILS1154_CODEX_MODEL']
+    try:
+        result = requests.get(LLAMA_URL.rsplit('/v1/', 1)[0] + '/v1/models', timeout=10).json()
+        return str((result.get('data') or [{}])[0].get('id') or MODEL)
+    except (requests.RequestException, ValueError, AttributeError, IndexError):
+        return MODEL
+
 user = current_user()
 if not user:
     json_out({'ok': False, 'error': 'login required', 'login': '/cgi-bin/1154codex/login.py', 'register': '/cgi-bin/1154codex/register.py'}, 401)
@@ -33,7 +42,7 @@ else:
         if not quota.get('allowed', True):
             json_out({'ok': False, 'error': 'daily usage limit reached', 'usage': quota}, 429)
         else:
-            payload = {'model': request.get('model') or MODEL, 'messages': clean, 'stream': False, 'temperature': request.get('temperature', 0.7)}
+            payload = {'model': llama_model(), 'messages': clean, 'stream': False, 'temperature': request.get('temperature', 0.7)}
             try:
                 response = requests.post(LLAMA_URL, json=payload, timeout=300)
                 response.raise_for_status()
