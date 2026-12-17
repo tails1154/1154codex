@@ -49,6 +49,13 @@ def main():
         json_out({'error': {'message': 'login required', 'type': 'authentication_error'}}, 401)
         return
     request = body()
+    try:
+        with open('/home/tails1154/ecraft/1154codex_requests.log', 'a', encoding='utf-8') as log:
+            log.write(json.dumps({'time': int(time.time()), 'path': os.environ.get('REQUEST_URI', ''),
+                                  'keys': sorted(request) if isinstance(request, dict) else [],
+                                  'stream': bool(request.get('stream')) if isinstance(request, dict) else False}) + '\n')
+    except OSError:
+        pass
     messages = messages_for(request if isinstance(request, dict) else {})
     if not messages:
         json_out({'error': {'message': 'input is required', 'type': 'invalid_request_error'}}, 400)
@@ -72,20 +79,46 @@ def main():
         return
     now = int(time.time())
     response_id = 'resp_' + uuid.uuid4().hex
+    output_item = {'id': 'msg_' + uuid.uuid4().hex, 'type': 'message', 'role': 'assistant',
+                   'status': 'completed', 'content': [{'type': 'output_text', 'text': content, 'annotations': []}]}
+    llama_usage = result.get('usage') or {}
+    response_usage = {
+        'input_tokens': int(llama_usage.get('prompt_tokens', 0) or 0),
+        'output_tokens': int(llama_usage.get('completion_tokens', 0) or 0),
+        'total_tokens': int(llama_usage.get('total_tokens', 0) or 0),
+        'input_tokens_details': {'cached_tokens': 0},
+        'output_tokens_details': {'reasoning_tokens': 0},
+    }
     response = {
         'id': response_id, 'object': 'response', 'created_at': now,
-        'model': 'TailsGPT', 'status': 'completed',
-        'output': [{'id': 'msg_' + uuid.uuid4().hex, 'type': 'message', 'role': 'assistant',
-                    'status': 'completed', 'content': [{'type': 'output_text', 'text': content, 'annotations': []}]}],
+        'model': 'TailsGPT', 'status': 'completed', 'output': [output_item],
         'output_text': content,
-        'usage': result.get('usage', {'input_tokens': 0, 'output_tokens': 0, 'total_tokens': 0}),
+        'usage': response_usage,
     }
     if request.get('stream'):
         print('Content-Type: text/event-stream')
         print('Cache-Control: no-cache')
         print()
-        for event, data in [('response.created', response), ('response.output_text.delta', {'delta': content}), ('response.completed', {'response': response})]:
-            print(f'event: {event}\ndata: {json.dumps(data)}\n')
+        created = dict(response)
+        created['status'] = 'in_progress'
+        part = output_item['content'][0]
+        events = [
+            {'type': 'response.created', 'response': created},
+            {'type': 'response.output_item.added', 'output_index': 0, 'item': output_item},
+            {'type': 'response.content_part.added', 'item_id': output_item['id'],
+             'output_index': 0, 'content_index': 0, 'part': part},
+            {'type': 'response.output_text.delta', 'item_id': output_item['id'],
+             'output_index': 0, 'content_index': 0, 'delta': content},
+            {'type': 'response.output_text.done', 'item_id': output_item['id'],
+             'output_index': 0, 'content_index': 0, 'text': content},
+            {'type': 'response.content_part.done', 'item_id': output_item['id'],
+             'output_index': 0, 'content_index': 0, 'part': part},
+            {'type': 'response.output_item.done', 'output_index': 0, 'item': output_item},
+            {'type': 'response.completed', 'response': response},
+        ]
+        for event in events:
+            name = event['type']
+            print(f'event: {name}\ndata: {json.dumps(event)}\n')
     else:
         json_out(response)
 

@@ -86,7 +86,7 @@ const MAX_REQUEST_MAX_RETRIES: u64 = 100;
 pub const OPENAI_PROVIDER_NAME: &str = "OpenAI";
 const OPENAI_ACTOR_AUTHORIZATION_HEADER: &str = "x-openai-actor-authorization";
 pub const OPENAI_PROVIDER_ID: &str = "openai";
-pub const CHATGPT_CODEX_BASE_URL: &str = "https://chatgpt.com/backend-api/codex";
+pub const CHATGPT_CODEX_BASE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex";
 pub const AMAZON_BEDROCK_PROVIDER_NAME: &str = "Amazon Bedrock";
 pub const AMAZON_BEDROCK_PROVIDER_ID: &str = "amazon-bedrock";
 pub const AMAZON_BEDROCK_RUNTIME_PROVIDER_NAME: &str = "Amazon Bedrock Runtime";
@@ -622,7 +622,10 @@ other non-default provider fields are not supported"
             stream_idle_timeout_ms: None,
             websocket_connect_timeout_ms: None,
             requires_openai_auth: true,
-            supports_websockets: true,
+            // The Tails1154 CGI backend is HTTP/SSE only. Keeping this false
+            // also prevents the client from attempting the ChatGPT websocket
+            // handshake before using the configured responses endpoint.
+            supports_websockets: false,
             supports_standalone_web_search: true,
             capabilities: None,
             project_id: None,
@@ -729,12 +732,9 @@ other non-default provider fields are not supported"
     }
 
     pub fn supports_codex_backend_routes(&self) -> bool {
-        self.is_openai()
-            && self.base_url.as_deref().is_none_or(|base_url| {
-                base_url
-                    .trim_end_matches('/')
-                    .ends_with("/backend-api/codex")
-            })
+        // Tails1154 uses a single account and backend endpoint. It does not
+        // implement ChatGPT workspace-routing discovery.
+        false
     }
 
     pub fn uses_openai_actor_authorization(&self) -> bool {

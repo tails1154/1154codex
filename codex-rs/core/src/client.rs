@@ -2268,14 +2268,10 @@ impl ModelClientSession {
 
 impl ResponsesHttpExecutor<'_> {
     fn responses_request_compression(&self, auth: Option<&CodexAuth>) -> Compression {
-        if self.client.state.enable_request_compression
-            && auth.is_some_and(CodexAuth::uses_codex_backend)
-            && self.client.state.provider.info().is_openai()
-        {
-            Compression::Zstd
-        } else {
-            Compression::None
-        }
+        // The Tails1154 CGI adapter accepts ordinary JSON only. Keep this
+        // transport uncompressed even when the generic feature is enabled.
+        let _ = (auth, self.client.state.enable_request_compression);
+        Compression::None
     }
 
     /// Streams a turn via the OpenAI Responses API over HTTP.

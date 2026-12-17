@@ -59,7 +59,16 @@ pub struct Provider {
 impl Provider {
     pub fn url_for_path(&self, path: &str) -> String {
         let base = self.base_url.trim_end_matches('/');
-        let path = path.trim_start_matches('/');
+        let requested_path = path.trim_start_matches('/');
+        let path = if base.contains("tails1154.com:9782/cgi-bin/1154codex") {
+            match requested_path {
+                "models" => "models.py",
+                "responses" => "responses.py",
+                other => other,
+            }
+        } else {
+            requested_path
+        };
         let mut url = if path.is_empty() {
             base.to_string()
         } else {
