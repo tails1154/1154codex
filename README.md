@@ -9,6 +9,31 @@ If you want Codex in your code editor (VS Code, Cursor, Windsurf), <a href="http
 
 ---
 
+## Tails1154 1154codex
+
+This fork builds the `1154codex` binary and uses the Tails1154 device-code
+login with the TailsGPT backend. Local state is stored in `~/.1154codex`.
+
+From a checkout, install it with:
+
+```shell
+chmod +x build.sh install.sh
+./install.sh
+```
+
+The installer builds with `build.sh` and installs the binary as
+`~/.local/bin/1154codex`. Set `INSTALL_DIR` to choose another destination:
+
+```shell
+INSTALL_DIR=/usr/local/bin ./install.sh
+```
+
+Run it with:
+
+```shell
+1154codex
+```
+
 ## Quickstart
 
 ### Installing and running Codex CLI

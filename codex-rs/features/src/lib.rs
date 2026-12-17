@@ -2086,7 +2086,9 @@ pub const FEATURES: &[FeatureSpec] = &[
         audience: Audience::General,
         key: "apps",
         stage: Stage::Stable,
-        default_enabled: true,
+        // 1154codex uses its own Tails1154 backend and does not start the
+        // ChatGPT codex_apps MCP service.
+        default_enabled: false,
     },
     FeatureSpec {
         id: Feature::CatalogAppsInstructions,
