@@ -7,4 +7,4 @@ if not user:
     page('1154codex', '<h1>Tails1154 1154codex</h1><p>Sign in with your Tails1154 account to use the local llama-server.</p><p><a href="/cgi-bin/1154codex/login.py">Log in</a></p><p><a class="secondary" href="/cgi-bin/1154codex/register.py">Need an account? Register here.</a></p>')
 else:
     u = usage(user)
-    page('1154codex', f'<h1>Tails1154 1154codex</h1><p>Signed in as <b>{html.escape(user)}</b>.</p><p>Daily usage: <b>{u["used_percent"]}% used</b> ({u["remaining_percent"]}% remaining).</p><p><a href="/cgi-bin/1154codex/api.py">API information</a></p><p><a class="secondary" href="/cgi-bin/1154codex/logout.py">Log out</a></p>')
+    page('1154codex', f'<h1>Tails1154 1154codex</h1><p>Signed in as <b>{html.escape(user)}</b>.</p><p>Model: <b>TailsGPT</b></p><p>Daily usage: <b>{u["used_percent"]}% used</b> ({u["remaining_percent"]}% remaining).</p><p><a href="/cgi-bin/1154codex/status.py">Status</a> · <a href="/cgi-bin/1154codex/usage.py">Usage JSON</a> · <a href="/cgi-bin/1154codex/api.py">API information</a></p><p><a class="secondary" href="/cgi-bin/1154codex/logout.py">Log out</a></p>')

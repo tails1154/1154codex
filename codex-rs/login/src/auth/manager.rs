@@ -1890,6 +1890,9 @@ fn persist_rotation(
         tokens.oauth_provenance = provenance.clone();
         if let Some(id_token) = id_token {
             tokens.id_token = parse_chatgpt_jwt_claims(id_token).map_err(std::io::Error::other)?;
+            if tokens.account_id.is_none() {
+                tokens.account_id = tokens.id_token.chatgpt_account_id.clone();
+            }
         }
         if let Some(access_token) = access_token {
             tokens.access_token.clone_from(access_token);

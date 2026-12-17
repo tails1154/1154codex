@@ -11,7 +11,7 @@ DB = Path('/opt/tailsgaming/tinydb/1154codex_device_codes.json')
 
 def jwt(username):
     header = {'alg': 'none', 'typ': 'JWT'}
-    claims = {'sub': username, 'email': f'{username}@tails1154.com', 'exp': int(time.time()) + 86400, 'https://api.openai.com/auth': {'user_id': username, 'chatgpt_user_id': username, 'chatgpt_plan_type': 'free'}}
+    claims = {'sub': username, 'email': f'{username}@tails1154.com', 'exp': int(time.time()) + 86400, 'https://api.openai.com/auth': {'user_id': username, 'chatgpt_user_id': username, 'chatgpt_account_id': username, 'chatgpt_plan_type': 'free'}}
     enc = lambda value: base64.urlsafe_b64encode(json.dumps(value, separators=(',', ':')).encode()).decode().rstrip('=')
     return enc(header) + '.' + enc(claims) + '.1154codex'
 
