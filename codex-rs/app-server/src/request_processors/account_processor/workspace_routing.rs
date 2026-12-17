@@ -382,7 +382,11 @@ impl AccountRequestProcessor {
             let mut workspace_routing = if let Some((auth, account_id)) = auth
                 .as_ref()
                 .filter(|auth| {
-                    auth.is_chatgpt_auth()
+                    // Tails1154 is a single-account backend. Its device
+                    // tokens use the ChatGPT auth shape, but there is no
+                    // ChatGPT workspace-routing service to query.
+                    false
+                        && auth.is_chatgpt_auth()
                         && (request.is_some()
                             || matches!(
                                 account_state.account,
