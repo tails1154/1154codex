@@ -7,8 +7,16 @@ $installDir = if ($env:INSTALL_DIR) { $env:INSTALL_DIR } else { Join-Path $HOME 
 $dataDir = Join-Path $HOME '.1154codex'
 $tempDir = Join-Path ([System.IO.Path]::GetTempPath()) ("1154codex-" + [guid]::NewGuid().ToString('N'))
 
-if ([System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture -ne [System.Runtime.InteropServices.Architecture]::X64) {
-    throw '1154codex currently provides a Windows x64 release asset.'
+# A 32-bit PowerShell process on 64-bit Windows can report its process
+# architecture instead of the OS architecture. Use the OS bitness and the
+# WOW64 environment marker so the installer works from either PowerShell.
+$isX64 = [Environment]::Is64BitOperatingSystem -and (
+    $env:PROCESSOR_ARCHITEW6432 -eq 'AMD64' -or
+    $env:PROCESSOR_ARCHITECTURE -eq 'AMD64' -or
+    [System.Runtime.InteropServices.RuntimeInformation]::OSArchitecture.ToString() -eq 'X64'
+)
+if (-not $isX64) {
+    throw '1154codex currently provides a Windows x64 release asset; run this installer on 64-bit Intel/AMD Windows.'
 }
 
 try {

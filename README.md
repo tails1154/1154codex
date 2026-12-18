@@ -27,7 +27,7 @@ The installer downloads the latest GitHub Release and installs the binary as
 curl -fsSL https://raw.githubusercontent.com/tails1154/1154codex/main/install.sh | INSTALL_DIR=/usr/local/bin bash
 ```
 
-On Windows x64, install the latest release with PowerShell:
+On 64-bit Intel/AMD Windows, install the latest release with PowerShell:
 
 ```powershell
 irm https://raw.githubusercontent.com/tails1154/1154codex/main/install.ps1 | iex
