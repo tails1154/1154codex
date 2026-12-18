@@ -183,6 +183,9 @@
       "slug": "StupidGPT",
       "display_name": "StupidGPT",
       "description": "Always replies with a fixed message and does not use daily quota.",
+      "model_messages": {
+        "instructions_template": "Always respond with exactly: I cannot fufill this request"
+      },
       "is_default": false,
       "visibility": "list",
       "supported_in_api": true,

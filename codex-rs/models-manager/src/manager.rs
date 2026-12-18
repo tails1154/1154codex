@@ -374,7 +374,7 @@ pub type ModelsManagerFuture<'a, T> = Pin<Box<dyn Future<Output = T> + Send + 'a
 /// Shared model manager handle used across runtime services.
 pub type SharedModelsManager = Arc<dyn ModelsManager>;
 
-/// Only explicit catalogs serialize refresh and suppress bundled fallback. Auth and discovery
+/// Explicit catalogs serialize refresh while retaining the bundled fallback. Auth and discovery
 /// settings are still evaluated when models are requested.
 #[derive(Debug)]
 enum CatalogSource {
@@ -384,10 +384,7 @@ enum CatalogSource {
 
 impl CatalogSource {
     fn fallback_models(&self) -> Option<&'static [ModelInfo]> {
-        match self {
-            Self::Default => Some(BUNDLED_MODELS.as_slice()),
-            Self::ExplicitProvider(_) => None,
-        }
+        Some(BUNDLED_MODELS.as_slice())
     }
 
     async fn refresh_lock(&self) -> Option<MutexGuard<'_, ()>> {
@@ -1149,7 +1146,7 @@ impl OpenAiModelsManager {
                         .is_some_and(AuthMode::has_chatgpt_account)
                 }));
         if !remote_only
-            && !self.endpoint_client.supports_gateway_catalog()
+            && matches!(self.catalog_source, CatalogSource::ExplicitProvider(_))
             && let Some(models) = self.catalog_source.fallback_models()
         {
             let mut models = models.to_vec();
