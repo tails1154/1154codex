@@ -186,6 +186,15 @@
       "is_default": false,
       "visibility": "list",
       "supported_in_api": true,
+      "priority": 2,
+      "shell_type": "shell_command",
+      "support_verbosity": false,
+      "default_verbosity": null,
+      "truncation_policy": {
+        "mode": "tokens",
+        "limit": 1000
+      },
+      "experimental_supported_tools": [],
       "supported_reasoning_levels": [],
       "context_window": 1000,
       "max_context_window": 1000
