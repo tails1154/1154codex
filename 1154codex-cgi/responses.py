@@ -71,12 +71,22 @@ def stream_llama_response(payload, requested_model, quota):
     print('Content-Type: text/event-stream')
     print('Cache-Control: no-cache')
     print()
+    zero_usage = {'input_tokens': 0, 'output_tokens': 0, 'total_tokens': 0,
+                  'input_tokens_details': {'cached_tokens': 0},
+                  'output_tokens_details': {'reasoning_tokens': 0}}
     response = {'id': response_id, 'object': 'response', 'created_at': int(time.time()),
-                'model': requested_model, 'status': 'in_progress', 'output': [],
-                'usage': {'input_tokens': 0, 'output_tokens': 0, 'total_tokens': 0,
-                          'input_tokens_details': {'cached_tokens': 0},
-                          'output_tokens_details': {'reasoning_tokens': 0}}}
+                'model': requested_model, 'status': 'in_progress', 'output': [], 'usage': zero_usage}
     print('event: response.created\ndata: ' + json.dumps({'type': 'response.created', 'response': response}) + '\n')
+    output_item = {'id': item_id, 'type': 'message', 'role': 'assistant',
+                   'status': 'in_progress', 'content': []}
+    print('event: response.output_item.added\ndata: ' + json.dumps(
+        {'type': 'response.output_item.added', 'output_index': 0, 'item': output_item}) + '\n')
+    print('event: response.content_part.added\ndata: ' + json.dumps(
+        {'type': 'response.content_part.added', 'item_id': item_id, 'output_index': 0,
+         'content_index': 0, 'part': {'type': 'output_text', 'text': '', 'annotations': []}}) + '\n')
+    full_text = []
+    full_reasoning = []
+    final_usage = None
     for raw in upstream.iter_lines(decode_unicode=True):
         if not raw or not raw.startswith('data:'):
             continue
@@ -91,14 +101,38 @@ def stream_llama_response(payload, requested_model, quota):
         text = delta.get('content') or ''
         reasoning = delta.get('reasoning_content') or delta.get('reasoning') or ''
         if reasoning:
+            full_reasoning.append(reasoning)
             event = {'type': 'response.reasoning_summary_text.delta', 'item_id': item_id,
                      'output_index': 0, 'summary_index': 0, 'delta': reasoning}
             print('event: response.reasoning_summary_text.delta\ndata: ' + json.dumps(event) + '\n')
         if text:
+            full_text.append(text)
             event = {'type': 'response.output_text.delta', 'item_id': item_id,
                      'output_index': 0, 'content_index': 0, 'delta': text}
             print('event: response.output_text.delta\ndata: ' + json.dumps(event) + '\n')
-    completed = dict(response, status='completed')
+        if chunk.get('usage'):
+            final_usage = chunk['usage']
+    content = ''.join(full_text)
+    usage_data = final_usage or {}
+    completed_usage = {
+        'input_tokens': int(usage_data.get('prompt_tokens', 0) or 0),
+        'output_tokens': int(usage_data.get('completion_tokens', 0) or 0),
+        'total_tokens': int(usage_data.get('total_tokens', 0) or 0),
+        'input_tokens_details': {'cached_tokens': 0},
+        'output_tokens_details': {'reasoning_tokens': int(usage_data.get('reasoning_tokens', 0) or 0)},
+    }
+    final_item = dict(output_item, status='completed', content=[
+        {'type': 'output_text', 'text': content, 'annotations': []}
+    ])
+    print('event: response.output_text.done\ndata: ' + json.dumps(
+        {'type': 'response.output_text.done', 'item_id': item_id, 'output_index': 0,
+         'content_index': 0, 'text': content}) + '\n')
+    print('event: response.content_part.done\ndata: ' + json.dumps(
+        {'type': 'response.content_part.done', 'item_id': item_id, 'output_index': 0,
+         'content_index': 0, 'part': final_item['content'][0]}) + '\n')
+    print('event: response.output_item.done\ndata: ' + json.dumps(
+        {'type': 'response.output_item.done', 'output_index': 0, 'item': final_item}) + '\n')
+    completed = dict(response, status='completed', output=[final_item], usage=completed_usage)
     print('event: response.completed\ndata: ' + json.dumps({'type': 'response.completed', 'response': completed}) + '\n')
     raise SystemExit
 
