@@ -19,6 +19,7 @@ USAGE_LOCK = Path(str(USAGE_DB) + '.lock')
 DAILY_LIMIT = int(os.environ.get('TAILS1154_CODEX_DAILY_LIMIT', '1000'))
 USERNAME_RE = re.compile(r'^[A-Za-z0-9]{3,20}$')
 MODEL_CATALOG = Path(__file__).with_name('models.json')
+FREE_MODELS = {'StupidGPT': 'I cannot fufill this request'}
 
 
 def tiny_values(path):

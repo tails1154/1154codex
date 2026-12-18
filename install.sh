@@ -8,7 +8,6 @@ install_dir="${INSTALL_DIR:-${HOME}/.local/bin}"
 case "$(uname -s):$(uname -m)" in
   Linux:x86_64|Linux:amd64)
     asset_name="1154codex-x86_64-unknown-linux-gnu.tar.gz"
-    binary_name="1154codex-x86_64-unknown-linux-gnu"
     ;;
   *)
     echo "No precompiled 1154codex release is available for $(uname -s)/$(uname -m)." >&2
@@ -48,10 +47,33 @@ PY
 
 echo "Downloading ${asset_name} from the latest 1154codex release..."
 curl --fail --location --silent --show-error "${asset_url}" -o "${archive}"
-tar -xzf "${archive}" -C "${temp_dir}"
+extract_dir="${temp_dir}/package"
+mkdir -p "${extract_dir}"
+tar -xzf "${archive}" -C "${extract_dir}"
 
-mkdir -p "${install_dir}" "${HOME}/.1154codex"
-install -m 0755 "${temp_dir}/${binary_name}" "${install_dir}/1154codex"
+if [[ ! -f "${extract_dir}/codex-package.json" ]]; then
+  echo "The release is missing its complete package layout." >&2
+  exit 1
+fi
+
+read -r package_version package_target < <(python3 - "${extract_dir}/codex-package.json" <<'PY'
+import json
+import sys
+manifest = json.load(open(sys.argv[1], encoding='utf-8'))
+print(manifest['version'], manifest['target'])
+PY
+)
+release_root="${HOME}/.1154codex/packages/standalone"
+release_dir="${release_root}/releases/${package_version}-${package_target}"
+mkdir -p "${release_root}/releases" "${install_dir}" "${HOME}/.1154codex"
+if [[ -e "${release_dir}" ]]; then
+  find "${release_dir}" -mindepth 1 -delete
+else
+  mkdir -p "${release_dir}"
+fi
+cp -a "${extract_dir}/." "${release_dir}/"
+ln -sfn "${release_dir}" "${release_root}/current"
+ln -sfn "${release_dir}/bin/codex" "${install_dir}/1154codex"
 
 echo "Installed 1154codex to ${install_dir}/1154codex"
 echo "Data directory: ${HOME}/.1154codex"

@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os
 import requests
-from common import body, catalog_models, current_user, json_out, usage
+from common import FREE_MODELS, body, catalog_models, current_user, json_out, usage
 
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
@@ -38,14 +38,22 @@ else:
     elif total > MAX_INPUT:
         json_out({'ok': False, 'error': f'input exceeds {MAX_INPUT} characters'}, 400)
     else:
+        requested_model = str(request.get('model') or 'TailsGPT')
+        if requested_model not in catalog_models():
+            json_out({'ok': False, 'error': f'model {requested_model!r} is not available'}, 400)
+            raise SystemExit
+        if requested_model in FREE_MODELS:
+            current = usage(user)
+            json_out({'ok': True, 'user': user, 'model': requested_model,
+                       'backend_model': None, 'response': FREE_MODELS[requested_model],
+                       'message': {'role': 'assistant', 'content': FREE_MODELS[requested_model]},
+                       'usage': {'used': current.get('used', 0), 'limit': current.get('limit'), 'free': True},
+                       'backend': 'static model'})
+            raise SystemExit
         quota = usage(user, consume=True)
         if not quota.get('allowed', True):
             json_out({'ok': False, 'error': 'daily usage limit reached', 'usage': quota}, 429)
         else:
-            requested_model = str(request.get('model') or 'TailsGPT')
-            if requested_model not in catalog_models():
-                json_out({'ok': False, 'error': f'model {requested_model!r} is not available'}, 400)
-                raise SystemExit
             payload = {'model': llama_model(), 'messages': clean, 'stream': False, 'temperature': request.get('temperature', 0.7)}
             try:
                 response = requests.post(LLAMA_URL, json=payload, timeout=300)

@@ -5,7 +5,7 @@ import os
 import time
 import uuid
 import requests
-from common import body, catalog_models, current_user, json_out, usage
+from common import FREE_MODELS, body, catalog_models, current_user, json_out, usage
 
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
@@ -72,7 +72,10 @@ def stream_llama_response(payload, requested_model, quota):
     print('Cache-Control: no-cache')
     print()
     response = {'id': response_id, 'object': 'response', 'created_at': int(time.time()),
-                'model': requested_model, 'status': 'in_progress', 'output': [], 'usage': quota}
+                'model': requested_model, 'status': 'in_progress', 'output': [],
+                'usage': {'input_tokens': 0, 'output_tokens': 0, 'total_tokens': 0,
+                          'input_tokens_details': {'cached_tokens': 0},
+                          'output_tokens_details': {'reasoning_tokens': 0}}}
     print('event: response.created\ndata: ' + json.dumps({'type': 'response.created', 'response': response}) + '\n')
     for raw in upstream.iter_lines(decode_unicode=True):
         if not raw or not raw.startswith('data:'):
@@ -99,6 +102,35 @@ def stream_llama_response(payload, requested_model, quota):
     print('event: response.completed\ndata: ' + json.dumps({'type': 'response.completed', 'response': completed}) + '\n')
     raise SystemExit
 
+def static_response(requested_model, content, streamed):
+    response_id = 'resp_' + uuid.uuid4().hex
+    item_id = 'msg_' + uuid.uuid4().hex
+    output_item = {'id': item_id, 'type': 'message', 'role': 'assistant',
+                   'status': 'completed', 'content': [{'type': 'output_text', 'text': content, 'annotations': []}]}
+    response = {'id': response_id, 'object': 'response', 'created_at': int(time.time()),
+                'model': requested_model, 'status': 'completed', 'output': [output_item],
+                'output_text': content,
+                'usage': {'input_tokens': 0, 'output_tokens': 0, 'total_tokens': 0,
+                          'input_tokens_details': {'cached_tokens': 0},
+                          'output_tokens_details': {'reasoning_tokens': 0}}}
+    if not streamed:
+        json_out(response)
+        return
+    print('Content-Type: text/event-stream')
+    print('Cache-Control: no-cache')
+    print()
+    for event in [
+        {'type': 'response.created', 'response': dict(response, status='in_progress')},
+        {'type': 'response.output_item.added', 'output_index': 0, 'item': output_item},
+        {'type': 'response.output_text.delta', 'item_id': item_id, 'output_index': 0,
+         'content_index': 0, 'delta': content},
+        {'type': 'response.output_text.done', 'item_id': item_id, 'output_index': 0,
+         'content_index': 0, 'text': content},
+        {'type': 'response.output_item.done', 'output_index': 0, 'item': output_item},
+        {'type': 'response.completed', 'response': response},
+    ]:
+        print(f"event: {event['type']}\ndata: {json.dumps(event)}\n")
+
 def main():
     user = current_user()
     if not user:
@@ -116,6 +148,9 @@ def main():
     requested_model = str(request.get('model') or 'TailsGPT')
     if requested_model not in catalog_models():
         json_out({'error': {'message': f'model {requested_model!r} is not available', 'type': 'invalid_request_error', 'code': 'model_not_found'}}, 400)
+        return
+    if requested_model in FREE_MODELS:
+        static_response(requested_model, FREE_MODELS[requested_model], bool(request.get('stream')))
         return
     messages = messages_for(request)
     if not messages:
