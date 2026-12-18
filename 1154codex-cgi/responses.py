@@ -10,6 +10,10 @@ from common import FREE_MODELS, body, catalog_models, current_user, json_out, us
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
 
+
+def sse(event, payload):
+    print(f'event: {event}\ndata: {json.dumps(payload)}\n', flush=True)
+
 def llama_model():
     if os.environ.get('TAILS1154_CODEX_MODEL'):
         return os.environ['TAILS1154_CODEX_MODEL']
@@ -70,20 +74,21 @@ def stream_llama_response(payload, requested_model, user):
     upstream.raise_for_status()
     print('Content-Type: text/event-stream')
     print('Cache-Control: no-cache')
+    print('X-Accel-Buffering: no')
     print()
     zero_usage = {'input_tokens': 0, 'output_tokens': 0, 'total_tokens': 0,
                   'input_tokens_details': {'cached_tokens': 0},
                   'output_tokens_details': {'reasoning_tokens': 0}}
     response = {'id': response_id, 'object': 'response', 'created_at': int(time.time()),
                 'model': requested_model, 'status': 'in_progress', 'output': [], 'usage': zero_usage}
-    print('event: response.created\ndata: ' + json.dumps({'type': 'response.created', 'response': response}) + '\n')
+    sse('response.created', {'type': 'response.created', 'response': response})
     output_item = {'id': item_id, 'type': 'message', 'role': 'assistant',
                    'status': 'in_progress', 'content': []}
-    print('event: response.output_item.added\ndata: ' + json.dumps(
-        {'type': 'response.output_item.added', 'output_index': 0, 'item': output_item}) + '\n')
-    print('event: response.content_part.added\ndata: ' + json.dumps(
+    sse('response.output_item.added',
+        {'type': 'response.output_item.added', 'output_index': 0, 'item': output_item})
+    sse('response.content_part.added',
         {'type': 'response.content_part.added', 'item_id': item_id, 'output_index': 0,
-         'content_index': 0, 'part': {'type': 'output_text', 'text': '', 'annotations': []}}) + '\n')
+         'content_index': 0, 'part': {'type': 'output_text', 'text': '', 'annotations': []}})
     full_text = []
     full_reasoning = []
     final_usage = None
@@ -104,12 +109,12 @@ def stream_llama_response(payload, requested_model, user):
             full_reasoning.append(reasoning)
             event = {'type': 'response.reasoning_summary_text.delta', 'item_id': item_id,
                      'output_index': 0, 'summary_index': 0, 'delta': reasoning}
-            print('event: response.reasoning_summary_text.delta\ndata: ' + json.dumps(event) + '\n')
+            sse('response.reasoning_summary_text.delta', event)
         if text:
             full_text.append(text)
             event = {'type': 'response.output_text.delta', 'item_id': item_id,
                      'output_index': 0, 'content_index': 0, 'delta': text}
-            print('event: response.output_text.delta\ndata: ' + json.dumps(event) + '\n')
+            sse('response.output_text.delta', event)
         if chunk.get('usage'):
             final_usage = chunk['usage']
     content = ''.join(full_text)
@@ -125,16 +130,16 @@ def stream_llama_response(payload, requested_model, user):
     final_item = dict(output_item, status='completed', content=[
         {'type': 'output_text', 'text': content, 'annotations': []}
     ])
-    print('event: response.output_text.done\ndata: ' + json.dumps(
+    sse('response.output_text.done',
         {'type': 'response.output_text.done', 'item_id': item_id, 'output_index': 0,
-         'content_index': 0, 'text': content}) + '\n')
-    print('event: response.content_part.done\ndata: ' + json.dumps(
+         'content_index': 0, 'text': content})
+    sse('response.content_part.done',
         {'type': 'response.content_part.done', 'item_id': item_id, 'output_index': 0,
-         'content_index': 0, 'part': final_item['content'][0]}) + '\n')
-    print('event: response.output_item.done\ndata: ' + json.dumps(
-        {'type': 'response.output_item.done', 'output_index': 0, 'item': final_item}) + '\n')
+         'content_index': 0, 'part': final_item['content'][0]})
+    sse('response.output_item.done',
+        {'type': 'response.output_item.done', 'output_index': 0, 'item': final_item})
     completed = dict(response, status='completed', output=[final_item], usage=completed_usage)
-    print('event: response.completed\ndata: ' + json.dumps({'type': 'response.completed', 'response': completed}) + '\n')
+    sse('response.completed', {'type': 'response.completed', 'response': completed})
     raise SystemExit
 
 def static_response(requested_model, content, streamed):
@@ -153,6 +158,7 @@ def static_response(requested_model, content, streamed):
         return
     print('Content-Type: text/event-stream')
     print('Cache-Control: no-cache')
+    print('X-Accel-Buffering: no')
     print()
     for event in [
         {'type': 'response.created', 'response': dict(response, status='in_progress')},
@@ -164,7 +170,7 @@ def static_response(requested_model, content, streamed):
         {'type': 'response.output_item.done', 'output_index': 0, 'item': output_item},
         {'type': 'response.completed', 'response': response},
     ]:
-        print(f"event: {event['type']}\ndata: {json.dumps(event)}\n")
+        sse(event['type'], event)
 
 def main():
     user = current_user()
@@ -240,6 +246,7 @@ def main():
     if request.get('stream'):
         print('Content-Type: text/event-stream')
         print('Cache-Control: no-cache')
+        print('X-Accel-Buffering: no')
         print()
         created = dict(response)
         created['status'] = 'in_progress'
@@ -259,8 +266,7 @@ def main():
             {'type': 'response.completed', 'response': response},
         ]
         for event in events:
-            name = event['type']
-            print(f'event: {name}\ndata: {json.dumps(event)}\n')
+            sse(event['type'], event)
     else:
         json_out(response)
 
