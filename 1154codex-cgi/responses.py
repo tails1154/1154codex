@@ -5,7 +5,7 @@ import os
 import time
 import uuid
 import requests
-from common import FREE_MODELS, body, catalog_models, current_user, json_out, usage
+from common import FREE_MODELS, body, canonical_model, catalog_models, current_user, json_out, usage
 
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
@@ -187,11 +187,12 @@ def main():
         pass
     request = request if isinstance(request, dict) else {}
     requested_model = str(request.get('model') or 'TailsGPT')
-    if requested_model not in catalog_models():
+    backend_model = canonical_model(requested_model)
+    if backend_model not in catalog_models() and requested_model not in catalog_models():
         json_out({'error': {'message': f'model {requested_model!r} is not available', 'type': 'invalid_request_error', 'code': 'model_not_found'}}, 400)
         return
-    if requested_model in FREE_MODELS:
-        static_response(requested_model, FREE_MODELS[requested_model], bool(request.get('stream')))
+    if backend_model in FREE_MODELS:
+        static_response(requested_model, FREE_MODELS[backend_model], bool(request.get('stream')))
         return
     messages = messages_for(request)
     if not messages:

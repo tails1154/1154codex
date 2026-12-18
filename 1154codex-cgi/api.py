@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os
 import requests
-from common import FREE_MODELS, body, catalog_models, current_user, json_out, usage
+from common import FREE_MODELS, body, canonical_model, catalog_models, current_user, json_out, usage
 
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
@@ -39,14 +39,15 @@ else:
         json_out({'ok': False, 'error': f'input exceeds {MAX_INPUT} characters'}, 400)
     else:
         requested_model = str(request.get('model') or 'TailsGPT')
-        if requested_model not in catalog_models():
+        backend_model = canonical_model(requested_model)
+        if backend_model not in catalog_models() and requested_model not in catalog_models():
             json_out({'ok': False, 'error': f'model {requested_model!r} is not available'}, 400)
             raise SystemExit
-        if requested_model in FREE_MODELS:
+        if backend_model in FREE_MODELS:
             current = usage(user)
             json_out({'ok': True, 'user': user, 'model': requested_model,
-                       'backend_model': None, 'response': FREE_MODELS[requested_model],
-                       'message': {'role': 'assistant', 'content': FREE_MODELS[requested_model]},
+                       'backend_model': None, 'response': FREE_MODELS[backend_model],
+                       'message': {'role': 'assistant', 'content': FREE_MODELS[backend_model]},
                        'usage': {'used': current.get('used', 0), 'limit': current.get('limit'), 'free': True},
                        'backend': 'static model'})
             raise SystemExit

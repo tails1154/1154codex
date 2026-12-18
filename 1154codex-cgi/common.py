@@ -21,6 +21,11 @@ USAGE_CONFIG_DB = Path('/opt/tailsgaming/tinydb/1154codex_usage_config.json')
 USERNAME_RE = re.compile(r'^[A-Za-z0-9]{3,20}$')
 MODEL_CATALOG = Path(__file__).with_name('models.json')
 FREE_MODELS = {'StupidGPT': 'I cannot fufill this request'}
+MODEL_ALIASES = {'gpt-5.6-luna': 'TailsGPT'}
+
+
+def canonical_model(model):
+    return MODEL_ALIASES.get(str(model), str(model))
 
 
 def tiny_values(path):
