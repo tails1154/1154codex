@@ -25,9 +25,7 @@ else:
         'backend_online': health, 'usage': stats,
         'reached': bool(limit is not None and stats.get('used', 0) >= limit),
         'usage_periods': [{
-            # The current client parser requires the standard monthly label.
-            # The actual timestamps remain the daily reset window used by the backend.
-            'period': 'month',
+            'period': 'day',
             'period_start': int(start.timestamp()),
             'period_end': int(end.timestamp()),
             'resets_at': int(end.timestamp()),

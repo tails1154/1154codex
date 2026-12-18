@@ -3,7 +3,7 @@
 
 use codex_login::CodexAuth;
 
-pub const DEFAULT_CHATGPT_BASE_URL: &str = "https://chatgpt.com/backend-api/";
+pub const DEFAULT_CHATGPT_BASE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex";
 const FEDRAMP_CHATGPT_BASE_URL: &str = "https://gov.chatgpt.com/backend-api/";
 
 /// A backend endpoint that retains whether configuration supplied an override.

@@ -395,6 +395,13 @@ impl CatalogSource {
     }
 }
 
+fn canonical_model_slug(model: &str) -> &str {
+    match model {
+        "gpt-5.6-luna" => "TailsGPT",
+        _ => model,
+    }
+}
+
 /// Cache policy and live feature state shared by catalogs with different request credentials.
 #[derive(Clone, Debug, Default)]
 pub struct ModelCatalogSettings {
@@ -750,11 +757,12 @@ impl ModelsManager for OpenAiModelsManager {
                 let entry = self.remote_models.read().await;
                 let selected = self.models_for_entry(&entry.entry);
                 let models = &selected.models;
+                let lookup_model = canonical_model_slug(model);
                 let model = match &self.catalog_source {
-                    CatalogSource::Default => find_model_from_candidates(model, models),
+                    CatalogSource::Default => find_model_from_candidates(lookup_model, models),
                     CatalogSource::ExplicitProvider(_) => models
                         .iter()
-                        .find(|candidate| candidate.slug == model)
+                        .find(|candidate| candidate.slug == lookup_model)
                         .cloned(),
                 };
                 model.map(|model| CatalogModel {

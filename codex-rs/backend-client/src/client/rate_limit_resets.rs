@@ -127,7 +127,7 @@ impl Client {
 
     fn rate_limit_status_url(&self) -> String {
         match self.path_style {
-            PathStyle::CodexApi => format!("{}/api/codex/usage", self.base_url),
+            PathStyle::CodexApi => format!("{}/api/codex/usage.py", self.base_url),
             PathStyle::ChatGptApi => format!("{}/wham/usage", self.base_url),
         }
     }
@@ -135,7 +135,7 @@ impl Client {
     fn rate_limit_reset_credits_url(&self) -> String {
         match self.path_style {
             PathStyle::CodexApi => {
-                format!("{}/api/codex/rate-limit-reset-credits", self.base_url)
+                format!("{}/api/codex/rate-limit-reset-credits.py", self.base_url)
             }
             PathStyle::ChatGptApi => {
                 format!("{}/wham/rate-limit-reset-credits", self.base_url)
@@ -147,7 +147,7 @@ impl Client {
         match self.path_style {
             PathStyle::CodexApi => {
                 format!(
-                    "{}/api/codex/rate-limit-reset-credits/consume",
+                    "{}/api/codex/rate-limit-reset-credits-consume.py",
                     self.base_url
                 )
             }

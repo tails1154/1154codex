@@ -18,6 +18,7 @@ USAGE_DB = Path('/opt/tailsgaming/tinydb/1154codex_usage.json')
 USAGE_LOCK = Path(str(USAGE_DB) + '.lock')
 DAILY_LIMIT = int(os.environ.get('TAILS1154_CODEX_DAILY_LIMIT', '1000'))
 USAGE_CONFIG_DB = Path('/opt/tailsgaming/tinydb/1154codex_usage_config.json')
+RESET_CREDITS_DB = Path('/opt/tailsgaming/tinydb/1154codex_reset_credits.json')
 USERNAME_RE = re.compile(r'^[A-Za-z0-9]{3,20}$')
 MODEL_CATALOG = Path(__file__).with_name('models.json')
 FREE_MODELS = {'StupidGPT': 'I cannot fufill this request'}
@@ -159,6 +160,81 @@ def reset_all_usage():
         tmp.write_text('{}', encoding='utf-8')
         os.replace(tmp, USAGE_DB)
         fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+def reset_user_usage(user):
+    """Clear the current usage window for one authenticated account."""
+    user = str(user or '').strip()
+    if not user:
+        return
+    prefix = user + '|'
+    USAGE_DB.parent.mkdir(parents=True, exist_ok=True)
+    with USAGE_LOCK.open('a+') as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            try:
+                data = json.loads(USAGE_DB.read_text(encoding='utf-8'))
+            except (OSError, ValueError):
+                data = {}
+            kept = {key: value for key, value in data.items() if not str(key).startswith(prefix)}
+            tmp = Path(str(USAGE_DB) + '.tmp')
+            tmp.write_text(json.dumps(kept), encoding='utf-8')
+            os.replace(tmp, USAGE_DB)
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+def _reset_credit_data():
+    try:
+        raw = json.loads(RESET_CREDITS_DB.read_text(encoding='utf-8'))
+    except (OSError, ValueError, TypeError):
+        raw = {}
+    return raw if isinstance(raw, dict) else {}
+
+
+def grant_reset_credit(user=None):
+    """Grant one redeemable reset credit to a user, or to every user with '*'."""
+    key = '*' if user in (None, '', '*') else str(user).strip()
+    with USAGE_LOCK.open('a+') as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            data = _reset_credit_data()
+            data[key] = max(0, int(data.get(key, 0))) + 1
+            RESET_CREDITS_DB.parent.mkdir(parents=True, exist_ok=True)
+            tmp = Path(str(RESET_CREDITS_DB) + '.tmp')
+            tmp.write_text(json.dumps(data), encoding='utf-8')
+            os.replace(tmp, RESET_CREDITS_DB)
+            return data[key]
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+
+
+def available_reset_credits(user):
+    data = _reset_credit_data()
+    try:
+        return max(0, int(data.get('*', 0))) + max(0, int(data.get(str(user), 0)))
+    except (TypeError, ValueError):
+        return 0
+
+
+def consume_reset_credit(user):
+    """Redeem a user-specific credit first, then a global credit."""
+    user = str(user or '').strip()
+    with USAGE_LOCK.open('a+') as lock:
+        fcntl.flock(lock.fileno(), fcntl.LOCK_EX)
+        try:
+            data = _reset_credit_data()
+            key = user if int(data.get(user, 0) or 0) > 0 else '*'
+            if int(data.get(key, 0) or 0) <= 0:
+                return False
+            data[key] = int(data[key]) - 1
+            tmp = Path(str(RESET_CREDITS_DB) + '.tmp')
+            tmp.write_text(json.dumps(data), encoding='utf-8')
+            os.replace(tmp, RESET_CREDITS_DB)
+        finally:
+            fcntl.flock(lock.fileno(), fcntl.LOCK_UN)
+    reset_user_usage(user)
+    return True
 
 
 def usage(user, consume=0):

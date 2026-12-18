@@ -43,6 +43,7 @@ struct UsagePeriod {
 #[serde(rename_all = "lowercase")]
 enum Period {
     Month,
+    Day,
 }
 
 #[derive(Deserialize)]
@@ -78,7 +79,7 @@ fn decode_usage(body: &[u8]) -> Option<CurrentUserSpend> {
         usage_periods: [period],
     } = serde_json::from_slice(body).ok()?;
     let UsagePeriod {
-        period: Period::Month,
+        period: Period::Month | Period::Day,
         period_start,
         period_end,
         current_usage_amount:

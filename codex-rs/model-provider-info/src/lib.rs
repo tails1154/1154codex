@@ -89,7 +89,7 @@ pub const OPENAI_PROVIDER_ID: &str = "openai";
 pub const CHATGPT_CODEX_BASE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex";
 pub const TAILS1154_MODEL_CATALOG_URL: &str =
     "https://tails1154.com:9782/cgi-bin/1154codex/models.py";
-pub const TAILS1154_USAGE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex/status.py";
+pub const TAILS1154_USAGE_URL: &str = "https://tails1154.com:9782/cgi-bin/1154codex/usage.py";
 pub const AMAZON_BEDROCK_PROVIDER_NAME: &str = "Amazon Bedrock";
 pub const AMAZON_BEDROCK_PROVIDER_ID: &str = "amazon-bedrock";
 pub const AMAZON_BEDROCK_RUNTIME_PROVIDER_NAME: &str = "Amazon Bedrock Runtime";
@@ -591,7 +591,9 @@ other non-default provider fields are not supported"
             name: OPENAI_PROVIDER_NAME.into(),
             base_url,
             model_catalog_url: Some(TAILS1154_MODEL_CATALOG_URL.into()),
-            usage_url: Some(TAILS1154_USAGE_URL.into()),
+            // Keep account usage on the Codex backend-client path so `/usage` can
+            // load and redeem rate-limit reset credits as well as ordinary limits.
+            usage_url: None,
             env_key: None,
             env_key_instructions: None,
             experimental_bearer_token: None,

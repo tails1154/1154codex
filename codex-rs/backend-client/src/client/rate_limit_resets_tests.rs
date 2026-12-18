@@ -44,16 +44,16 @@ async fn ordinary_usage_permission_comes_from_backend_not_display_percent() {
 fn rate_limit_reset_contract_uses_expected_paths_and_payloads() {
     assert_eq!(
         test_client("https://example.test", PathStyle::CodexApi).rate_limit_status_url(),
-        "https://example.test/api/codex/usage"
+        "https://example.test/api/codex/usage.py"
     );
     assert_eq!(
         test_client("https://example.test", PathStyle::CodexApi).rate_limit_reset_credits_url(),
-        "https://example.test/api/codex/rate-limit-reset-credits"
+        "https://example.test/api/codex/rate-limit-reset-credits.py"
     );
     assert_eq!(
         test_client("https://example.test", PathStyle::CodexApi)
             .consume_rate_limit_reset_credit_url(),
-        "https://example.test/api/codex/rate-limit-reset-credits/consume"
+            "https://example.test/api/codex/rate-limit-reset-credits-consume.py"
     );
     assert_eq!(
         test_client("https://chatgpt.com/backend-api", PathStyle::ChatGptApi)

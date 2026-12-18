@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import html
 import json
-from common import body, current_user, page, reset_all_usage, set_usage_config, usage_config
+from common import AUTH_DB, body, current_user, grant_reset_credit, page, reset_all_usage, reset_user_usage, set_usage_config, tiny_values, usage_config
 
 
 def fail(message, status=403):
@@ -24,6 +24,23 @@ else:
             elif action in ('reset_usage', 'reset_limits'):
                 reset_all_usage()
                 message = 'Reset usage for every account.'
+            elif action == 'reset_user':
+                target = str(request.get('username', '')).strip()
+                if target not in tiny_values(AUTH_DB):
+                    message = 'That username does not exist.'
+                else:
+                    reset_user_usage(target)
+                    message = f'Reset the current usage window for {target}.'
+            elif action == 'grant_user_reset':
+                target = str(request.get('username', '')).strip()
+                if target not in tiny_values(AUTH_DB):
+                    message = 'That username does not exist.'
+                else:
+                    grant_reset_credit(target)
+                    message = f'Granted one usage-limit reset to {target}.'
+            elif action == 'grant_all_reset':
+                grant_reset_credit('*')
+                message = 'Granted one usage-limit reset to every account.'
             else:
                 message = 'Choose a valid admin action.'
         except (TypeError, ValueError):
@@ -41,4 +58,7 @@ else:
 </form>
 <hr>
 <form method="post"><button name="action" value="reset_usage">Reset everyone’s usage</button></form>
-<form method="post"><button name="action" value="reset_limits">Reset everyone’s usage limit window</button></form>''')
+<form method="post"><button name="action" value="reset_limits">Reset everyone’s usage limit window</button></form>
+<hr>
+<form method="post"><label>Username for reset credit<input name="username" required pattern="[A-Za-z0-9]{{3,20}}"></label><button name="action" value="grant_user_reset">Give this user a usage-limit reset</button> <button name="action" value="reset_user">Reset this user now</button></form>
+<form method="post"><button name="action" value="grant_all_reset">Give everyone one usage-limit reset</button></form>''')
