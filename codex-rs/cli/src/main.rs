@@ -1162,12 +1162,9 @@ async fn dispatch_cli(
         mut interactive,
         subcommand,
     } = cli;
-    // Debug builds from target/debug do not contain the packaged daemon layout.
-    // Run them embedded by default so invoking ./codex works without requiring
-    // a separately installed production package.
-    if cfg!(debug_assertions) {
-        interactive.no_daemon = true;
-    }
+    // Tails1154 runs the app server embedded in the CLI. This keeps the
+    // interactive client independent of a separately managed daemon package.
+    interactive.no_daemon = true;
     // Retain the launch target through TUI exit, even if a launcher changes selection.
     let daemon_cli_executable = arg0_paths
         .codex_self_exe

@@ -526,11 +526,10 @@ impl OpenAiModelsManager {
         }
     }
 
-    /// Configure a newly constructed manager to use only the provider's explicit catalog.
-    /// Clear the bundled seed before sharing it; the existing auth identity must be retained.
+    /// Configure a newly constructed manager to prefer the provider catalog.
+    /// Keep the bundled seed available when the provider is unreachable.
     pub fn with_provider_catalog(mut self) -> Self {
         self.catalog_source = CatalogSource::ExplicitProvider(Mutex::new(()));
-        self.remote_models.get_mut().entry.models.clear();
         self
     }
 }
