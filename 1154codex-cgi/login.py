@@ -5,7 +5,7 @@ import re
 from common import AUTH_DB, SALT_DB, body, current_user, hash_password, page, tiny_values
 
 def form(message=''):
-    return f'<h1>Log in to 1154codex</h1><p>Use your Tails1154 account.</p><p style="color:#ff9b9b">{message}</p><form method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Log in</button></form><p><a class="secondary" href="/cgi-bin/1154codex/register.py">Need an account? Register with Tails1154.</a></p>'
+    return f'<h1>Log in to 1154codex</h1><p>Use your Tails1154 account.</p><p style="color:#ff9b9b">{message}</p><form method="post"><label>Username<input name="username" required autocomplete="username"></label><label>Password<input name="password" type="password" required autocomplete="current-password"></label><button>Log in</button></form><p><a class="secondary" href="/register.html">Need an account? Register with Tails1154.</a></p>'
 
 if current_user():
     page('1154codex', '<h1>Already logged in</h1><a href="/cgi-bin/1154codex/index.py">Continue</a>')

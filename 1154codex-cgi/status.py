@@ -25,9 +25,10 @@ else:
         'backend_online': health, 'usage': stats,
         'reached': bool(limit is not None and stats.get('used', 0) >= limit),
         'usage_periods': [{
-            'period': 'month',
+            'period': 'day',
             'period_start': int(start.timestamp()),
             'period_end': int(end.timestamp()),
+            'resets_at': int(end.timestamp()),
             'current_usage_amount': {'amount': amount(stats.get('used', 0)), 'unit': 'usd'},
             'effective_usage_limit': None if limit is None else {
                 'amount': amount(limit), 'unit': 'usd'

@@ -62,7 +62,7 @@ def messages_for(request):
             messages.append({'role': 'user', 'content': item})
     return messages
 
-def stream_llama_response(payload, requested_model, quota):
+def stream_llama_response(payload, requested_model, user):
     response_id = 'resp_' + uuid.uuid4().hex
     item_id = 'msg_' + uuid.uuid4().hex
     stream_payload = dict(payload, stream=True)
@@ -121,6 +121,7 @@ def stream_llama_response(payload, requested_model, quota):
         'input_tokens_details': {'cached_tokens': 0},
         'output_tokens_details': {'reasoning_tokens': int(usage_data.get('reasoning_tokens', 0) or 0)},
     }
+    quota = usage(user, consume=completed_usage['total_tokens'] or 1)
     final_item = dict(output_item, status='completed', content=[
         {'type': 'output_text', 'text': content, 'annotations': []}
     ])
@@ -190,7 +191,7 @@ def main():
     if not messages:
         json_out({'error': {'message': 'input is required', 'type': 'invalid_request_error'}}, 400)
         return
-    quota = usage(user, consume=True)
+    quota = usage(user)
     if not quota.get('allowed', True):
         json_out({'error': {'message': 'daily usage limit reached', 'type': 'rate_limit_error'}}, 429)
         return
@@ -201,7 +202,7 @@ def main():
         payload['temperature'] = request['temperature']
     if request.get('stream'):
         try:
-            stream_llama_response(payload, requested_model, quota)
+            stream_llama_response(payload, requested_model, user)
         except (requests.RequestException, ValueError):
             json_out({'error': {'message': 'local llama-server is unavailable', 'type': 'server_error'}}, 502)
         return
@@ -229,6 +230,7 @@ def main():
         'input_tokens_details': {'cached_tokens': 0},
         'output_tokens_details': {'reasoning_tokens': reasoning_tokens},
     }
+    quota = usage(user, consume=response_usage['total_tokens'] or 1)
     response = {
         'id': response_id, 'object': 'response', 'created_at': now,
         'model': requested_model, 'status': 'completed', 'output': [output_item],

@@ -18,7 +18,7 @@ def llama_model():
 
 user = current_user()
 if not user:
-    json_out({'ok': False, 'error': 'login required', 'login': '/cgi-bin/1154codex/login.py', 'register': '/cgi-bin/1154codex/register.py'}, 401)
+    json_out({'ok': False, 'error': 'login required', 'login': '/cgi-bin/1154codex/login.py', 'register': '/register.html'}, 401)
 elif os.environ.get('REQUEST_METHOD', 'GET').upper() != 'POST':
     json_out({'ok': True, 'name': 'Tails1154 1154codex', 'backend': 'local llama-server', 'endpoint': '/cgi-bin/1154codex/api.py', 'usage': usage(user)})
 else:
@@ -50,7 +50,7 @@ else:
                        'usage': {'used': current.get('used', 0), 'limit': current.get('limit'), 'free': True},
                        'backend': 'static model'})
             raise SystemExit
-        quota = usage(user, consume=True)
+        quota = usage(user)
         if not quota.get('allowed', True):
             json_out({'ok': False, 'error': 'daily usage limit reached', 'usage': quota}, 429)
         else:
@@ -60,6 +60,9 @@ else:
                 response.raise_for_status()
                 result = response.json()
                 message = (result.get('choices') or [{}])[0].get('message') or {}
+                llama_usage = result.get('usage') or {}
+                charged = llama_usage.get('total_tokens') or 1
+                quota = usage(user, consume=charged)
                 json_out({'ok': True, 'user': user, 'model': requested_model, 'backend_model': result.get('model', payload['model']), 'response': message.get('content', ''), 'message': message, 'usage': quota, 'backend': 'local llama-server'})
             except (requests.RequestException, ValueError, KeyError):
                 json_out({'ok': False, 'error': 'local llama-server is unavailable'}, 502)
