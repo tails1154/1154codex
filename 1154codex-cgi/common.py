@@ -18,6 +18,7 @@ USAGE_DB = Path('/opt/tailsgaming/tinydb/1154codex_usage.json')
 USAGE_LOCK = Path(str(USAGE_DB) + '.lock')
 DAILY_LIMIT = int(os.environ.get('TAILS1154_CODEX_DAILY_LIMIT', '1000'))
 USERNAME_RE = re.compile(r'^[A-Za-z0-9]{3,20}$')
+MODEL_CATALOG = Path(__file__).with_name('models.json')
 
 
 def tiny_values(path):
@@ -87,6 +88,18 @@ def json_out(data, status=200, headers=None):
         print(f'{key}: {value}')
     print()
     print(json.dumps(data, ensure_ascii=False))
+
+
+def catalog_models():
+    try:
+        data = json.loads(MODEL_CATALOG.read_text(encoding='utf-8'))
+        return {
+            str(model.get('slug')): model
+            for model in data.get('models', [])
+            if isinstance(model, dict) and model.get('slug')
+        }
+    except (OSError, ValueError, TypeError, AttributeError):
+        return {}
 
 
 def page(title, content, status=None, headers=None):

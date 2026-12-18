@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 import os
 import requests
-from common import body, current_user, json_out, usage
+from common import body, catalog_models, current_user, json_out, usage
 
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
@@ -42,12 +42,16 @@ else:
         if not quota.get('allowed', True):
             json_out({'ok': False, 'error': 'daily usage limit reached', 'usage': quota}, 429)
         else:
+            requested_model = str(request.get('model') or 'TailsGPT')
+            if requested_model not in catalog_models():
+                json_out({'ok': False, 'error': f'model {requested_model!r} is not available'}, 400)
+                raise SystemExit
             payload = {'model': llama_model(), 'messages': clean, 'stream': False, 'temperature': request.get('temperature', 0.7)}
             try:
                 response = requests.post(LLAMA_URL, json=payload, timeout=300)
                 response.raise_for_status()
                 result = response.json()
                 message = (result.get('choices') or [{}])[0].get('message') or {}
-                json_out({'ok': True, 'user': user, 'model': result.get('model', payload['model']), 'response': message.get('content', ''), 'message': message, 'usage': quota, 'backend': 'local llama-server'})
+                json_out({'ok': True, 'user': user, 'model': requested_model, 'backend_model': result.get('model', payload['model']), 'response': message.get('content', ''), 'message': message, 'usage': quota, 'backend': 'local llama-server'})
             except (requests.RequestException, ValueError, KeyError):
                 json_out({'ok': False, 'error': 'local llama-server is unavailable'}, 502)

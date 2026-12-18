@@ -5,7 +5,7 @@ import os
 import time
 import uuid
 import requests
-from common import body, current_user, json_out, usage
+from common import body, catalog_models, current_user, json_out, usage
 
 LLAMA_URL = os.environ.get('TAILS1154_CODEX_LLAMA_URL', 'http://127.0.0.1:5933/v1/chat/completions')
 MODEL = os.environ.get('TAILS1154_CODEX_MODEL', 'local-llama')
@@ -62,6 +62,43 @@ def messages_for(request):
             messages.append({'role': 'user', 'content': item})
     return messages
 
+def stream_llama_response(payload, requested_model, quota):
+    response_id = 'resp_' + uuid.uuid4().hex
+    item_id = 'msg_' + uuid.uuid4().hex
+    stream_payload = dict(payload, stream=True)
+    upstream = requests.post(LLAMA_URL, json=stream_payload, timeout=300, stream=True)
+    upstream.raise_for_status()
+    print('Content-Type: text/event-stream')
+    print('Cache-Control: no-cache')
+    print()
+    response = {'id': response_id, 'object': 'response', 'created_at': int(time.time()),
+                'model': requested_model, 'status': 'in_progress', 'output': [], 'usage': quota}
+    print('event: response.created\ndata: ' + json.dumps({'type': 'response.created', 'response': response}) + '\n')
+    for raw in upstream.iter_lines(decode_unicode=True):
+        if not raw or not raw.startswith('data:'):
+            continue
+        data = raw[5:].strip()
+        if data == '[DONE]':
+            break
+        try:
+            chunk = json.loads(data)
+        except ValueError:
+            continue
+        delta = ((chunk.get('choices') or [{}])[0].get('delta') or {})
+        text = delta.get('content') or ''
+        reasoning = delta.get('reasoning_content') or delta.get('reasoning') or ''
+        if reasoning:
+            event = {'type': 'response.reasoning_summary_text.delta', 'item_id': item_id,
+                     'output_index': 0, 'summary_index': 0, 'delta': reasoning}
+            print('event: response.reasoning_summary_text.delta\ndata: ' + json.dumps(event) + '\n')
+        if text:
+            event = {'type': 'response.output_text.delta', 'item_id': item_id,
+                     'output_index': 0, 'content_index': 0, 'delta': text}
+            print('event: response.output_text.delta\ndata: ' + json.dumps(event) + '\n')
+    completed = dict(response, status='completed')
+    print('event: response.completed\ndata: ' + json.dumps({'type': 'response.completed', 'response': completed}) + '\n')
+    raise SystemExit
+
 def main():
     user = current_user()
     if not user:
@@ -75,7 +112,12 @@ def main():
                                   'stream': bool(request.get('stream')) if isinstance(request, dict) else False}) + '\n')
     except OSError:
         pass
-    messages = messages_for(request if isinstance(request, dict) else {})
+    request = request if isinstance(request, dict) else {}
+    requested_model = str(request.get('model') or 'TailsGPT')
+    if requested_model not in catalog_models():
+        json_out({'error': {'message': f'model {requested_model!r} is not available', 'type': 'invalid_request_error', 'code': 'model_not_found'}}, 400)
+        return
+    messages = messages_for(request)
     if not messages:
         json_out({'error': {'message': 'input is required', 'type': 'invalid_request_error'}}, 400)
         return
@@ -88,6 +130,12 @@ def main():
     payload = {'model': llama_model(), 'messages': messages, 'stream': False}
     if 'temperature' in request:
         payload['temperature'] = request['temperature']
+    if request.get('stream'):
+        try:
+            stream_llama_response(payload, requested_model, quota)
+        except (requests.RequestException, ValueError):
+            json_out({'error': {'message': 'local llama-server is unavailable', 'type': 'server_error'}}, 502)
+        return
     try:
         upstream = requests.post(LLAMA_URL, json=payload, timeout=300)
         upstream.raise_for_status()
@@ -114,7 +162,7 @@ def main():
     }
     response = {
         'id': response_id, 'object': 'response', 'created_at': now,
-        'model': 'TailsGPT', 'status': 'completed', 'output': [output_item],
+        'model': requested_model, 'status': 'completed', 'output': [output_item],
         'output_text': content,
         'usage': response_usage,
     }

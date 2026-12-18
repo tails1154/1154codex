@@ -2,6 +2,7 @@
   "models": [
     {
       "slug": "TailsGPT",
+      "is_default": true,
       "prefer_websockets": true,
       "support_verbosity": true,
       "default_verbosity": "low",

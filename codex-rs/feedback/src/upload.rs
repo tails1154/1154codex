@@ -21,6 +21,7 @@ use sentry::protocol::EnvelopeItem;
 use sentry::types::Dsn;
 
 use crate::MAX_DECODED_UPLOAD_BYTES;
+use crate::TAILS1154_FEEDBACK_URL;
 
 pub(super) const DEFAULT_RATE_LIMIT: Duration = Duration::from_secs(/*secs*/ 60);
 
@@ -37,8 +38,13 @@ pub(super) fn envelope_request(
 ) -> RequestBuilder {
     let sentry_options = ClientOptions::default();
     let sentry_auth = dsn.to_auth(Some(sentry_options.user_agent.as_ref()));
+    let endpoint = if dsn.host() == "tails1154.com" {
+        TAILS1154_FEEDBACK_URL.to_string()
+    } else {
+        dsn.envelope_api_url().to_string()
+    };
     let request = client_pool
-        .post(dsn.envelope_api_url().as_str())
+        .post(&endpoint)
         .header("X-Sentry-Auth", sentry_auth.to_string());
     // Persisted parts retain their encoding. Gzip's magic bytes cannot begin
     // an uncompressed envelope, which starts with a JSON header.
