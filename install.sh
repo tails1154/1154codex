@@ -73,7 +73,17 @@ else
 fi
 cp -a "${extract_dir}/." "${release_dir}/"
 ln -sfn "${release_dir}" "${release_root}/current"
-ln -sfn "${release_dir}/bin/codex" "${install_dir}/1154codex"
+launcher="${install_dir}/1154codex"
+if [[ -e "${launcher}" || -L "${launcher}" ]]; then
+  rm -f "${launcher}"
+fi
+cat > "${launcher}" <<'LAUNCHER'
+#!/usr/bin/env bash
+set -e
+export CODEX_HOME="${CODEX_HOME:-$HOME/.1154codex}"
+exec "$CODEX_HOME/packages/standalone/current/bin/codex" "$@"
+LAUNCHER
+chmod 0755 "${launcher}"
 
 echo "Installed 1154codex to ${install_dir}/1154codex"
 echo "Data directory: ${HOME}/.1154codex"
